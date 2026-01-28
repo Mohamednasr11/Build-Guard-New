@@ -1,0 +1,89 @@
+
+
+import 'package:build_guard/feature/citizenHome/presentation/widget/BuildNavItem.dart';
+import 'package:flutter/material.dart';
+
+class CitizenBottomNavBar extends StatelessWidget {
+  final int currentIndex;
+  final Function(int) onItemSelected;
+
+  const CitizenBottomNavBar({
+    super.key,
+    required this.currentIndex,
+    required this.onItemSelected,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    const Color activeColor = Color(0xFFF57C00);
+    const Color inactiveColor = Color(0xFF013958);
+
+    return BottomAppBar(
+      elevation: 20,
+      color: Colors.transparent,
+      shape: const CircularNotchedRectangle(),
+      notchMargin: 2.0,
+      clipBehavior: Clip.antiAlias,
+      child: Container(
+        height: 61,
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: const Color(0xFFE0E0E0), width: 1.2),
+        ),
+        child: Row(
+          children: [
+            // الجزء الأيمن
+            Expanded(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  BuildNavItem(
+                    onTap: () => onItemSelected(0),
+                    svgPath: 'assets/icon/Home.svg',
+                    label: "Home",
+                    color: currentIndex == 0 ? activeColor : inactiveColor,
+                    isActive: currentIndex == 0,
+                  ),
+                  BuildNavItem(
+                    onTap: () => onItemSelected(1),
+                    svgPath: 'assets/icon/provider.svg',
+                    label: "Provider",
+                    color: currentIndex == 1 ? activeColor : inactiveColor,
+                    isActive: currentIndex == 1,
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(width: 45), // مساحة للـ FAB
+            // الجزء الأيسر
+            Expanded(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  BuildNavItem(
+                    onTap: () => onItemSelected(2),
+                    svgPath: 'assets/icon/requests.svg',
+                    label: "Requests",
+                    color: currentIndex == 2 ? activeColor : inactiveColor,
+                    isActive: currentIndex == 2,
+                  ),
+                  BuildNavItem(
+                    onTap: () => onItemSelected(3),
+                    svgPath: 'assets/icon/profile.svg',
+                    label: "Profile",
+                    color: currentIndex == 3 ? activeColor : inactiveColor,
+                    isActive: currentIndex == 3,
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
