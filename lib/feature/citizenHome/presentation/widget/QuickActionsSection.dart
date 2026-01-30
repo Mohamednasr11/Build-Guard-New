@@ -1,3 +1,4 @@
+import 'package:build_guard/core/routes/route.dart';
 import 'package:build_guard/feature/citizenHome/presentation/widget/QuickActionButton.dart';
 import 'package:flutter/material.dart';
 
@@ -28,20 +29,26 @@ class QuickActionsSection extends StatelessWidget {
           mainAxisSpacing: 16,
 
           childAspectRatio: 1.7,
-          children: const [
+          children: [
             QuickActionButton(
+              onTap: () {},
               title: 'Emergency',
               imagePath: 'assets/images/emergency.png',
             ),
             QuickActionButton(
+              onTap: () {
+                Navigator.pushNamed(context, AppRoute.maintenanceTips);
+              },
               title: 'Maintenance Tips',
               imagePath: 'assets/images/maintenance.png',
             ),
             QuickActionButton(
+              onTap: () {},
               title: 'Nearby Hazards',
               imagePath: 'assets/images/Nearby.png',
             ),
             QuickActionButton(
+              onTap: () {},
               title: 'Reports Library',
               imagePath: 'assets/images/report.png',
             ),

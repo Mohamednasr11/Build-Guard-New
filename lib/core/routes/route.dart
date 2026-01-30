@@ -1,3 +1,5 @@
+
+
 class AppRoute {
   static const String SplashScreen = 'SplashScreen';
   static const String onboarding = 'OnboardingScreen';
@@ -6,4 +8,11 @@ class AppRoute {
   static const String citizenHome = 'CitizenHomeScreen';
   static const String providerHome = 'ProviderHomeScreen';
   static const String governmentHome = 'GovernmentHomeScreen';
+  static const String  requestsProvider ="RequestsProvider";
+  static const  String aiAnalysis="AiAnalysisScreen";
+  static const String bookProvider="BookProviderScreen";
+  static const  String profilePageCitizen="ProfilePageCitizen";
+  static const String maintenanceTips="MaintenanceTipsScreen";
+  
+
 }

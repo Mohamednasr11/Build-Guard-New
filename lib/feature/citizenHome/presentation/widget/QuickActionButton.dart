@@ -4,19 +4,19 @@ import 'package:flutter/widgets.dart';
 class QuickActionButton extends StatelessWidget {
   final String title;
   final String imagePath;
+  void Function()? onTap;
 
-  const QuickActionButton({
+  QuickActionButton({
     super.key,
     required this.title,
     required this.imagePath,
+    required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () {
-        // إضافة وظيفة الزر هنا
-      },
+      onTap: onTap,
       child: Container(
         width: 164,
         height: 100,
@@ -46,7 +46,8 @@ class QuickActionButton extends StatelessWidget {
               title,
               style: const TextStyle(
                 fontSize: 14,
-                fontWeight: FontWeight.w600,
+                fontWeight: FontWeight.w700,
+                fontFamily: 'Poppins',
                 color: Colors.black,
               ),
             ),

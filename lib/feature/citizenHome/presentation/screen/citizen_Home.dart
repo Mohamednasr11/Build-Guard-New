@@ -1,11 +1,14 @@
 import 'package:build_guard/core/constant/color_const.dart';
-import 'package:build_guard/feature/citizenHome/presentation/screen/profile.dart';
-import 'package:build_guard/feature/citizenHome/presentation/screen/provider.dart';
-import 'package:build_guard/feature/citizenHome/presentation/screen/requests.dart';
+import 'package:build_guard/feature/AiAnalysis/presentation/screen/ai_analysis.dart';
+import 'package:build_guard/feature/Profileprovider/presentation/screen/Profile_Page_provider.dart';
+import 'package:build_guard/feature/RequestsProvider/presentation/screen/Requests_Provider.dart';
+
 import 'package:build_guard/feature/citizenHome/presentation/widget/CitizenBottomNavBar.dart';
 import 'package:build_guard/feature/citizenHome/presentation/widget/body_Home_Citizen.dart';
+import 'package:build_guard/feature/providerPage/presentation/screen/providerHome.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:image_picker/image_picker.dart';
 
 class CitizenHome extends StatefulWidget {
   const CitizenHome({super.key});
@@ -17,12 +20,10 @@ class CitizenHome extends StatefulWidget {
 class _CitizenHomeState extends State<CitizenHome> {
   int _selectedIndex = 0;
   final List<Widget> _pages = [
-  SingleChildScrollView(child: const BodyHomeCitizen()),
-    const ProfileCitizen(),
-    RequestsCitizen(),
-    const ProviderCitizen(),
-
-    // صفحة 0 (Home)
+    SingleChildScrollView(child: const BodyHomeCitizen()),
+    const ProfileProvider(),
+    const RequestsProvider(),
+    const ProviderScreen(),
   ];
 
   void _onItemTapped(int index) {
@@ -46,7 +47,22 @@ class _CitizenHomeState extends State<CitizenHome> {
         ),
 
         floatingActionButton: FloatingActionButton(
-          onPressed: () {},
+          onPressed: () async {
+            final ImagePicker picker = ImagePicker();
+
+            final XFile? photo = await picker.pickImage(
+              source: ImageSource.camera,
+            );
+
+            if (photo != null) {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => AiAnalysis(imagePath: photo.path),
+                ),
+              );
+            }
+          },
           backgroundColor: const Color(0xFF013958),
           shape: const CircleBorder(),
           child: SvgPicture.asset(
@@ -56,7 +72,6 @@ class _CitizenHomeState extends State<CitizenHome> {
             colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
           ),
         ),
-
         floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       ),
     );

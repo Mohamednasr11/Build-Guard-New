@@ -7,7 +7,7 @@ class SafetyCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
-    // عرض متجاوب يضمن عدم الخروج عن حواف الشاشات الصغيرة
+
     double cardWidth = screenWidth > 375 ? 343 : screenWidth * 0.9;
 
     return Center(
@@ -15,12 +15,11 @@ class SafetyCard extends StatelessWidget {
         alignment: Alignment.topCenter,
         clipBehavior: Clip.none,
         children: [
-          // 1. البطاقة البيضاء (The Main Card)
           Container(
             margin: const EdgeInsets.only(top: 70),
             width: cardWidth,
-            height: 198, // الارتفاع المطلوب
-            // تقليل الحشوة العلوية قليلاً (من 75 إلى 65) لتوفير مساحة داخلية
+            height: 198,
+
             padding: const EdgeInsets.fromLTRB(20, 65, 20, 15),
             decoration: BoxDecoration(
               color: Colors.white,
@@ -43,13 +42,13 @@ class SafetyCard extends StatelessWidget {
                     const Text(
                       'Your Home is Safe',
                       style: TextStyle(
-                        fontSize: 22, // تصغير بسيط جداً للخط لتجنب الـ Overflow
+                        fontSize: 22,
                         fontWeight: FontWeight.w700,
                         color: Colors.black87,
                       ),
                     ),
                     const SizedBox(height: 4),
-                    // دمج النصوص في ويدجت واحد يوفر مساحة رأسية كبيرة
+
                     const Text(
                       'Last check: 2 days ago. No new\nrisks detected.',
                       textAlign: TextAlign.center,
@@ -64,14 +63,11 @@ class SafetyCard extends StatelessWidget {
                   ],
                 ),
 
-                // زر Check Now
-                // استخدام Flexible أو وضعه مباشرة مع التأكد من المساحة
                 const CheckNow(),
               ],
             ),
           ),
 
-          // 2. صورة الدرع (The Shield Image)
           Positioned(
             top: 0,
             child: Image.asset(
