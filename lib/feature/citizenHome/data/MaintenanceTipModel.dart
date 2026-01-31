@@ -1,9 +1,9 @@
-class MaintenanceTipModel {
+class MaintenanceTip {
   final String title;
   final String description;
-  final String iconPath; // استخدم IconData لو هتستخدم أيقونات جاهزة
+  final String iconPath;
 
-  MaintenanceTipModel({
+  MaintenanceTip({
     required this.title,
     required this.description,
     required this.iconPath,

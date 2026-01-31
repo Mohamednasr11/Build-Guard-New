@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:build_guard/feature/citizenHome/presentation/widget/CheckNow.dart';
+import 'package:build_guard/feature/citizenHome/presentation/widget/check_now.dart';
 
 class SafetyCard extends StatelessWidget {
   const SafetyCard({super.key});

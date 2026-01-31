@@ -1,6 +1,6 @@
 
 
-import 'package:build_guard/feature/citizenHome/presentation/widget/BuildNavItem.dart';
+import 'package:build_guard/feature/citizenHome/presentation/widget/build_nav_Item.dart';
 import 'package:flutter/material.dart';
 
 class CitizenBottomNavBar extends StatelessWidget {

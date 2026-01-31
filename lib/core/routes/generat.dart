@@ -56,8 +56,8 @@ Route generatedRoute(settings) {
     case AppRoute.bookProvider:
       // Assuming you have a BookProviderScreen defined somewhere
       return _createRoute(const BookProvider());
-    // case  AppRoute.maintenanceTips:
-    //   return _createRoute(  MaintenanceTipsPage());
+    case  AppRoute.maintenanceTips:
+      return _createRoute(  MaintenanceTips());
     default:
       return _createRoute(
         const Scaffold(body: Center(child: Text('No Route Found'))),

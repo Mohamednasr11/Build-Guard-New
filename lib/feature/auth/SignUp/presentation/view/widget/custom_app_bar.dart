@@ -8,10 +8,10 @@ class CustomAppBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-        automaticallyImplyLeading: false,
+      automaticallyImplyLeading: false,
       titleSpacing: 0,
-            backgroundColor: Color(0xffE0E0E0),
-            scrolledUnderElevation: 0,
+      backgroundColor: Color(0xffE0E0E0),
+      scrolledUnderElevation: 0,
       elevation: 0,
       centerTitle: true,
       title: Text(

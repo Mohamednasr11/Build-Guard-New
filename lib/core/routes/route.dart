@@ -12,7 +12,7 @@ class AppRoute {
   static const  String aiAnalysis="AiAnalysisScreen";
   static const String bookProvider="BookProviderScreen";
   static const  String profilePageCitizen="ProfilePageCitizen";
-  static const String maintenanceTips="MaintenanceTipsScreen";
+  static const String maintenanceTips="MaintenanceTips";
   
 
 }
