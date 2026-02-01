@@ -1,4 +1,3 @@
-import 'package:build_guard/feature/citizenHome/data/MaintenanceTipModel.dart';
 import 'package:build_guard/feature/citizenHome/presentation/widget/maintenance_tips_Page.dart';
 import 'package:flutter/material.dart';
 
@@ -13,4 +12,3 @@ class MaintenanceTipsBody extends StatelessWidget {
     );
   }
 }
-

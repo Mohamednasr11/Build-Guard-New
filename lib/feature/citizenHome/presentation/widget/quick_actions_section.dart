@@ -1,5 +1,5 @@
 import 'package:build_guard/core/routes/route.dart';
-import 'package:build_guard/feature/citizenHome/presentation/widget/QuickActionButton.dart';
+import 'package:build_guard/feature/citizenHome/presentation/widget/quick_action_button.dart';
 import 'package:flutter/material.dart';
 
 class QuickActionsSection extends StatelessWidget {

@@ -1,6 +1,7 @@
 import 'package:build_guard/feature/citizenHome/presentation/widget/maintenance_tip.dart';
-import 'package:build_guard/feature/citizenHome/presentation/widget/QuickActionsSection.dart';
+
 import 'package:build_guard/feature/citizenHome/presentation/widget/custom_uP_page.dart';
+import 'package:build_guard/feature/citizenHome/presentation/widget/quick_actions_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 

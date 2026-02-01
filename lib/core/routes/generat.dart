@@ -1,5 +1,5 @@
 import 'package:build_guard/core/routes/route.dart';
-import 'package:build_guard/feature/AiAnalysis/presentation/screen/ai_analysis.dart';
+import 'package:build_guard/feature/AiAnalysis/presentation/screen/home_ai_analysis.dart';
 import 'package:build_guard/feature/BookProvider/presentation/screen/BookProvider.dart';
 import 'package:build_guard/feature/RequestsProvider/presentation/screen/Requests_Provider.dart';
 import 'package:build_guard/feature/auth/SignUp/presentation/view/screen/Sign_Up_screen.dart';

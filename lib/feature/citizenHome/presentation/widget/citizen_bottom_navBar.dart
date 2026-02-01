@@ -1,5 +1,3 @@
-
-
 import 'package:build_guard/feature/citizenHome/presentation/widget/build_nav_Item.dart';
 import 'package:flutter/material.dart';
 
@@ -22,7 +20,7 @@ class CitizenBottomNavBar extends StatelessWidget {
       elevation: 20,
       color: Colors.transparent,
       shape: const CircularNotchedRectangle(),
-      notchMargin: 2.0,
+      notchMargin: 5.0,
       clipBehavior: Clip.antiAlias,
       child: Container(
         height: 61,
@@ -57,25 +55,27 @@ class CitizenBottomNavBar extends StatelessWidget {
               ),
             ),
 
-            const SizedBox(width: 45), // مساحة للـ FAB
+            // الفراغ المخصص للـ FAB (Index 2)
+            const SizedBox(width: 45),
+
             // الجزء الأيسر
             Expanded(
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
                   BuildNavItem(
-                    onTap: () => onItemSelected(2),
+                    onTap: () => onItemSelected(3), // لاحظ هنا 3 مش 2
                     svgPath: 'assets/icon/requests.svg',
                     label: "Requests",
-                    color: currentIndex == 2 ? activeColor : inactiveColor,
-                    isActive: currentIndex == 2,
-                  ),
-                  BuildNavItem(
-                    onTap: () => onItemSelected(3),
-                    svgPath: 'assets/icon/profile.svg',
-                    label: "Profile",
                     color: currentIndex == 3 ? activeColor : inactiveColor,
                     isActive: currentIndex == 3,
+                  ),
+                  BuildNavItem(
+                    onTap: () => onItemSelected(4), // لاحظ هنا 4 مش 3
+                    svgPath: 'assets/icon/profile.svg',
+                    label: "Profile",
+                    color: currentIndex == 4 ? activeColor : inactiveColor,
+                    isActive: currentIndex == 4,
                   ),
                 ],
               ),
@@ -86,4 +86,3 @@ class CitizenBottomNavBar extends StatelessWidget {
     );
   }
 }
-

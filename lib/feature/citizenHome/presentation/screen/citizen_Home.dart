@@ -1,8 +1,7 @@
 import 'package:build_guard/core/constant/color_const.dart';
-import 'package:build_guard/feature/AiAnalysis/presentation/screen/ai_analysis.dart';
+import 'package:build_guard/feature/AiAnalysis/presentation/screen/home_ai_analysis.dart';
 import 'package:build_guard/feature/Profileprovider/presentation/screen/Profile_Page_provider.dart';
 import 'package:build_guard/feature/RequestsProvider/presentation/screen/Requests_Provider.dart';
-
 import 'package:build_guard/feature/citizenHome/presentation/widget/citizen_bottom_navBar.dart';
 import 'package:build_guard/feature/citizenHome/presentation/widget/body_home_citizen.dart';
 import 'package:build_guard/feature/providerPage/presentation/screen/providerHome.dart';
@@ -19,12 +18,18 @@ class CitizenHome extends StatefulWidget {
 
 class _CitizenHomeState extends State<CitizenHome> {
   int _selectedIndex = 0;
-  final List<Widget> _pages = [
-    SingleChildScrollView(child: const BodyHomeCitizen()),
-    const ProfileProvider(),
-    const RequestsProvider(),
-    const ProviderScreen(),
-  ];
+  String? _capturedImagePath;
+  bool _isPickerActive = false;
+
+  List<Widget> _getPages() {
+    return [
+      SingleChildScrollView(child: const BodyHomeCitizen()), // 0
+      const ProviderScreen(), // 1
+      AiAnalysis(imagePath: _capturedImagePath ?? ""), // 2 (حجزناه للكاميرا)
+      const RequestsProvider(), // 3
+      const ProfileProvider(), // 4
+    ];
+  }
 
   void _onItemTapped(int index) {
     setState(() {
@@ -34,12 +39,15 @@ class _CitizenHomeState extends State<CitizenHome> {
 
   @override
   Widget build(BuildContext context) {
+    const Color activeColor = Color(0xFFF57C00);
+    const Color inactiveColor = Color(0xFF013958);
+
     return SafeArea(
       child: Scaffold(
         extendBody: true,
         backgroundColor: AppColor.backgroundColor,
 
-        body: IndexedStack(index: _selectedIndex, children: _pages),
+        body: IndexedStack(index: _selectedIndex, children: _getPages()),
 
         bottomNavigationBar: CitizenBottomNavBar(
           currentIndex: _selectedIndex,
@@ -47,23 +55,12 @@ class _CitizenHomeState extends State<CitizenHome> {
         ),
 
         floatingActionButton: FloatingActionButton(
-          onPressed: () async {
-            final ImagePicker picker = ImagePicker();
-
-            final XFile? photo = await picker.pickImage(
-              source: ImageSource.camera,
-            );
-
-            if (photo != null) {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => AiAnalysis(imagePath: photo.path),
-                ),
-              );
-            }
+          onPressed: () {
+            _onItemTapped(2);
+            _openCamera();
           },
-          backgroundColor: const Color(0xFF013958),
+
+          backgroundColor: _selectedIndex == 2 ? activeColor : inactiveColor,
           shape: const CircleBorder(),
           child: SvgPicture.asset(
             'assets/icon/cammra.svg',
@@ -75,5 +72,25 @@ class _CitizenHomeState extends State<CitizenHome> {
         floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       ),
     );
+  }
+
+  Future<void> _openCamera() async {
+    if (_isPickerActive) return;
+
+    _isPickerActive = true;
+
+    try {
+      final ImagePicker picker = ImagePicker();
+      final XFile? photo = await picker.pickImage(source: ImageSource.camera);
+
+      if (photo != null && mounted) {
+        setState(() {
+          _capturedImagePath = photo.path;
+          _selectedIndex = 2;
+        });
+      }
+    } finally {
+      _isPickerActive = false; 
+    }
   }
 }
