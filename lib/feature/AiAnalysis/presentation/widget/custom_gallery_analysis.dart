@@ -45,7 +45,9 @@ class _CustomGalleryAnalysisState extends State<CustomGalleryAnalysis> {
           ),
 
           IconButton(
-            onPressed: () {},
+            onPressed: () {
+              Navigator.pushNamed(context, AppRoute.progressImageProssing);
+            },
             icon: SvgPicture.asset(
               "assets/icon/imageview.svg",
               width: 60,

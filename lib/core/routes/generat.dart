@@ -1,5 +1,7 @@
 import 'package:build_guard/core/routes/route.dart';
+import 'package:build_guard/feature/AiAnalysis/presentation/screen/analysis_result_image.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/screen/home_ai_analysis.dart';
+import 'package:build_guard/feature/AiAnalysis/presentation/screen/progress_image_prossing.dart';
 import 'package:build_guard/feature/BookProvider/presentation/screen/BookProvider.dart';
 import 'package:build_guard/feature/RequestsProvider/presentation/screen/Requests_Provider.dart';
 import 'package:build_guard/feature/auth/SignUp/presentation/view/screen/Sign_Up_screen.dart';
@@ -56,8 +58,12 @@ Route generatedRoute(settings) {
     case AppRoute.bookProvider:
       // Assuming you have a BookProviderScreen defined somewhere
       return _createRoute(const BookProvider());
-    case  AppRoute.maintenanceTips:
-      return _createRoute(  MaintenanceTips());
+    case AppRoute.maintenanceTips:
+      return _createRoute(MaintenanceTips());
+    case AppRoute.progressImageProssing:
+      return _createRoute(ProgressImageProcessing());
+    case AppRoute.analysisResultImage:
+      return _createRoute(AnalysisResultImage());
     default:
       return _createRoute(
         const Scaffold(body: Center(child: Text('No Route Found'))),
