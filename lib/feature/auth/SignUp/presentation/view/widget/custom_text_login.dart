@@ -2,7 +2,7 @@ import 'package:build_guard/core/constant/color_const.dart';
 import 'package:flutter/material.dart';
 
 class CustomTextLogin extends StatelessWidget {
-  CustomTextLogin({
+  const CustomTextLogin({
     super.key,
     required this.title,
     required this.title2,

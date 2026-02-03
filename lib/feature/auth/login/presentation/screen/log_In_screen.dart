@@ -16,9 +16,8 @@ class LogInScreen extends StatelessWidget {
           child: Column(
             children: [
               SizedBox(height: 30),
-              CustomAppBar(title: "Log In"),
+              SignUpCustomAppBar(title: "Log In"),
               SizedBox(height: 40),
-        
               Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: CustomBodyLogIn(),

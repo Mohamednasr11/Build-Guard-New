@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
-class CustomAppBar extends StatelessWidget {
-  const CustomAppBar({super.key, required this.title});
+class SignUpCustomAppBar extends StatelessWidget {
+  const SignUpCustomAppBar({super.key, required this.title});
   final String title;
 
   @override

@@ -15,9 +15,15 @@ class MaintenanceTips extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              CustomAppBar(title: "Maintenance Tips"),
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16.0,
+                  vertical: 30,
+                ),
+                child: SignUpCustomAppBar(title: "Maintenance Tips"),
+              ),
               SizedBox(height: 42),
-              MaintenanceTipsBody(),
+              Center(child: MaintenanceTipsBody()),
               SizedBox(height: 91),
             ],
           ),

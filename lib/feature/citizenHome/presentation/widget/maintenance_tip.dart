@@ -1,6 +1,5 @@
 import 'package:build_guard/core/constant/color_const.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 
 class MaintenanceTip extends StatelessWidget {
   const MaintenanceTip({super.key});

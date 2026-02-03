@@ -1,5 +1,4 @@
 import 'package:build_guard/core/routes/route.dart';
-import 'package:build_guard/feature/AiAnalysis/presentation/screen/analysis_result_image.dart';
 import 'package:flutter/material.dart';
 
 class ProgressImageProcessing extends StatefulWidget {

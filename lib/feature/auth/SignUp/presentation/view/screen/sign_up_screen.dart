@@ -2,7 +2,6 @@
 import 'package:build_guard/core/constant/color_const.dart';
 import 'package:build_guard/feature/auth/SignUp/presentation/view/widget/custom_app_bar.dart';
 import 'package:build_guard/feature/auth/SignUp/presentation/view/widget/custom_body_sing_up.dart';
-
 import 'package:flutter/material.dart';
 
 class SignUpScreen extends StatelessWidget {
@@ -18,7 +17,7 @@ class SignUpScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: const [
               SizedBox(height: 30),
-              CustomAppBar(title: "Sign Up"),
+              SignUpCustomAppBar(title: "Sign Up"),
               SizedBox(height: 40),
                Padding(
                 padding:  EdgeInsets.symmetric(horizontal: 16.0),

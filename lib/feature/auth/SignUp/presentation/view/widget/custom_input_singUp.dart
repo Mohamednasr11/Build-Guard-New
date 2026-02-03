@@ -5,7 +5,7 @@ import 'package:build_guard/feature/auth/SignUp/presentation/view/widget/custom_
 import 'package:flutter/material.dart';
 
 class CustomInputSingUp extends StatelessWidget {
-  CustomInputSingUp({super.key});
+  const CustomInputSingUp({super.key});
 
   @override
   Widget build(BuildContext context) {

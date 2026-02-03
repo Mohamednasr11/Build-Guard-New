@@ -3,14 +3,11 @@ import 'package:flutter/material.dart';
 class SignUpRoleSelection extends FormField<String> {
   SignUpRoleSelection({
     super.key,
-    String? initialValue,
-    FormFieldSetter<String>? onSaved,
-    FormFieldValidator<String>? validator,
+    super.initialValue,
+    super.onSaved,
+    super.validator,
     ValueChanged<String?>? onChanged,
   }) : super(
-         initialValue: initialValue,
-         validator: validator,
-         onSaved: onSaved,
          builder: (FormFieldState<String> state) {
            final Map<String, String> roleImages = {
              "Citizen": "assets/images/citizen.png",
