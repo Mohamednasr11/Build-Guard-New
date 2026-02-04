@@ -60,93 +60,96 @@ class _CustomAppBarState extends State<CustomAppBar> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 140,
-      decoration: const BoxDecoration(
-        color: Color(0xff013958),
-        borderRadius: BorderRadius.only(
-          bottomLeft: Radius.circular(10),
-          bottomRight: Radius.circular(10),
+    return SafeArea(
+      bottom: false,
+      child: Container(
+        height: 140,
+        decoration: const BoxDecoration(
+          color: Color(0xff013958),
+          borderRadius: BorderRadius.only(
+            bottomLeft: Radius.circular(10),
+            bottomRight: Radius.circular(10),
+          ),
         ),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Row(
-              children: [
-                // Search Field
-                Expanded(
-                  child: Container(
-                    height: 50,
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(25),
-                    ),
-                    child: TextField(
-                      controller: _searchController,
-                      focusNode: _focusNode,
-                      decoration: InputDecoration(
-                        hintText: 'Search For Engineer, Builder...',
-                        hintStyle: const TextStyle(
-                          fontFamily: 'Poppins',
-                          color: Color(0xff797979),
-                          fontSize: 16,
-                          fontWeight: FontWeight.w400,
-                        ),
-                        prefixIcon: Padding(
-                          padding: const EdgeInsets.all(12.0),
-                          child: Image.asset(
-                            'assets/icon/search.png',
-                            width: 24,
-                            height: 24,
-                          ),
-                        ),
-                        suffixIcon: _showClearButton
-                            ? IconButton(
-                          onPressed: _clearSearch,
-                          icon: const Icon(
-                            Icons.clear,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Row(
+                children: [
+                  // Search Field
+                  Expanded(
+                    child: Container(
+                      height: 50,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(25),
+                      ),
+                      child: TextField(
+                        controller: _searchController,
+                        focusNode: _focusNode,
+                        decoration: InputDecoration(
+                          hintText: 'Search For Engineer, Builder...',
+                          hintStyle: const TextStyle(
+                            fontFamily: 'Poppins',
                             color: Color(0xff797979),
-                            size: 20,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w400,
                           ),
-                        )
-                            : null,
-                        border: InputBorder.none,
-                        contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 14,
+                          prefixIcon: Padding(
+                            padding: const EdgeInsets.all(12.0),
+                            child: Image.asset(
+                              'assets/icon/search.png',
+                              width: 24,
+                              height: 24,
+                            ),
+                          ),
+                          suffixIcon: _showClearButton
+                              ? IconButton(
+                            onPressed: _clearSearch,
+                            icon: const Icon(
+                              Icons.clear,
+                              color: Color(0xff797979),
+                              size: 20,
+                            ),
+                          )
+                              : null,
+                          border: InputBorder.none,
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 14,
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
-                const SizedBox(width: 12),
-                // Filter Button
-                Container(
-                  width: 50,
-                  height: 50,
-                  decoration: const BoxDecoration(
-                    color: Colors.white,
-                    shape: BoxShape.circle,
-                  ),
-                  child: IconButton(
-                    onPressed: widget.onFilterPressed,
-                    icon: Image.asset(
-                      'assets/icon/mage_filter.png',
-                      width: 24,
-                      height: 24,
+                  const SizedBox(width: 12),
+                  // Filter Button
+                  Container(
+                    width: 50,
+                    height: 50,
+                    decoration: const BoxDecoration(
+                      color: Colors.white,
+                      shape: BoxShape.circle,
+                    ),
+                    child: IconButton(
+                      onPressed: widget.onFilterPressed,
+                      icon: Image.asset(
+                        'assets/icon/mage_filter.png',
+                        width: 24,
+                        height: 24,
+                      ),
                     ),
                   ),
-                ),
-              ],
-            ),
-
-            // Status Filter Chips
-            const SizedBox(height: 12),
-            _buildFilterChips(),
-          ],
+                ],
+              ),
+      
+              // Status Filter Chips
+              const SizedBox(height: 12),
+              _buildFilterChips(),
+            ],
+          ),
         ),
       ),
     );

@@ -1,3 +1,5 @@
+import 'package:build_guard/core/routes/route.dart';
+import 'package:build_guard/feature/Profileprovider/view/profile_provider_screen.dart';
 import 'package:build_guard/feature/providerHome/bloc/search_bloc.dart';
 import 'package:build_guard/feature/providerHome/bloc/search_event.dart';
 import 'package:build_guard/feature/providerHome/bloc/search_state.dart';
@@ -28,8 +30,8 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
     await _viewModel.loadProviders();
     if (mounted) {
       context.read<SearchBloc>().add(
-        LoadProviders(_viewModel.getAllProviders()
-      ));
+        LoadProviders(_viewModel.getAllProviders()),
+      );
     }
   }
 
@@ -55,9 +57,7 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
                 }
 
                 if (state is SearchErrorState) {
-                  return Center(
-                    child: Text('Error: ${state.message}'),
-                  );
+                  return Center(child: Text('Error: ${state.message}'));
                 }
 
                 if (state is SearchSuccessState) {
@@ -72,16 +72,12 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
                           SizedBox(height: 16),
                           Text(
                             'No providers found',
-                            style: TextStyle(
-                              fontSize: 16,
-                              color: Colors.grey,
-                            ),
+                            style: TextStyle(fontSize: 16, color: Colors.grey),
                           ),
                         ],
                       ),
                     );
                   }
-
                   return ListView.builder(
                     padding: const EdgeInsets.only(top: 8, bottom: 80),
                     itemCount: providers.length,
@@ -89,7 +85,12 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
                       return ProviderCard(
                         viewModel: ProviderViewModel(providers[index]),
                         onTap: () {
-                          // الانتقال لصفحة التفاصيل
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                   ProfileProviderScreen.fromProvider(provider: providers[index]),)
+                          );
                         },
                       );
                     },
@@ -97,9 +98,7 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
                 }
 
                 // Initial state
-                return const Center(
-                  child: Text('Start searching...'),
-                );
+                return const Center(child: Text('Start searching...'));
               },
             ),
           ),

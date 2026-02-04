@@ -1,4 +1,5 @@
 import 'package:build_guard/core/routes/route.dart';
+import 'package:build_guard/feature/Profileprovider/view/profile_provider_screen.dart';
 import 'package:build_guard/feature/auth/SignUp/presentation/view/screen/Sign_Up_screen.dart';
 import 'package:build_guard/feature/auth/login/presentation/screen/log_In_screen.dart';
 import 'package:build_guard/feature/citizenHome/presentation/screen/Maintenance_Tips.dart';
@@ -32,7 +33,10 @@ Route generatedRoute(settings) {
     case AppRoute.providerHome:
       // Assuming you have a ProviderHomeScreen defined somewhere
       return _createRoute(ProviderHomeScreen.providerHome());
-    case AppRoute.governmentHome:
+    case AppRoute.profileProviderHome:
+      // Assuming you have a ProfileProviderScreen defined somewhere
+      return _createRoute(ProfileProviderScreen.fromHome());
+      case AppRoute.governmentHome:
       // Assuming you have a GovernmentHomeScreen defined somewhere
       return _createRoute(GovernmentHome());
     case AppRoute.maintenanceTips:

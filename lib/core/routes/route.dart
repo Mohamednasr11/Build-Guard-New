@@ -5,6 +5,7 @@ class AppRoute {
   static const String logInScreen = 'LogInScreen';
   static const String citizenHome = 'CitizenHomeScreen';
   static const String providerHome = 'ProviderHomeScreen';
+  static const String profileProviderHome = 'ProfileProviderScreen';
   static const String governmentHome = 'GovernmentHomeScreen';
   static const String requestsProvider = "RequestsProvider";
   static const String aiAnalysis = "AiAnalysisScreen";

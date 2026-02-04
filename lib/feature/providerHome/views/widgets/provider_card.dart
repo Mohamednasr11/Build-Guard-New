@@ -1,4 +1,5 @@
 import 'package:build_guard/core/constant/images_const.dart';
+import 'package:build_guard/feature/Profileprovider/view/profile_provider_screen.dart';
 import 'package:build_guard/feature/providerHome/viewmodels/provider_view_model.dart';
 import 'package:flutter/material.dart';
 
@@ -17,7 +18,16 @@ class ProviderCard extends StatelessWidget {
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       child: InkWell(
         borderRadius: BorderRadius.circular(8),
-        onTap: onTap,
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => ProfileProviderScreen.fromProvider(
+                provider: viewModel.provider,
+              ),
+            ),
+          );
+        },
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(

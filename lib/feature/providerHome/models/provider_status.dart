@@ -8,14 +8,18 @@ sealed class ProviderStatus {
 
   const ProviderStatus({required this.textStatus, required this.colorStatus});
 
-  // Factory constructors for each status
-  factory ProviderStatus.available() = AvailableStatus;
+  static ProviderStatus available(){
+  return AvailableStatus._();
 
-  factory ProviderStatus.unavailable() = UnavailableStatus;
+  }
+
+  static ProviderStatus unavailable() {
+    return UnavailableStatus._();
+  }
 }
 
 class AvailableStatus extends ProviderStatus {
-  AvailableStatus()
+  AvailableStatus._()
       : super(
     textStatus: 'Available',
     colorStatus: AppColor.statusTextAvailableColor,
@@ -23,7 +27,7 @@ class AvailableStatus extends ProviderStatus {
 }
 
 class UnavailableStatus extends ProviderStatus {
-  UnavailableStatus()
+  UnavailableStatus._()
       : super(
     textStatus: 'Unavailable',
     colorStatus: AppColor.statusTextUnavailableColor,

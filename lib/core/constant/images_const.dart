@@ -5,4 +5,13 @@ class AppImages{
   static const String location="assets/icon/Vector.png";
   static const String location1="assets/icon/Vector (1).png";
   static const String star="assets/icon/star.png";
+  static const String userImageReview="assets/images/user_image_reviews.png";
+  static const String previousWork1="assets/images/previous_work1.png";
+  static const String previousWork2="assets/images/previous_work2.png";
+  static const String previousWork3="assets/images/previous_work3.png";
+  static const String previousWork4="assets/images/previous_work4.png";
+  static const String previousWork5="assets/images/previous_work5.png";
+  static const String previousWork6="assets/images/previous_work6.png";
+  static const String previousWork7="assets/images/previous_work7.png";
+  static const String previousWork8="assets/images/previous_work8.png";
 }
