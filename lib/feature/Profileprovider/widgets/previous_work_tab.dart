@@ -12,12 +12,10 @@ class PreviousWorkTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 12,
-        vertical: 0,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       child: Container(
-        padding: const EdgeInsets.all(14),
+        width: double.infinity,
+        padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(8),
@@ -33,35 +31,35 @@ class PreviousWorkTab extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            // Title
             const Text(
               'Previous Work',
               style: TextStyle(
                 fontFamily: 'Poppins',
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
+                color: Color(0xff121212),
               ),
             ),
+            const SizedBox(height: 16),
             previousWork.images.isEmpty
                 ? _emptyState()
                 : GridView.builder(
+               padding: EdgeInsets.zero,
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              gridDelegate:
-              const SliverGridDelegateWithFixedCrossAxisCount(
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 3,
-                crossAxisSpacing: 12,
-                mainAxisSpacing: 12,
+                crossAxisSpacing: 10,
+                mainAxisSpacing: 10,
                 childAspectRatio: 1,
               ),
               itemCount: previousWork.images.length,
               itemBuilder: (context, index) {
                 final image = previousWork.images[index];
                 return GestureDetector(
-                  onTap: () =>
-                      _showImageDialog(context, image),
+                  onTap: () => _showImageDialog(context, image),
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(8),
                     child: Image.asset(
                       image,
                       fit: BoxFit.cover,

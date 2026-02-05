@@ -9,57 +9,54 @@ class AboutTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       child: Container(
-        margin: const EdgeInsets.all(12),
-        padding: const EdgeInsets.all(14),
+        width: double.infinity,
+        padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(8),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.05),
-              blurRadius: 10,
-              offset: const Offset(0, 2),
+              color: Colors.black.withValues(alpha: 0.06),
+              blurRadius: 12,
+              offset: const Offset(0, 4),
             ),
           ],
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
+            const Text(
               'About',
               style: TextStyle(
                 fontFamily: 'Poppins',
-                fontSize: 18,
+                fontSize: 20,
                 fontWeight: FontWeight.bold,
-                color: const Color(0xff121212),
+                color: Color(0xff121212),
               ),
             ),
-
             const SizedBox(height: 12),
-
             Text(
               aboutText,
-              style: TextStyle(
+              style: const TextStyle(
                 fontFamily: 'Poppins',
                 fontSize: 16,
                 fontWeight: FontWeight.w400,
-                color: const Color(0xff797979),
+                color: Color(0xff797979),
               ),
             ),
-
             const SizedBox(height: 24),
-
-            Text(
+            const Text(
               'Skills',
               style: TextStyle(
                 fontFamily: 'Poppins',
-                fontSize: 18,
+                fontSize: 20,
                 fontWeight: FontWeight.bold,
-                color: const Color(0xff121212),
+                color: Color(0xff121212),
               ),
             ),
-
             const SizedBox(height: 12),
             Wrap(
               spacing: 10,
@@ -76,11 +73,11 @@ class AboutTab extends StatelessWidget {
                   ),
                   child: Text(
                     skill,
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontFamily: 'Poppins',
                       fontSize: 13,
                       fontWeight: FontWeight.w500,
-                      color: const Color(0xFF013958),
+                      color: Color(0xFF013958),
                     ),
                   ),
                 );

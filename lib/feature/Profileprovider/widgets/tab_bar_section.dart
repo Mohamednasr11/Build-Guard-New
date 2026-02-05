@@ -8,7 +8,6 @@ class TabBarSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 50,
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 24),
       padding: const EdgeInsets.only(left: 10, right: 10, top: 8, bottom: 8),
       decoration: BoxDecoration(
@@ -67,3 +66,4 @@ class _TabText extends StatelessWidget {
     );
   }
 }
+

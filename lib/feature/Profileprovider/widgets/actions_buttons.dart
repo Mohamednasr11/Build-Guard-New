@@ -15,8 +15,12 @@ class ActionButtons extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.only(left: 16, right: 16, bottom: 24, top: 56),
       decoration: BoxDecoration(
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(16),
+          topRight: Radius.circular(16),
+        ),
         color: Colors.white,
         boxShadow: [
           BoxShadow(
@@ -29,9 +33,12 @@ class ActionButtons extends StatelessWidget {
       child: SafeArea(
         top: false,
         child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             // Book Now Button
-            Expanded(
+            SizedBox(
+              height: 52,
+              width: 156,
               child: ElevatedButton(
                 onPressed: isProviderAvailable ? onBookNow : null,
                 style: ElevatedButton.styleFrom(
@@ -40,36 +47,36 @@ class ActionButtons extends StatelessWidget {
                       : Colors.grey[400],
                   foregroundColor: Colors.white,
                   elevation: 0,
-                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  padding: const EdgeInsets.symmetric(vertical: 10),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8),
                   ),
                   disabledBackgroundColor: Colors.grey[400],
                   disabledForegroundColor: Colors.white,
                 ),
-                child: Text(
-                  'Book Now',
-                  style: TextStyle(
-                    fontFamily: 'Poppins',
-                    fontSize: 16,
-                    fontWeight: FontWeight.w800,
+                child: Center(
+                  child: Text(
+                    'Book Now',
+                    style: TextStyle(
+                      fontFamily: 'Poppins',
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
                 ),
               ),
             ),
 
-            const SizedBox(width: 12),
-
+            SizedBox(width: 30,),
             // Chat Button
-            Expanded(
+            SizedBox(
+              height: 52,
+              width: 156,
               child: OutlinedButton(
                 onPressed: onChat,
                 style: OutlinedButton.styleFrom(
-                  side: BorderSide(
-                    color: Color(0xff797979),
-                    width: 1.5,
-                  ),
-                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  side: BorderSide(color: Color(0xff797979), width: 1.5),
+                  padding: const EdgeInsets.symmetric(vertical: 10),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8),
                   ),
@@ -79,8 +86,8 @@ class ActionButtons extends StatelessWidget {
                   style: TextStyle(
                     fontFamily: 'Poppins',
                     fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    color: Color(0xff797979)
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xff797979),
                   ),
                 ),
               ),
