@@ -52,7 +52,15 @@ class _BodyAiAnalysisState extends State<BodyAiAnalysis> {
 
         const SizedBox(height: 44),
 
+        // CustomGalleryAnalysis(
+        //   onImageSelected: (newGalleryPath) {
+        //     setState(() {
+        //       displayImagePath = newGalleryPath;
+        //     });
+        //   },
+        // ),
         CustomGalleryAnalysis(
+          currentPath: displayImagePath, // باصي المسار المتغير هنا
           onImageSelected: (newGalleryPath) {
             setState(() {
               displayImagePath = newGalleryPath;
