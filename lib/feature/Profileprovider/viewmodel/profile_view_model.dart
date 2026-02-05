@@ -23,7 +23,6 @@ class ProfileViewModel {
     required this.previousWorkProfileProvider,
   });
 
-  // ✅ Factory constructor لإنشاء من Provider مباشرة
   factory ProfileViewModel.fromProvider(
       Provider provider, {
         String? customAbout,
@@ -119,7 +118,7 @@ class ProfileViewModel {
         id: 'r$index',
         userName: 'User ${index + 1}',
         rating: 4.0 + (index * 0.1),
-        comment: 'Great work, highly recommended!',
+        comment: ' The best one who saves me.',
         date: DateTime.now().subtract(Duration(days: index * 30)),
         userImage: AppImages.userImageReview,
       ),
@@ -159,7 +158,6 @@ class ProfileViewModel {
     return ProfileViewModel.fromProvider(mockProvider);
   }
 
-  // Actions مع context
   void bookNow(BuildContext context) {
     Navigator.push(
       context,

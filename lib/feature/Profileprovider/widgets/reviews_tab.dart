@@ -1,5 +1,7 @@
+import 'package:build_guard/core/constant/images_const.dart';
 import 'package:build_guard/feature/Profileprovider/models/reviews.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 class ReviewsTab extends StatelessWidget {
   final List<ReviewsProfileProvider> reviews;
@@ -65,7 +67,7 @@ class ReviewsTab extends StatelessWidget {
               itemCount: reviews.length,
               separatorBuilder: (context, index) => Padding(
                 padding: const EdgeInsets.symmetric(vertical: 12),
-                child: Divider(color: Colors.grey[200], thickness: 1),
+                child: Divider(color: Color(0xffC8C7C7), thickness: 1.2),
               ),
               itemBuilder: (context, index) {
                 final review = reviews[index];
@@ -87,45 +89,50 @@ class ReviewsTab extends StatelessWidget {
                           child: ClipOval(
                             child: review.userImage != null
                                 ? Image.asset(
-                              review.userImage!,
-                              fit: BoxFit.cover,
-                            )
+                                    review.userImage!,
+                                    fit: BoxFit.cover,
+                                  )
                                 : Icon(
-                              Icons.person,
-                              size: 28,
-                              color: Colors.grey[400],
-                            ),
+                                    Icons.person,
+                                    size: 28,
+                                    color: Colors.grey[400],
+                                  ),
                           ),
                         ),
+
                         const SizedBox(width: 12),
                         Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                review.userName,
-                                style: const TextStyle(
-                                  fontFamily: 'Poppins',
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w600,
-                                  color: Colors.black87,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              vertical: 4,
+                              horizontal: 10,
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  review.userName,
+                                  style: const TextStyle(
+                                    fontFamily: 'Poppins',
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w600,
+                                    color: Color(0xff121212),
+                                  ),
                                 ),
-                              ),
-                              const SizedBox(height: 4),
-                              Row(
-                                children: List.generate(5, (starIndex) {
-                                  return Icon(
-                                    starIndex < review.rating.floor()
-                                        ? Icons.star
-                                        : (starIndex < review.rating
-                                        ? Icons.star_half
-                                        : Icons.star_outline),
-                                    size: 16,
-                                    color: const Color(0xFFFFA000),
-                                  );
-                                }),
-                              ),
-                            ],
+                                const SizedBox(height: 4),
+                                Align(
+                                  alignment: Alignment.centerLeft,
+                                  child: Text(
+                                    dateFormate(review),
+                                    style: TextStyle(
+                                      fontFamily: 'Poppins',
+                                      fontSize: 13,
+                                      color: Color(0xff797979),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                         Container(
@@ -137,14 +144,25 @@ class ReviewsTab extends StatelessWidget {
                             color: const Color(0xFFFFF3E0),
                             borderRadius: BorderRadius.circular(12),
                           ),
-                          child: Text(
-                            review.rating.toStringAsFixed(1),
-                            style: const TextStyle(
-                              fontFamily: 'Poppins',
-                              fontSize: 13,
-                              fontWeight: FontWeight.w600,
-                              color: Color(0xFFFFA000),
+                          child:   Padding(
+                            padding: const EdgeInsets.symmetric(
+                              vertical: 4,
                             ),
+                            child: Row(
+                              children: List.generate(1, (starIndex) {
+                                return Padding(
+                                  padding: const EdgeInsets.only(right: 2),
+                                  child: Image.asset(
+                                    starIndex < review.rating
+                                        ? AppImages.rateLike
+                                        : AppImages.rateLike,
+                                    width: 88,
+                                    height: 20,
+                                  ),
+                                );
+                              }),
+                            ),
+
                           ),
                         ),
                       ],
@@ -154,11 +172,42 @@ class ReviewsTab extends StatelessWidget {
                       review.comment,
                       style: TextStyle(
                         fontFamily: 'Poppins',
-                        fontSize: 14,
+                        fontSize: 16,
                         fontWeight: FontWeight.w400,
-                        color: Colors.grey[700],
+                        color: Color(0xff121212),
                         height: 1.5,
                       ),
+                    ),
+                    SizedBox(height: 8),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        Image.asset(
+                          AppImages.likeReviews,
+                          width: 20,
+                          height: 20,
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          'helpful',
+                          style: TextStyle(
+                            fontFamily: 'Poppins',
+                            fontSize: 16,
+                            fontWeight: FontWeight.w400,
+                            color: Color(0xff818181),
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          '(24)',
+                          style: TextStyle(
+                            fontFamily: 'Poppins',
+                            fontSize: 16,
+                            fontWeight: FontWeight.w400,
+                            color: Color(0xff818181),
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 );
@@ -168,5 +217,10 @@ class ReviewsTab extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  String dateFormate(ReviewsProfileProvider review) {
+    final date = DateTime.parse(review.date.toString());
+    return DateFormat('MMMM d, yyyy').format(date);
   }
 }

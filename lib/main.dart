@@ -29,7 +29,7 @@ class BuildGuard extends StatelessWidget {
         ),
 
         onGenerateRoute: generatedRoute,
-        initialRoute: AppRoute.citizenHome,
+        initialRoute: AppRoute.signUp,
         debugShowCheckedModeBanner: false,
       ),
     );

@@ -14,4 +14,7 @@ class AppImages{
   static const String previousWork6="assets/images/previous_work6.png";
   static const String previousWork7="assets/images/previous_work7.png";
   static const String previousWork8="assets/images/previous_work8.png";
+  static const String likeReviews="assets/icon/solar_like-linear (1).png";
+  static const String rateLike="assets/icon/Rate.png";
+
 }
