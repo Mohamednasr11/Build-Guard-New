@@ -6,7 +6,8 @@ class ProviderScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-        body: ProviderHomeScreen.providerHome());
+    return const Scaffold(
+      body: ProviderHomeScreen.providerHome(),
+    );
   }
 }

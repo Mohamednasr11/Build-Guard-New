@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AboutTab extends StatelessWidget {
   final String aboutText;
@@ -9,18 +10,18 @@ class AboutTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
       child: Container(
         width: double.infinity,
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.all(16.r),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(8.r),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.06),
-              blurRadius: 12,
-              offset: const Offset(0, 4),
+              color: Colors.black.withValues(alpha: .06),
+              blurRadius: 12.r,
+              offset: Offset(0.w, 4.h),
             ),
           ],
         ),
@@ -28,56 +29,56 @@ class AboutTab extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text(
+            Text(
               'About',
               style: TextStyle(
                 fontFamily: 'Poppins',
-                fontSize: 20,
+                fontSize: 20.sp,
                 fontWeight: FontWeight.bold,
-                color: Color(0xff121212),
+                color: const Color(0xff121212),
               ),
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: 12.h),
             Text(
               aboutText,
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: 'Poppins',
-                fontSize: 16,
+                fontSize: 16.sp,
                 fontWeight: FontWeight.w400,
-                color: Color(0xff797979),
+                color: const Color(0xff797979),
               ),
             ),
-            const SizedBox(height: 24),
-            const Text(
+            SizedBox(height: 24.h),
+            Text(
               'Skills',
               style: TextStyle(
                 fontFamily: 'Poppins',
-                fontSize: 20,
+                fontSize: 20.sp,
                 fontWeight: FontWeight.bold,
-                color: Color(0xff121212),
+                color: const Color(0xff121212),
               ),
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: 12.h),
             Wrap(
-              spacing: 10,
-              runSpacing: 10,
+              spacing: 10.w,
+              runSpacing: 10.h,
               children: skills.map((skill) {
                 return Container(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 10,
-                    horizontal: 12,
+                  padding: EdgeInsets.symmetric(
+                    vertical: 10.h,
+                    horizontal: 12.w,
                   ),
                   decoration: BoxDecoration(
                     color: const Color(0xFFF5F7FA),
-                    borderRadius: BorderRadius.circular(24),
+                    borderRadius: BorderRadius.circular(24.r),
                   ),
                   child: Text(
                     skill,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontFamily: 'Poppins',
-                      fontSize: 13,
+                      fontSize: 13.sp,
                       fontWeight: FontWeight.w500,
-                      color: Color(0xFF013958),
+                      color: const Color(0xFF013958),
                     ),
                   ),
                 );

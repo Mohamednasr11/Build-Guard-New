@@ -86,10 +86,10 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
                         viewModel: ProviderViewModel(providers[index]),
                         onTap: () {
                           Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) =>
-                                   ProfileProviderScreen.fromProvider(provider: providers[index]),)
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    ProfileProviderScreen.fromProvider(provider: providers[index]),)
                           );
                         },
                       );

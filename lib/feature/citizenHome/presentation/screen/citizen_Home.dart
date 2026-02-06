@@ -1,10 +1,10 @@
 import 'package:build_guard/core/constant/color_const.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/screen/home_ai_analysis.dart';
-import 'package:build_guard/feature/Profileprovider/presentation/screen/Profile_Page_provider.dart';
+import 'package:build_guard/feature/Profileprovider/presentation/screen/profile_screen.dart';
 import 'package:build_guard/feature/RequestsProvider/presentation/screen/Requests_Provider.dart';
 import 'package:build_guard/feature/citizenHome/presentation/widget/citizen_bottom_navBar.dart';
 import 'package:build_guard/feature/citizenHome/presentation/widget/body_home_citizen.dart';
-import 'package:build_guard/feature/providerPage/presentation/screen/providerHome.dart';
+import 'package:build_guard/feature/providerPage/presentation/screen/provider_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
@@ -90,7 +90,7 @@ class _CitizenHomeState extends State<CitizenHome> {
         });
       }
     } finally {
-      _isPickerActive = false; 
+      _isPickerActive = false;
     }
   }
 }

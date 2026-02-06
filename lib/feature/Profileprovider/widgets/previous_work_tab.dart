@@ -1,5 +1,6 @@
 import 'package:build_guard/feature/Profileprovider/models/previous_work.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class PreviousWorkTab extends StatelessWidget {
   final PreviousWorkProfileProvider previousWork;
@@ -12,18 +13,18 @@ class PreviousWorkTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
       child: Container(
         width: double.infinity,
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.all(16.r),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(8.r),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.06),
-              blurRadius: 12,
-              offset: const Offset(0, 4),
+              color: Colors.black.withValues(alpha: .06),
+              blurRadius: 12.r,
+              offset: Offset(0.w, 4.h),
             ),
           ],
         ),
@@ -31,26 +32,26 @@ class PreviousWorkTab extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text(
+            Text(
               'Previous Work',
               style: TextStyle(
                 fontFamily: 'Poppins',
-                fontSize: 20,
+                fontSize: 20.sp,
                 fontWeight: FontWeight.bold,
-                color: Color(0xff121212),
+                color: const Color(0xff121212),
               ),
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: 16.h),
             previousWork.images.isEmpty
                 ? _emptyState()
                 : GridView.builder(
-               padding: EdgeInsets.zero,
+              padding: EdgeInsets.zero,
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 3,
-                crossAxisSpacing: 10,
-                mainAxisSpacing: 10,
+                crossAxisSpacing: 10.w,
+                mainAxisSpacing: 10.h,
                 childAspectRatio: 1,
               ),
               itemCount: previousWork.images.length,
@@ -59,7 +60,7 @@ class PreviousWorkTab extends StatelessWidget {
                 return GestureDetector(
                   onTap: () => _showImageDialog(context, image),
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(8.r),
                     child: Image.asset(
                       image,
                       fit: BoxFit.cover,
@@ -76,13 +77,13 @@ class PreviousWorkTab extends StatelessWidget {
 
   Widget _emptyState() {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 40),
+      padding: EdgeInsets.symmetric(vertical: 40.h),
       child: Center(
         child: Text(
           'No previous work to display',
           style: TextStyle(
             fontFamily: 'Poppins',
-            fontSize: 16,
+            fontSize: 16.sp,
             color: Colors.grey[600],
           ),
         ),
@@ -96,7 +97,7 @@ class PreviousWorkTab extends StatelessWidget {
       builder: (_) => Dialog(
         backgroundColor: Colors.transparent,
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(20.r),
           child: Image.asset(imagePath),
         ),
       ),
