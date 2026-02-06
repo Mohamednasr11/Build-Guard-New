@@ -2,15 +2,14 @@ import 'package:build_guard/core/routes/route.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/screen/analysis_result_image.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/screen/home_ai_analysis.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/screen/progress_image_prossing.dart';
-import 'package:build_guard/feature/auth/SignUp/presentation/view/screen/Sign_Up_screen.dart';
+import 'package:build_guard/feature/Profileprovider/presentation/screen/profile_provider_screen.dart';
+import 'package:build_guard/feature/auth/SignUp/presentation/view/screen/sign_up_screen.dart';
 import 'package:build_guard/feature/auth/login/presentation/screen/log_In_screen.dart';
 import 'package:build_guard/feature/citizenHome/presentation/screen/Maintenance_Tips.dart';
 import 'package:build_guard/feature/citizenHome/presentation/screen/citizen_Home.dart';
 import 'package:build_guard/feature/governmentHome/presentation/screen/government_Home.dart';
 import 'package:build_guard/feature/providerHome/views/screens/provider_home_screen.dart';
-
 import 'package:build_guard/feature/splash/presentation/screens/onbording_screen.dart';
-
 import 'package:build_guard/feature/splash/presentation/screens/splash.dart';
 import 'package:flutter/material.dart';
 
@@ -32,9 +31,12 @@ Route generatedRoute(settings) {
     case AppRoute.citizenHome:
       // Assuming you have a CitizenHomeScreen defined somewhere
       return _createRoute(CitizenHome());
-    case AppRoute.providerHome:
+    case AppRoute.providerHomeScreen:
       // Assuming you have a ProviderHomeScreen defined somewhere
-      return _createRoute(ProviderHomeScreen.providerHome());
+      return _createRoute(ProviderHomeScreen());
+    case AppRoute.profileProviderHome:
+      // Assuming you have a ProfileProviderScreen defined somewhere
+      return _createRoute(ProfileProviderScreen.fromHome());
     case AppRoute.governmentHome:
       // Assuming you have a GovernmentHomeScreen defined somewhere
       return _createRoute(GovernmentHome());

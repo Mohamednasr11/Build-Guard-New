@@ -1,3 +1,4 @@
+import 'package:build_guard/feature/Profileprovider/presentation/screen/profile_provider_screen.dart';
 import 'package:flutter/material.dart';
 
 class ProfileProvider extends StatelessWidget {
@@ -5,6 +6,6 @@ class ProfileProvider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(body: Center(child: Text('Profile Citizen Screen')));
+    return Scaffold(body: ProfileProviderScreen.fromHome());
   }
 }
