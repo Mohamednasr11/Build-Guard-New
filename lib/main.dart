@@ -4,6 +4,7 @@ import 'package:build_guard/feature/providerHome/bloc/search_bloc.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -13,24 +14,24 @@ void main() {
 class BuildGuard extends StatelessWidget {
   const BuildGuard({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
-      providers: [
-        BlocProvider(
-          create: (context) => SearchBloc(),
-        ),
-
-      ],
-      child: MaterialApp(
-        theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-        ),
-
-        onGenerateRoute: generatedRoute,
-        initialRoute: AppRoute.SplashScreen,
-        debugShowCheckedModeBanner: false,
+      providers: [BlocProvider(create: (context) => SearchBloc())],
+      child: ScreenUtilInit(
+        designSize: const Size(375, 812),
+        minTextAdapt: true,
+        splitScreenMode: true,
+        builder: (_, __) {
+          return MaterialApp(
+            debugShowCheckedModeBanner: false,
+            theme: ThemeData(
+              colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+            ),
+            onGenerateRoute: generatedRoute,
+            initialRoute: AppRoute.SplashScreen, // أو signUp واحد بس
+          );
+        },
       ),
     );
   }

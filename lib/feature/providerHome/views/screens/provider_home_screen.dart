@@ -92,7 +92,7 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
                                   ProfileProviderScreen.fromProvider(
                                     provider: providers[index],
                                   ),
-                            )
+                            ),
                           );
                         },
                       );
