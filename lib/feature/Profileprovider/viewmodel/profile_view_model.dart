@@ -1,6 +1,6 @@
 import 'package:build_guard/core/constant/images_const.dart';
-import 'package:build_guard/feature/BookProvider/presentation/screen/BookProvider.dart';
-import 'package:build_guard/feature/ChatProvider/presentation/screens/chat_screen.dart';
+import 'package:build_guard/core/routes/route.dart';
+import 'package:build_guard/feature/ChatProvider/models/chat_arguments.dart';
 import 'package:flutter/material.dart';
 import 'package:build_guard/core/constant/color_const.dart';
 import 'package:build_guard/feature/Profileprovider/models/about.dart';
@@ -154,23 +154,24 @@ class ProfileViewModel {
       isAvailable: true,
       isVerified: true,
     );
-
     return ProfileViewModel.fromProvider(mockProvider);
   }
 
   void bookNow(BuildContext context) {
-    Navigator.push(
+    Navigator.pushNamed(
       context,
-      MaterialPageRoute(builder: (_) => BookProvider()),
+      AppRoute.bookProvider,
     );
   }
-
   void startChat(BuildContext context) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (_) => ChatScreen()),
-    );
-  }
+    Navigator.pushNamed(
+        context,
+        AppRoute.chatScreen,
+        arguments: ChatScreenArguments(provider: provider)
+  );
+}
+
+
 }
 
 // Tab Management
