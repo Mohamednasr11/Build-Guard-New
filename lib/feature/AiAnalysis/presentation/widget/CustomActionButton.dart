@@ -1,4 +1,3 @@
-// زر مخصص
 import 'package:flutter/material.dart';
 
 class CustomActionButton extends StatelessWidget {
@@ -8,6 +7,7 @@ class CustomActionButton extends StatelessWidget {
   final VoidCallback onPressed;
 
   const CustomActionButton({
+    super.key,
     required this.text,
     required this.bgColor,
     required this.textColor,
@@ -16,7 +16,8 @@ class CustomActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 300), // وقت الأنيميشن
       width: double.infinity,
       height: 44,
       child: ElevatedButton(
@@ -26,9 +27,13 @@ class CustomActionButton extends StatelessWidget {
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(8),
-            side: bgColor == Colors.white
-                ? BorderSide(color: Color(0xFF003354))
-                : BorderSide.none,
+            side: BorderSide(
+              // الإطار يظهر فقط عندما تكون الخلفية بيضاء
+              color: bgColor == Colors.white
+                  ? const Color(0xFF003354)
+                  : Colors.transparent,
+              width: 1.5,
+            ),
           ),
         ),
         child: Text(
@@ -43,6 +48,3 @@ class CustomActionButton extends StatelessWidget {
     );
   }
 }
-
-// صف معلومات مخصص
- 

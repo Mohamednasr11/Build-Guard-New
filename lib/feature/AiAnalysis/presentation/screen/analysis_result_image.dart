@@ -1,7 +1,7 @@
 import 'package:build_guard/core/constant/color_const.dart';
 import 'package:build_guard/feature/AiAnalysis/data/model/AnalysisResultModel.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/widget/body_result_analysis.dart';
-import 'package:build_guard/feature/auth/SignUp/presentation/view/widget/custom_app_bar.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -15,7 +15,8 @@ class AnalysisResultImage extends StatefulWidget {
 
 class _AnalysisResultImageState extends State<AnalysisResultImage>
     with SingleTickerProviderStateMixin {
-  final dataModel = AnalysisResultModel(riskScore: 68);
+  final dataModel = AnalysisResultModel(riskScore: 90);//
+
 
   @override
   Widget build(BuildContext context) {
@@ -27,10 +28,10 @@ class _AnalysisResultImageState extends State<AnalysisResultImage>
           backgroundColor: AppColor.backgroundColor,
           elevation: 0,
           centerTitle: true,
-          title: Text("Analysis Result",style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.w700
-          ),),
+          title: Text(
+            "Analysis Result",
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+          ),
           leading: IconButton(
             onPressed: () {
               Navigator.pop(context);

@@ -24,7 +24,10 @@ class BodyResultAnalysis extends StatelessWidget {
         // إضافة Padding حول الأزرار لضمان التنسيق
         const Padding(
           padding: EdgeInsets.symmetric(horizontal: 20),
-          child: Buildactionsection(),
+          child: Buildactionsection(
+
+            
+          ),
         ),
       ],
     );

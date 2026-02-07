@@ -67,17 +67,31 @@ class _BuildResultCardState extends State<BuildResultCard>
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                // 1. الجزء الخاص بالعداد (Custom Gauge)
                 SizedBox(
-                  height: 130,
-                  width: 240,
-                  child: CustomPaint(
-                    painter: CustomGaugePainter(
-                      score: _scoreAnimation.value,
-                      needleColor: widget.dataModel.color,
-                    ),
+                  width: 155, // العرض الثابت المطلوب
+                  height: 80.6, // الارتفاع الثابت المطلوب
+                  child: LayoutBuilder(
+                    builder: (context, constraints) {
+                      return AnimatedBuilder(
+                        animation: _scoreAnimation,
+                        builder: (context, child) {
+                          return CustomPaint(
+                            // استخدام constraints لضمان التجاوب إذا تغير الحجم الأب
+                            size: Size(
+                              constraints.maxWidth,
+                              constraints.maxHeight,
+                            ),
+                            painter: CustomGaugePainter(
+                              score: _scoreAnimation.value,
+                              needleColor: widget.dataModel.color,
+                            ),
+                          );
+                        },
+                      );
+                    },
                   ),
                 ),
+                SizedBox(height: 8),
 
                 // 2. نص حالة الخطورة مع تأثير Fade بسيط
                 Opacity(
@@ -85,10 +99,10 @@ class _BuildResultCardState extends State<BuildResultCard>
                   child: Text(
                     widget.dataModel.label,
                     style: TextStyle(
-                      fontSize: 26,
-                      fontWeight: FontWeight.w900,
+                      fontSize: 24,
+                      fontWeight: FontWeight.w700,
                       color: widget.dataModel.color,
-                      letterSpacing: 0.5,
+                    
                     ),
                   ),
                 ),
@@ -97,33 +111,35 @@ class _BuildResultCardState extends State<BuildResultCard>
 
                 // 3. تفاصيل التحليل (Custom Info Rows)
                 CustomInfoRow(
-                  icon: Icons.analytics_outlined,
+                  svgPath: "assets/icon/Risk.svg",
                   title: "Risk Score",
                   value: "${_scoreAnimation.value.toInt()}",
                   iconColor: widget.dataModel.color,
+                  titleColor: widget.dataModel.color, // لون العنوان
+                  valueColor: widget.dataModel.color, // لون القيمة (الرقم)
                 ),
 
                 const Divider(height: 24, thickness: 0.8),
 
                 const CustomInfoRow(
-                  icon: Icons.bug_report_outlined,
+                  svgPath: "assets/icon/Defect.svg",
                   title: "Total Defects",
                   value: "3",
-                  iconColor: Colors.blueGrey,
+                  iconColor: Color(0xff797979),
                 ),
 
                 const CustomInfoRow(
-                  icon: Icons.track_changes_outlined,
-                  title: "AI Confidence",
+                  svgPath: "assets/icon/Covarge.svg",
+                  title: "Coverage",
                   value: "89%",
-                  iconColor: Colors.blueGrey,
+                  iconColor: Color(0xff797979),
                 ),
 
                 const CustomInfoRow(
-                  icon: Icons.track_changes_outlined,
-                  title: "AI Confidence",
+                  svgPath: "assets/icon/Convedence.svg",
+                  title: "Avg. Confidence",
                   value: "89%",
-                  iconColor: Colors.blueGrey,
+                  iconColor: Color(0xff797979),
                 ),
               ],
             ),

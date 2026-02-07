@@ -14,5 +14,5 @@ class AppRoute {
   static const String maintenanceTips = "MaintenanceTips";
   static const String progressImageProssing = "ProgressImageProssing";
   static const String analysisResultImage = "AnalysisResultImage";
-
+  static const String viewfullreportSolution = "ViewfullreportSolution";
 }
