@@ -48,7 +48,7 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
       body: Column(
         children: [
           // Custom AppBar
-          const CustomAppBar(),
+          const CustomSearchAppBar(),
           Expanded(
             child: BlocBuilder<SearchBloc, SearchState>(
               builder: (context, state) {
