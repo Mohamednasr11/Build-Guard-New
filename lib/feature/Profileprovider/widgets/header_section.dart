@@ -10,42 +10,48 @@ class HeaderSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isTablet = MediaQuery.of(context).size.shortestSide >= 600;
+
+    final double avatarSize = isTablet ? 160.w : 120.w;
+    final double nameFontSize = isTablet ? 26.sp : 22.sp;
+    final double professionFontSize = isTablet ? 18.sp : 16.sp;
+
     return Container(
       width: double.infinity,
-      decoration: const BoxDecoration(color: Color(0xffe0e0e0)),
+      color: const Color(0xffe0e0e0),
       child: SafeArea(
         bottom: false,
         child: Column(
           children: [
-            // Back Button
+            /// 🔙 Back Button
             Align(
               alignment: Alignment.centerLeft,
               child: Padding(
                 padding: EdgeInsets.only(left: 8.w, top: 8.h),
                 child: IconButton(
-                  icon: Icon(Icons.arrow_back, color: Colors.black87),
+                  icon: const Icon(Icons.arrow_back, color: Colors.black87),
                   onPressed: () => Navigator.pop(context),
                 ),
               ),
             ),
 
-            SizedBox(height: 8.h),
+            SizedBox(height: 12.h),
 
-            // Profile Image with Verified Badge
+            /// 👤 Profile Image + Verified
             Stack(
               clipBehavior: Clip.none,
               children: [
                 Container(
-                  width: 120.w,
-                  height: 120.h,
+                  width: avatarSize,
+                  height: avatarSize,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    border: Border.all(color: Colors.white, width: 4.w),
+                    border: Border.all(color: Colors.white, width: 5.w),
                     boxShadow: [
                       BoxShadow(
                         color: Colors.black.withValues(alpha: .1),
                         blurRadius: 10.r,
-                        offset: Offset(0.w, 5.h),
+                        offset: const Offset(0, 5),
                       ),
                     ],
                   ),
@@ -56,21 +62,22 @@ class HeaderSection extends StatelessWidget {
                     ),
                   ),
                 ),
-                // Verified Badge
+
+                /// ✅ Verified Badge
                 if (viewModel.isVerified)
                   Positioned(
-                    bottom: 5.h,
-                    right: 5.w,
+                    bottom: 6.h,
+                    right: 6.w,
                     child: Container(
-                      padding: EdgeInsets.all(2.r),
+                      padding: EdgeInsets.all(3.r),
                       decoration: const BoxDecoration(
                         color: Colors.white,
                         shape: BoxShape.circle,
                       ),
                       child: Image.asset(
                         AppImages.verified,
-                        width: 24.w,
-                        height: 24.h,
+                        width: isTablet ? 28.w : 24.w,
+                        height: isTablet ? 28.h : 24.h,
                       ),
                     ),
                   ),
@@ -79,25 +86,27 @@ class HeaderSection extends StatelessWidget {
 
             SizedBox(height: 16.h),
 
-            // Name
+            /// 🧑 Name
             Text(
               viewModel.displayName,
+              textAlign: TextAlign.center,
               style: TextStyle(
                 fontFamily: 'Poppins',
-                fontSize: 22.sp,
+                fontSize: nameFontSize,
                 fontWeight: FontWeight.w600,
                 color: Colors.black87,
               ),
             ),
 
-            SizedBox(height: 4.h),
+            SizedBox(height: 6.h),
 
-            // Profession
+            /// 💼 Profession
             Text(
               viewModel.displayProfession,
+              textAlign: TextAlign.center,
               style: TextStyle(
                 fontFamily: 'Poppins',
-                fontSize: 16.sp,
+                fontSize: professionFontSize,
                 fontWeight: FontWeight.w400,
                 color: Colors.grey[600],
               ),
@@ -105,18 +114,22 @@ class HeaderSection extends StatelessWidget {
 
             SizedBox(height: 12.h),
 
-            // Rating
+            /// ⭐ Rating
             if (viewModel.hasRating)
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.star, size: 20.sp, color: const Color(0xFFFFA000)),
-                  SizedBox(width: 4.w),
+                  Icon(
+                    Icons.star,
+                    size: isTablet ? 22.sp : 20.sp,
+                    color: const Color(0xFFFFA000),
+                  ),
+                  SizedBox(width: 6.w),
                   Text(
                     viewModel.ratingText,
                     style: TextStyle(
                       fontFamily: 'Poppins',
-                      fontSize: 15.sp,
+                      fontSize: isTablet ? 16.sp : 15.sp,
                       fontWeight: FontWeight.w600,
                       color: Colors.black87,
                     ),
@@ -126,7 +139,7 @@ class HeaderSection extends StatelessWidget {
                     viewModel.displayReviewCount,
                     style: TextStyle(
                       fontFamily: 'Poppins',
-                      fontSize: 15.sp,
+                      fontSize: isTablet ? 16.sp : 15.sp,
                       fontWeight: FontWeight.w400,
                       color: Colors.grey[600],
                     ),
