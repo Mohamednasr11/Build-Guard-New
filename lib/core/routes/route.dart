@@ -15,4 +15,5 @@ class AppRoute {
   static const String progressImageProssing = "ProgressImageProssing";
   static const String analysisResultImage = "AnalysisResultImage";
   static const String viewfullreportSolution = "ViewfullreportSolution";
+  static const String chatScreen = "ChatScreen";
 }

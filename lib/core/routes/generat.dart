@@ -2,6 +2,7 @@ import 'package:build_guard/core/routes/route.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/screen/analysis_result_image.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/screen/home_ai_analysis.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/screen/progress_image_prossing.dart';
+import 'package:build_guard/feature/ChatProvider/presentation/screens/chat_screen.dart';
 import 'package:build_guard/feature/Profileprovider/presentation/screen/profile_provider_screen.dart';
 import 'package:build_guard/feature/auth/SignUp/presentation/view/screen/sign_up_screen.dart';
 import 'package:build_guard/feature/auth/login/presentation/screen/log_In_screen.dart';
@@ -40,6 +41,9 @@ Route generatedRoute(settings) {
     case AppRoute.governmentHome:
       // Assuming you have a GovernmentHomeScreen defined somewhere
       return _createRoute(GovernmentHome());
+      case AppRoute.chatSscreen:
+      // Assuming you have a ChatScreen defined somewhere
+      return _createRoute(ChatScreen());
     case AppRoute.maintenanceTips:
       // Assuming you have a GovernmentHomeScreen defined somewhere
       return _createRoute(MaintenanceTips());
