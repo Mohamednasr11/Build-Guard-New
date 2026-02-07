@@ -3,12 +3,12 @@ import 'package:build_guard/feature/providerHome/bloc/search_event.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class CustomAppBar extends StatefulWidget {
+class CustomSearchAppBar extends StatefulWidget {
   final ValueChanged<String>? onSearchChanged;
   final VoidCallback? onFilterPressed;
   final bool showClearButton;
 
-  const CustomAppBar({
+  const CustomSearchAppBar({
     super.key,
     this.onSearchChanged,
     this.onFilterPressed,
@@ -16,10 +16,10 @@ class CustomAppBar extends StatefulWidget {
   });
 
   @override
-  State<CustomAppBar> createState() => _CustomAppBarState();
+  State<CustomSearchAppBar> createState() => _CustomSearchAppBarState();
 }
 
-class _CustomAppBarState extends State<CustomAppBar> {
+class _CustomSearchAppBarState extends State<CustomSearchAppBar> {
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _focusNode = FocusNode();
   bool _showClearButton = false;
