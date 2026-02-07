@@ -1,4 +1,4 @@
-import 'package:build_guard/feature/Profileprovider/view/profile_provider_screen.dart';
+import 'package:build_guard/feature/Profileprovider/presentation/screen/profile_provider_screen.dart';
 import 'package:flutter/material.dart';
 
 class ProfileProvider extends StatelessWidget {

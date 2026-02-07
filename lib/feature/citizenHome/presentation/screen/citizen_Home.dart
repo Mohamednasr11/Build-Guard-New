@@ -4,7 +4,11 @@ import 'package:build_guard/feature/Profileprovider/presentation/screen/profile_
 import 'package:build_guard/feature/RequestsProvider/presentation/screen/Requests_Provider.dart';
 import 'package:build_guard/feature/citizenHome/presentation/widget/citizen_bottom_navBar.dart';
 import 'package:build_guard/feature/citizenHome/presentation/widget/body_home_citizen.dart';
-import 'package:build_guard/feature/providerPage/presentation/screen/provider_screen.dart';
+
+import 'package:build_guard/feature/providerHome/views/screens/provider_home_screen.dart';
+
+
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
@@ -24,7 +28,7 @@ class _CitizenHomeState extends State<CitizenHome> {
   List<Widget> _getPages() {
     return [
       SingleChildScrollView(child: const BodyHomeCitizen()), // 0
-      const ProviderScreen(), // 1
+      const ProviderHomeScreen(), // 1
       AiAnalysis(imagePath: _capturedImagePath ?? ""), // 2 (حجزناه للكاميرا)
       const RequestsProvider(), // 3
       const ProfileProvider(), // 4

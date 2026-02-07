@@ -5,8 +5,9 @@ import 'package:image_picker/image_picker.dart';
 
 class CustomGalleryAnalysis extends StatefulWidget {
   final Function(String) onImageSelected;
+  final String currentPath;
 
-  const CustomGalleryAnalysis({super.key, required this.onImageSelected});
+  const CustomGalleryAnalysis({super.key, required this.onImageSelected, required this.currentPath});
 
   @override
   State<CustomGalleryAnalysis> createState() => _CustomGalleryAnalysisState();
@@ -46,7 +47,9 @@ class _CustomGalleryAnalysisState extends State<CustomGalleryAnalysis> {
 
           IconButton(
             onPressed: () {
-              Navigator.pushNamed(context, AppRoute.progressImageProssing);
+              Navigator.pushNamed(context, AppRoute.progressImageProssing,
+                arguments: widget.currentPath,
+              );
             },
             icon: SvgPicture.asset(
               "assets/icon/imageview.svg",

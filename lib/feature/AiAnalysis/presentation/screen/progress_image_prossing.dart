@@ -2,8 +2,8 @@ import 'package:build_guard/core/routes/route.dart';
 import 'package:flutter/material.dart';
 
 class ProgressImageProcessing extends StatefulWidget {
-  const ProgressImageProcessing({super.key});
-
+  const ProgressImageProcessing({super.key,required this.capturedImagePath,  });
+  final String? capturedImagePath;
   @override
   State<ProgressImageProcessing> createState() =>
       _ProgressImageProcessingState();
@@ -27,13 +27,16 @@ class _ProgressImageProcessingState extends State<ProgressImageProcessing>
     _navigateToResult();
   }
 
-  void _navigateToResult() async {
-    // هنا بنعمل تأخير وهمي لمدة 4 ثواني (كمحاكاة لوقت الموديل)
+void _navigateToResult() async {
     await Future.delayed(const Duration(seconds: 4));
 
     if (mounted) {
-      // مستقبلاً: ضع اللوجيك الخاص بك هنا للتأكد من وصول الداتا
-      Navigator.pushNamed(context,AppRoute.analysisResultImage);
+      // نمرر مسار الصورة الذي استلمناه من الكاميرا إلى الصفحة التالية
+      Navigator.pushNamed(
+        context,
+        AppRoute.analysisResultImage,
+        arguments: widget.capturedImagePath, // التعديل هنا
+      );
     }
   }
 
@@ -90,4 +93,5 @@ class _ProgressImageProcessingState extends State<ProgressImageProcessing>
       ),
     );
   }
+  
 }

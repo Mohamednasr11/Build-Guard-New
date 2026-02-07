@@ -76,7 +76,7 @@ void _navigateByRole(BuildContext context, String? selectedRole) {
       break;
 
     case 'Service Provider':
-      Navigator.pushReplacementNamed(context, AppRoute.providerHome);
+      Navigator.pushReplacementNamed(context, AppRoute.providerHomeScreen);
       break;
 
     case 'Government Entity':

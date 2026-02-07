@@ -22,15 +22,14 @@ class BuildGuard extends StatelessWidget {
         designSize: const Size(375, 812),
         minTextAdapt: true,
         splitScreenMode: true,
-        builder: (_, child) {
+        builder: (_, __) {
           return MaterialApp(
+            debugShowCheckedModeBanner: false,
             theme: ThemeData(
               colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
             ),
-
             onGenerateRoute: generatedRoute,
-            initialRoute: AppRoute.signUp,
-            debugShowCheckedModeBanner: false,
+            initialRoute: AppRoute.SplashScreen, // أو signUp واحد بس
           );
         },
       ),

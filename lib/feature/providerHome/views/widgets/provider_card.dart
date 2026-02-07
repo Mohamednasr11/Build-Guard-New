@@ -1,6 +1,6 @@
 
 import 'package:build_guard/core/constant/images_const.dart';
-import 'package:build_guard/feature/Profileprovider/view/profile_provider_screen.dart';
+import 'package:build_guard/feature/Profileprovider/presentation/screen/profile_provider_screen.dart';
 import 'package:build_guard/feature/providerHome/viewmodels/provider_view_model.dart';
 import 'package:flutter/material.dart';
 

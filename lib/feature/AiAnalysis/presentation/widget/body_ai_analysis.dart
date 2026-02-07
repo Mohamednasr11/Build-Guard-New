@@ -1,5 +1,5 @@
 import 'package:build_guard/feature/AiAnalysis/presentation/widget/custom_gallery_analysis.dart';
-import 'package:build_guard/feature/AiAnalysis/presentation/widget/custtom_appBar_analysis.dart';
+import 'package:build_guard/core/widget/custtom_appBar_analysis.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/widget/custom_Image_analysis.dart';
 import 'package:flutter/material.dart';
 
@@ -52,7 +52,15 @@ class _BodyAiAnalysisState extends State<BodyAiAnalysis> {
 
         const SizedBox(height: 44),
 
+        // CustomGalleryAnalysis(
+        //   onImageSelected: (newGalleryPath) {
+        //     setState(() {
+        //       displayImagePath = newGalleryPath;
+        //     });
+        //   },
+        // ),
         CustomGalleryAnalysis(
+          currentPath: displayImagePath, // باصي المسار المتغير هنا
           onImageSelected: (newGalleryPath) {
             setState(() {
               displayImagePath = newGalleryPath;

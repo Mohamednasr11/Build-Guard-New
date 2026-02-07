@@ -1,5 +1,5 @@
 import 'package:build_guard/core/routes/route.dart';
-import 'package:build_guard/feature/Profileprovider/view/profile_provider_screen.dart';
+import 'package:build_guard/feature/Profileprovider/presentation/screen/profile_provider_screen.dart';
 import 'package:build_guard/feature/providerHome/bloc/search_bloc.dart';
 import 'package:build_guard/feature/providerHome/bloc/search_event.dart';
 import 'package:build_guard/feature/providerHome/bloc/search_state.dart';
@@ -11,7 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ProviderHomeScreen extends StatefulWidget {
-  const ProviderHomeScreen.providerHome({super.key});
+  const ProviderHomeScreen({super.key});
 
   @override
   State<ProviderHomeScreen> createState() => _ProviderHomeScreenState();
@@ -86,10 +86,13 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
                         viewModel: ProviderViewModel(providers[index]),
                         onTap: () {
                           Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) =>
-                                    ProfileProviderScreen.fromProvider(provider: providers[index]),)
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  ProfileProviderScreen.fromProvider(
+                                    provider: providers[index],
+                                  ),
+                            ),
                           );
                         },
                       );

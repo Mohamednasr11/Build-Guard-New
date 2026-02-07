@@ -1,6 +1,6 @@
 import 'package:build_guard/feature/Profileprovider/viewmodel/profile_view_model.dart'
     hide PreviousWorkTab, ReviewsTab, AboutTab;
-import 'package:build_guard/feature/Profileprovider/widgets/sliver_app_bar_delegate.dart';
+import 'package:build_guard/feature/Profileprovider/presentation/widgets/sliver_app_bar_delegate.dart';
 import 'package:build_guard/feature/providerHome/models/provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
