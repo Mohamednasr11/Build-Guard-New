@@ -1,3 +1,4 @@
+import 'package:build_guard/core/constant/color_const.dart';
 import 'package:flutter/material.dart';
 
 class CustomActionButton extends StatelessWidget {
@@ -17,7 +18,7 @@ class CustomActionButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AnimatedContainer(
-      duration: const Duration(milliseconds: 300), // وقت الأنيميشن
+      duration: const Duration(milliseconds: 300),
       width: double.infinity,
       height: 44,
       child: ElevatedButton(
@@ -28,8 +29,7 @@ class CustomActionButton extends StatelessWidget {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(8),
             side: BorderSide(
-              // الإطار يظهر فقط عندما تكون الخلفية بيضاء
-              color: bgColor == Colors.white
+              color: bgColor != AppColor.primaryColor
                   ? const Color(0xFF003354)
                   : Colors.transparent,
               width: 1.5,
