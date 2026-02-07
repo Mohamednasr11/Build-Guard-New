@@ -32,7 +32,7 @@ class ReviewsTab extends StatelessWidget {
     }
 
     return SingleChildScrollView(
-      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
+      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
       child: Container(
         width: double.infinity,
         padding: EdgeInsets.all(16.r),

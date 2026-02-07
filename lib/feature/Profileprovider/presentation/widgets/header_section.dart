@@ -10,11 +10,10 @@ class HeaderSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isTablet = MediaQuery.of(context).size.shortestSide >= 600;
 
-    final double avatarSize = isTablet ? 160.w : 120.w;
-    final double nameFontSize = isTablet ? 26.sp : 22.sp;
-    final double professionFontSize = isTablet ? 18.sp : 16.sp;
+    final double avatarSize =  120.w;
+    final double nameFontSize = 22.sp;
+    final double professionFontSize = 16.sp;
 
     return Container(
       width: double.infinity,
@@ -23,7 +22,6 @@ class HeaderSection extends StatelessWidget {
         bottom: false,
         child: Column(
           children: [
-            /// 🔙 Back Button
             Align(
               alignment: Alignment.centerLeft,
               child: Padding(
@@ -37,7 +35,6 @@ class HeaderSection extends StatelessWidget {
 
             SizedBox(height: 12.h),
 
-            /// 👤 Profile Image + Verified
             Stack(
               clipBehavior: Clip.none,
               children: [
@@ -63,7 +60,6 @@ class HeaderSection extends StatelessWidget {
                   ),
                 ),
 
-                /// ✅ Verified Badge
                 if (viewModel.isVerified)
                   Positioned(
                     bottom: 6.h,
@@ -76,8 +72,8 @@ class HeaderSection extends StatelessWidget {
                       ),
                       child: Image.asset(
                         AppImages.verified,
-                        width: isTablet ? 28.w : 24.w,
-                        height: isTablet ? 28.h : 24.h,
+                        width:  24.w,
+                        height: 24.h,
                       ),
                     ),
                   ),
@@ -86,7 +82,6 @@ class HeaderSection extends StatelessWidget {
 
             SizedBox(height: 16.h),
 
-            /// 🧑 Name
             Text(
               viewModel.displayName,
               textAlign: TextAlign.center,
@@ -100,7 +95,6 @@ class HeaderSection extends StatelessWidget {
 
             SizedBox(height: 6.h),
 
-            /// 💼 Profession
             Text(
               viewModel.displayProfession,
               textAlign: TextAlign.center,
@@ -114,22 +108,16 @@ class HeaderSection extends StatelessWidget {
 
             SizedBox(height: 12.h),
 
-            /// ⭐ Rating
             if (viewModel.hasRating)
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(
-                    Icons.star,
-                    size: isTablet ? 22.sp : 20.sp,
-                    color: const Color(0xFFFFA000),
-                  ),
-                  SizedBox(width: 6.w),
+                  Image.asset(AppImages.star),
                   Text(
                     viewModel.ratingText,
                     style: TextStyle(
                       fontFamily: 'Poppins',
-                      fontSize: isTablet ? 16.sp : 15.sp,
+                      fontSize:  15.sp,
                       fontWeight: FontWeight.w600,
                       color: Colors.black87,
                     ),
@@ -139,7 +127,7 @@ class HeaderSection extends StatelessWidget {
                     viewModel.displayReviewCount,
                     style: TextStyle(
                       fontFamily: 'Poppins',
-                      fontSize: isTablet ? 16.sp : 15.sp,
+                      fontSize: 15.sp,
                       fontWeight: FontWeight.w400,
                       color: Colors.grey[600],
                     ),

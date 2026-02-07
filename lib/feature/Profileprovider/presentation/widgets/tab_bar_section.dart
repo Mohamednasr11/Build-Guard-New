@@ -8,62 +8,65 @@ class TabBarSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isTablet = MediaQuery.of(context).size.shortestSide >= 600;
-
-    return Container(
-      margin: EdgeInsets.symmetric(
-        horizontal: isTablet ? 24.w : 12.w,
-        vertical: isTablet ? 32.h : 24.h,
-      ),
+    return Padding(
       padding: EdgeInsets.symmetric(
-        horizontal: 10.w,
-        vertical: 8.h,
+        horizontal: 12.w,
+        vertical: 0.h,
       ),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(30.r),
-      ),
-      child: TabBar(
-        controller: tabController,
-        indicatorSize: TabBarIndicatorSize.tab,
-        dividerColor: Colors.transparent,
-        overlayColor: WidgetStateProperty.all(Colors.transparent),
-        splashBorderRadius: BorderRadius.circular(32.r),
-        indicator: BoxDecoration(
-          color: const Color(0xFF013958),
-          borderRadius: BorderRadius.circular(24.r),
+      child: Container(
+        margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 17.5.h),
+        padding: EdgeInsets.only(
+          left: 4.w,
+          right: 4.w,
+          top: 10.h,
+          bottom: 10.h,
         ),
-        labelColor: Colors.white,
-        unselectedLabelColor: const Color(0xff797979),
-        labelStyle: TextStyle(
-          fontFamily: 'Poppins',
-          fontSize: isTablet ? 16.sp : 15.sp,
-          fontWeight: FontWeight.w600,
+        decoration: BoxDecoration(
+          color:  Colors.white,
+          borderRadius: BorderRadius.circular(32.r),
         ),
-        unselectedLabelStyle: TextStyle(
-          fontFamily: 'Poppins',
-          fontSize: isTablet ? 15.sp : 14.sp,
-          fontWeight: FontWeight.w500,
+        child: TabBar(
+          controller: tabController,
+          indicatorSize: TabBarIndicatorSize.tab,
+          automaticIndicatorColorAdjustment: true,
+          indicatorAnimation: TabIndicatorAnimation.elastic,
+          dividerColor: Colors.transparent,
+          indicator: BoxDecoration(
+            color: const Color(0xFF013958),
+            borderRadius: BorderRadius.circular(24.r),
+          ),
+          indicatorPadding: EdgeInsets.zero,
+          labelPadding: EdgeInsets.zero,
+          labelColor: Colors.white,
+          unselectedLabelColor: const Color(0xFF797979),
+          labelStyle: TextStyle(
+            fontFamily: 'Poppins',
+            fontSize: 14.sp,
+            fontWeight: FontWeight.w600,
+          ),
+          unselectedLabelStyle: TextStyle(
+            fontFamily: 'Poppins',
+            fontSize: 14.sp,
+            fontWeight: FontWeight.w500,
+          ),
+          tabs: [
+            _buildTab('About'),
+            _buildTab('Previous Work'),
+            _buildTab('Reviews'),
+          ],
         ),
-        tabs: const [
-          Tab(child: _TabText('About')),
-          Tab(child: _TabText('Previous Work')),
-          Tab(child: _TabText('Reviews')),
-        ],
       ),
     );
   }
-}
 
-class _TabText extends StatelessWidget {
-  final String text;
-  const _TabText(this.text);
-
-  @override
-  Widget build(BuildContext context) {
-    return FittedBox(
-      fit: BoxFit.scaleDown,
-      child: Text(text, maxLines: 1),
+  Widget _buildTab(String text) {
+    return Container(
+      alignment: Alignment.center,
+      child: Text(
+        text,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      ),
     );
   }
 }

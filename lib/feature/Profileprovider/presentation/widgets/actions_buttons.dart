@@ -20,7 +20,7 @@ class ActionButtons extends StatelessWidget {
         left: 16.w,
         right: 16.w,
         bottom: 24.h,
-        top: 56.h,
+        top: 16.h,
       ),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.only(
@@ -38,69 +38,85 @@ class ActionButtons extends StatelessWidget {
       ),
       child: SafeArea(
         top: false,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            // Book Now Button
-            SizedBox(
-              height: 52.h,
-              width: 156.w,
-              child: ElevatedButton(
-                onPressed: isProviderAvailable ? onBookNow : null,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: isProviderAvailable
-                      ? const Color(0xFFFB8500)
-                      : Colors.grey[400],
-                  foregroundColor: Colors.white,
-                  elevation: 0,
-                  padding: EdgeInsets.symmetric(vertical: 10.h),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8.r),
-                  ),
-                  disabledBackgroundColor: Colors.grey[400],
-                  disabledForegroundColor: Colors.white,
-                ),
-                child: Center(
-                  child: Text(
-                    'Book Now',
-                    style: TextStyle(
-                      fontFamily: 'Poppins',
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ),
+            Container(
+              width: 40.w,
+              height: 4.h,
+              margin: EdgeInsets.only(bottom: 20.h),
+              decoration: BoxDecoration(
+                color: const Color(0xFF4A4A4A),
+                borderRadius: BorderRadius.circular(2.r),
               ),
             ),
 
-            SizedBox(width: 30.w),
+            // Buttons Row
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                // Book Now Button
+                SizedBox(
+                  height: 44.h,
+                  width: 140.w,
+                  child: ElevatedButton(
+                    onPressed: isProviderAvailable ? onBookNow : null,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: isProviderAvailable
+                          ? const Color(0xFFFB8500)
+                          : Colors.grey[400],
+                      foregroundColor: Colors.white,
+                      elevation: 0,
+                      padding: EdgeInsets.symmetric(vertical: 10.h),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8.r),
+                      ),
+                      disabledBackgroundColor: Colors.grey[400],
+                      disabledForegroundColor: Colors.white,
+                    ),
+                    child: Center(
+                      child: Text(
+                        'Book Now',
+                        style: TextStyle(
+                          fontFamily: 'Poppins',
+                          fontSize: 16.sp,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
 
-            // Chat Button
-            SizedBox(
-              height: 52.h,
-              width: 156.w,
-              child: OutlinedButton(
-                onPressed: onChat,
-                style: OutlinedButton.styleFrom(
-                  side: BorderSide(
-                    color: const Color(0xff797979),
-                    width: 1.5.w,
-                  ),
-                  padding: EdgeInsets.symmetric(vertical: 10.h),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8.r),
+                SizedBox(width: 30.w),
+
+                // Chat Button
+                SizedBox(
+                  height: 44.h,
+                  width: 140.w,
+                  child: OutlinedButton(
+                    onPressed: onChat,
+                    style: OutlinedButton.styleFrom(
+                      side: BorderSide(
+                        color: const Color(0xff797979),
+                        width: 1.5.w,
+                      ),
+                      padding: EdgeInsets.symmetric(vertical: 10.h),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8.r),
+                      ),
+                    ),
+                    child: Text(
+                      'Chat',
+                      style: TextStyle(
+                        fontFamily: 'Poppins',
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.bold,
+                        color: const Color(0xff797979),
+                      ),
+                    ),
                   ),
                 ),
-                child: Text(
-                  'Chat',
-                  style: TextStyle(
-                    fontFamily: 'Poppins',
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.bold,
-                    color: const Color(0xff797979),
-                  ),
-                ),
-              ),
+              ],
             ),
           ],
         ),

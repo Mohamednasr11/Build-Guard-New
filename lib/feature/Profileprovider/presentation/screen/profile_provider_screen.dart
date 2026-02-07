@@ -15,19 +15,11 @@ import '../widgets/actions_buttons.dart';
 class ProfileProviderScreen extends StatefulWidget {
   final Provider? provider;
 
-  const ProfileProviderScreen({
-    super.key,
-    this.provider,
-  });
+  const ProfileProviderScreen({super.key, this.provider});
 
-  const ProfileProviderScreen.fromHome({
-    super.key,
-  }) : provider = null;
+  const ProfileProviderScreen.fromHome({super.key}) : provider = null;
 
-  const ProfileProviderScreen.fromProvider({
-    super.key,
-    required this.provider,
-  });
+  const ProfileProviderScreen.fromProvider({super.key, required this.provider});
 
   @override
   State<ProfileProviderScreen> createState() => _ProfileProviderScreenState();
@@ -76,11 +68,7 @@ class _ProfileProviderScreenState extends State<ProfileProviderScreen>
       body: NestedScrollView(
         physics: const ClampingScrollPhysics(),
         headerSliverBuilder: (context, innerBoxIsScrolled) => [
-          SliverToBoxAdapter(
-            child: HeaderSection(
-              viewModel: _viewModel,
-            ),
-          ),
+          SliverToBoxAdapter(child: HeaderSection(viewModel: _viewModel)),
           SliverPersistentHeader(
             pinned: true,
             delegate: SliverAppBarDelegate(
@@ -98,9 +86,7 @@ class _ProfileProviderScreenState extends State<ProfileProviderScreen>
             PreviousWorkTab(
               previousWork: _viewModel.previousWorkProfileProvider,
             ),
-            ReviewsTab(
-              reviews: _viewModel.reviewsProfileProvider,
-            ),
+            ReviewsTab(reviews: _viewModel.reviewsProfileProvider),
           ],
         ),
       ),
