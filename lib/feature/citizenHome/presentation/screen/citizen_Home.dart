@@ -1,13 +1,12 @@
 import 'package:build_guard/core/constant/color_const.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/screen/home_ai_analysis.dart';
-import 'package:build_guard/feature/Profileprovider/presentation/screen/profile_screen.dart';
+
 import 'package:build_guard/feature/RequestsProvider/presentation/screen/Requests_Provider.dart';
 import 'package:build_guard/feature/citizenHome/presentation/widget/citizen_bottom_navBar.dart';
 import 'package:build_guard/feature/citizenHome/presentation/widget/body_home_citizen.dart';
+import 'package:build_guard/feature/profilecitizen/presentation/screen/Profile_Page_citizen.dart';
 
 import 'package:build_guard/feature/providerHome/views/screens/provider_home_screen.dart';
-
-
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -31,7 +30,7 @@ class _CitizenHomeState extends State<CitizenHome> {
       const ProviderHomeScreen(), // 1
       AiAnalysis(imagePath: _capturedImagePath ?? ""), // 2 (حجزناه للكاميرا)
       const RequestsProvider(), // 3
-      const ProfileProvider(), // 4
+      const ProfilePageCitizen(), // 4
     ];
   }
 
