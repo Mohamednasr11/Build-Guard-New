@@ -29,7 +29,7 @@ class BuildGuard extends StatelessWidget {
               colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
             ),
             onGenerateRoute: generatedRoute,
-            initialRoute: AppRoute.providerHomeScreen,
+            initialRoute: AppRoute.SplashScreen,
           );
         },
       ),

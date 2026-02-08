@@ -18,5 +18,11 @@ class AppImages{
   static const String rateLike="assets/icon/Rate.png";
   static const String backArrowChat="assets/icon/back_chat.png";
   static const String phone="assets/icon/Phone.png";
+  static const String sentByMe="assets/icon/sentByMe.png";
+  static const String document="assets/icon/document.svg";
+  static const String attach="assets/icon/attach.svg";
+  static const String camera="assets/icon/mdi-light_camera.svg";
+  static const String locationIcon="assets/icon/famicons_location-outline.svg";
+  static const String photoIcon="assets/icon/bitcoin-icons_photo-outline.svg";
 
 }

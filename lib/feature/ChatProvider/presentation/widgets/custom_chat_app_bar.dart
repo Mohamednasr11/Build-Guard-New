@@ -81,6 +81,7 @@ class CustomChatAppBar extends StatelessWidget {
                 child: Text(
                   provider.name,
                   style: TextStyle(
+                    fontFamily: 'Poppins',
                     fontSize: 18.sp,
                     fontWeight: FontWeight.w700,
                     color: Colors.white,
