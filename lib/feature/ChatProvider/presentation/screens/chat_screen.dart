@@ -1,15 +1,12 @@
 import 'package:build_guard/feature/ChatProvider/models/attachment_model.dart';
 import 'package:build_guard/feature/ChatProvider/models/message_enums.dart';
 import 'package:build_guard/feature/ChatProvider/models/message_model.dart';
-import 'package:build_guard/feature/ChatProvider/presentation/widgets/chat_buuble.dart';
-import 'package:build_guard/feature/ChatProvider/presentation/widgets/custom_chat_app_bar.dart';
-import 'package:build_guard/feature/ChatProvider/presentation/widgets/date_chat.dart';
+import 'package:build_guard/feature/ChatProvider/presentation/widgets/chat_header.dart';
+import 'package:build_guard/feature/ChatProvider/presentation/widgets/chat_messages_list.dart';
+import 'package:build_guard/feature/ChatProvider/presentation/widgets/chat_sliver_app_bar.dart';
 import 'package:build_guard/feature/ChatProvider/presentation/widgets/message_input.dart';
-import 'package:build_guard/feature/ChatProvider/presentation/widgets/privacy_notice.dart';
-import 'package:build_guard/feature/ChatProvider/viewmodel/message_view_model.dart';
 import 'package:build_guard/feature/providerHome/models/provider.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ChatScreen extends StatefulWidget {
   final Provider provider;
@@ -30,6 +27,12 @@ class _ChatScreenState extends State<ChatScreen> {
     _loadMockMessages();
   }
 
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
   void _loadMockMessages() {
     setState(() {
       _messages.addAll([
@@ -45,7 +48,7 @@ class _ChatScreenState extends State<ChatScreen> {
         Message.text(
           id: '2',
           messageText:
-              "Hello! I received the report. I'm preparing the materials. Please share your exact location.",
+          "Hello! I received the report. I'm preparing the materials. Please share your exact location.",
           date: DateTime.now().subtract(const Duration(minutes: 42)),
           isSenderByMe: false,
         ),
@@ -60,18 +63,23 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 
   void _sendMessage(String messageText) {
-    if (messageText.trim().isEmpty) {
-      return;
-    }
+    if (messageText.trim().isEmpty) return;
+
     final newMessage = Message.text(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
       messageText: messageText,
       date: DateTime.now(),
       isSenderByMe: true,
     );
+
     setState(() {
       _messages.add(newMessage);
     });
+
+    _scrollToBottom();
+  }
+
+  void _scrollToBottom() {
     Future.delayed(const Duration(milliseconds: 100), () {
       if (_scrollController.hasClients) {
         _scrollController.animateTo(
@@ -87,24 +95,24 @@ class _ChatScreenState extends State<ChatScreen> {
     AttachmentModal.show(
       context,
       onTakePhoto: () {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Opening camera...')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Opening camera...')),
+        );
       },
       onDocument: () {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Select document...')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Select document...')),
+        );
       },
       onLocation: () {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Share location...')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Share location...')),
+        );
       },
       onPhoto: () {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Select photo...')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Select photo...')),
+        );
       },
     );
   }
@@ -115,36 +123,25 @@ class _ChatScreenState extends State<ChatScreen> {
       backgroundColor: const Color(0xFFE0E0E0),
       body: Column(
         children: [
-          CustomChatAppBar(provider: widget.provider),
-          SizedBox(height: 23.h),
-          DateChat(date: 'Today'),
-          PrivacyNoticeWidget(),
+          // ✅ Messages Area with SliverAppBar
           Expanded(
-            child: _messages.isEmpty
-                ? Container(
-                    color: const Color(0xFFE0E0E0),
-                    child: Center(
-                      child: Text(
-                        'No messages yet',
-                        style: TextStyle(
-                          fontFamily: 'Poppins',
-                          fontSize: 14.sp,
-                          color: Colors.grey[600],
-                        ),
-                      ),
-                    ),
-                  )
-                : ListView.builder(
-                    controller: _scrollController,
-                    padding: EdgeInsets.symmetric(vertical: 8.h),
-                    itemBuilder: (context, index) {
-                      final message = _messages[index];
-                      final viewModel = MessageViewModel(message);
-                      return ChatBubble(viewModel: viewModel);
-                    },
-                    itemCount: _messages.length,
-                  ),
+            child: CustomScrollView(
+              controller: _scrollController,
+              physics: const BouncingScrollPhysics(),
+              slivers: [
+                // App Bar
+                ChatSliverAppBar(provider: widget.provider),
+
+                // Date & Privacy Notice
+                const ChatHeader(),
+
+                // Messages List
+                ChatMessagesList(messages: _messages),
+              ],
+            ),
           ),
+
+          // ✅ Message Input
           MessageInputWidget(
             onSendMessage: _sendMessage,
             onAttachmentPressed: _showAttachmentOptions,
