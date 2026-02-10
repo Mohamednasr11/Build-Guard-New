@@ -1,10 +1,13 @@
 import 'package:build_guard/core/constant/images_const.dart';
 import 'package:build_guard/feature/ChatProvider/presentation/widgets/attachment_options_widget.dart';
+import 'package:build_guard/feature/ChatProvider/presentation/widgets/camera_widget_setup.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-class AttachmentModal extends StatelessWidget {
+class AttachmentModal extends StatefulWidget {
+  final Function(String)?onTakenPhoto;
+
   final VoidCallback onTakePhoto;
   final VoidCallback onDocument;
   final VoidCallback onLocation;
@@ -16,6 +19,7 @@ class AttachmentModal extends StatelessWidget {
     required this.onDocument,
     required this.onLocation,
     required this.onPhoto,
+    this.onTakenPhoto,
   });
 
   static void show(
@@ -24,6 +28,7 @@ class AttachmentModal extends StatelessWidget {
         required VoidCallback onDocument,
         required VoidCallback onLocation,
         required VoidCallback onPhoto,
+        Function(String)? onTakenPhoto,
       }) {
     showModalBottomSheet(
       context: context,
@@ -33,10 +38,16 @@ class AttachmentModal extends StatelessWidget {
         onDocument: onDocument,
         onLocation: onLocation,
         onPhoto: onPhoto,
+        onTakenPhoto: onTakenPhoto,
       ),
     );
   }
 
+  @override
+  State<AttachmentModal> createState() => _AttachmentModalState();
+}
+
+class _AttachmentModalState extends State<AttachmentModal> {
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -87,9 +98,20 @@ class AttachmentModal extends StatelessWidget {
                     image: SvgPicture.asset(AppImages.camera,),
                     label: 'Take Photo',
                     color: const Color(0xFFFFE29A),
-                    onTap: () {
-                      Navigator.pop(context);
-                      onTakePhoto();
+                    onTap: () async {
+                      final navigator = Navigator.of(context);
+                      navigator.pop();
+                      await Future.delayed(const Duration(milliseconds: 200));
+                      final String? photoPath = await navigator.push(
+                        MaterialPageRoute(builder: (context) => const CameraWidgetSetUp()),
+                      );
+
+                      if (photoPath != null && mounted) {
+                        widget.onTakePhoto();
+                        if (widget.onTakenPhoto != null) {
+                          widget.onTakenPhoto!(photoPath);
+                        }
+                      }
                     },
                   ),
                   AttachmentOptionsWidget(
@@ -98,7 +120,7 @@ class AttachmentModal extends StatelessWidget {
                     color: const Color(0xFFEAF2FF),
                     onTap: () {
                       Navigator.pop(context);
-                      onDocument();
+                      widget.onDocument();
                     },
                   ),
                   AttachmentOptionsWidget(
@@ -107,7 +129,7 @@ class AttachmentModal extends StatelessWidget {
                     color: const Color(0xFFEF9A9A),
                     onTap: () {
                       Navigator.pop(context);
-                      onLocation();
+                      widget.onLocation();
                     },
                   ),
                   AttachmentOptionsWidget(
@@ -116,7 +138,7 @@ class AttachmentModal extends StatelessWidget {
                     color: const Color(0xFFA7ECC7),
                     onTap: () {
                       Navigator.pop(context);
-                      onPhoto();
+                      widget.onPhoto();
                     },
                   ),
                 ],
@@ -129,6 +151,4 @@ class AttachmentModal extends StatelessWidget {
       ),
     );
   }
-
-
 }

@@ -4,6 +4,7 @@ import 'package:build_guard/feature/AiAnalysis/presentation/screen/home_ai_analy
 import 'package:build_guard/feature/AiAnalysis/presentation/screen/progress_image_prossing.dart';
 import 'package:build_guard/feature/ChatProvider/models/chat_arguments.dart';
 import 'package:build_guard/feature/ChatProvider/presentation/screens/chat_screen.dart';
+import 'package:build_guard/feature/ChatProvider/presentation/widgets/camera_widget_setup.dart';
 import 'package:build_guard/feature/Profileprovider/presentation/screen/profile_provider_screen.dart';
 import 'package:build_guard/feature/auth/SignUp/presentation/view/screen/sign_up_screen.dart';
 import 'package:build_guard/feature/auth/login/presentation/screen/log_In_screen.dart';
@@ -51,6 +52,8 @@ Route generatedRoute(settings) {
       return _createRoute(MaintenanceTips());
     case AppRoute.aiAnalysis:
       return _createRoute(AiAnalysis(imagePath: "imagePath"));
+    case AppRoute.cameraWidgetSetUp:
+      return _createRoute(CameraWidgetSetUp());
     case AppRoute.analysisResultImage:
       final imagePath = settings.arguments as String?;
       return _createRoute(AnalysisResultImage(capturedImagePath: imagePath));

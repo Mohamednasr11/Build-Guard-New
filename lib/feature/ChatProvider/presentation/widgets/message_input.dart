@@ -18,121 +18,95 @@ class MessageInputWidget extends StatefulWidget {
 }
 
 class _MessageInputWidgetState extends State<MessageInputWidget> {
-  final TextEditingController _textController = TextEditingController();
+  final TextEditingController _controller = TextEditingController();
   bool _hasText = false;
 
   @override
   void initState() {
     super.initState();
-    _textController.addListener(_onTextChanged);
+    _controller.addListener(() {
+      setState(() {
+        _hasText = _controller.text.trim().isNotEmpty;
+      });
+    });
   }
 
   @override
   void dispose() {
+    _controller.dispose();
     super.dispose();
-    _textController.removeListener(_onTextChanged);
-    _textController.dispose();
   }
 
-  void _onTextChanged() {
-    final hasText = _textController.text.trim().isNotEmpty;
-    if (hasText != _hasText) {
-      setState(() {
-        _hasText = hasText;
-      });
-    }
-  }
-
-  void _sendMessage() {
-    final message = _textController.text.trim();
-    if (message.isNotEmpty) {
-      widget.onSendMessage(message);
-      _textController.clear();
-    }
+  void _send() {
+    if (!_hasText) return;
+    widget.onSendMessage(_controller.text.trim());
+    _controller.clear();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 16.w),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: .05),
-            blurRadius: 10,
-            offset: const Offset(0, -2),
-          ),
-        ],
-      ),
-      child: SafeArea(
-        top: false,
+    return SafeArea(
+      top: false,
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
+        color: const Color(0xffE0E0E0),
         child: Row(
           children: [
             Expanded(
               child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
+                height: 48.h,
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
                 decoration: BoxDecoration(
-                  color: const Color(0xffF2F2F2),
-                  borderRadius: BorderRadius.circular(100.r),
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(30.r),
                 ),
                 child: Row(
                   children: [
                     Expanded(
                       child: TextField(
-                        controller: _textController,
+                        controller: _controller,
                         decoration: InputDecoration(
                           hintText: 'Message',
                           hintStyle: TextStyle(
-                            fontFamily: 'Poppins',
-                            fontSize: 16.sp,
-                            color: const Color(0xff797979),
-                            fontWeight: FontWeight.w400,
+                            fontSize: 14.sp,
+                            color: const Color(0xff9E9E9E),
                           ),
                           border: InputBorder.none,
-                          contentPadding: EdgeInsets.symmetric(
-                            horizontal: 16.w,
-                            vertical: 10.h,
-                          ),
-                          labelStyle: TextStyle(
-                            fontFamily: 'Poppins',
-                            fontSize: 16.sp,
-                            color: const Color(0xff797979),
-                            fontWeight: FontWeight.w400,
-                          ),
                         ),
                       ),
                     ),
                     GestureDetector(
                       onTap: widget.onAttachmentPressed,
-                      child: Container(
-                        padding: EdgeInsets.all(8.w),
-                        child: SvgPicture.asset(
-                          AppImages.attach,
-                          width: 24.w,
-                          height: 24.h,
-                        ),
+                      child: SvgPicture.asset(
+                        AppImages.attach,
+                        width: 20.w,
+                        height: 20.h,
                       ),
                     ),
-                    SizedBox(width: 16.w),
-                    GestureDetector(
-                      onTap: _hasText ? _sendMessage : null,
-                      child: Container(
-                        width: 48.w,
-                        height: 48.w,
-                        decoration: BoxDecoration(
-                          color: const Color(0xFF013958),
-                          shape: BoxShape.circle,
-                        ),
-                        child: Icon(
-                          Icons.send,
-                          size: 20.sp,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ),
-
                   ],
+                ),
+              ),
+            ),
+            SizedBox(width: 12.w),
+            GestureDetector(
+              onTap: _send,
+              child: Container(
+                width: 48.w,
+                height: 48.w,
+                decoration: BoxDecoration(
+                  color: const Color(0xFF013958),
+                  shape: BoxShape.circle,
+                ),
+                child: Center(
+                  child: SvgPicture.asset(
+                    AppImages.sendButtonChat,
+                    width: 22.w,
+                    height: 22.h,
+                    colorFilter: const ColorFilter.mode(
+                      Colors.white,
+                      BlendMode.srcIn,
+                    ),
+                  ),
                 ),
               ),
             ),
