@@ -1,9 +1,8 @@
 import 'package:build_guard/core/constant/color_const.dart';
 import 'package:build_guard/feature/AiAnalysis/data/model/AnalysisResultModel.dart';
+import 'package:build_guard/feature/AiAnalysis/presentation/widget/UPBageAnalysisResult.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/widget/body_result_analysis.dart';
-
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 class AnalysisResultImage extends StatefulWidget {
   final String? capturedImagePath;
@@ -15,42 +14,35 @@ class AnalysisResultImage extends StatefulWidget {
 
 class _AnalysisResultImageState extends State<AnalysisResultImage>
     with SingleTickerProviderStateMixin {
-  final dataModel = AnalysisResultModel(riskScore: 90);//
-
+  final dataModel = AnalysisResultModel(riskScore: 90);
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        appBar: AppBar(
-          automaticallyImplyLeading: false,
-          scrolledUnderElevation: 0,
-          backgroundColor: AppColor.backgroundColor,
-          elevation: 0,
-          centerTitle: true,
-          title: Text(
-            "Analysis Result",
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
-          ),
-          leading: IconButton(
-            onPressed: () {
-              Navigator.pop(context);
-            },
-            icon: SvgPicture.asset("assets/icon/arrow_back.svg"),
-          ),
-        ),
-        backgroundColor: AppColor.backgroundColor,
-        body: Column(
+    return Scaffold(
+      backgroundColor: AppColor.backgroundColor,
+      body: SafeArea(
+        child: Stack(
           children: [
-            // ثابت في الأعلى
-            Expanded(
-              // التعديل الجوهري: يسمح للمحتوى المتبقي بالتمدد والتحرك
+            Positioned.fill(
               child: SingleChildScrollView(
-                child: BodyResultAnalysis(
-                  imagePath: widget.capturedImagePath,
-                  dataModel: dataModel,
+                child: Column(
+                  children: [
+                    const SizedBox(height: 55),
+
+                    BodyResultAnalysis(
+                      imagePath: widget.capturedImagePath,
+                      dataModel: dataModel,
+                    ),
+                  ],
                 ),
               ),
+            ),
+
+            const Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              child: UPBageAnalysisResult(),
             ),
           ],
         ),

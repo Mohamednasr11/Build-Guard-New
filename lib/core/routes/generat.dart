@@ -2,6 +2,7 @@ import 'package:build_guard/core/routes/route.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/screen/analysis_result_image.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/screen/home_ai_analysis.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/screen/progress_image_prossing.dart';
+import 'package:build_guard/feature/AiAnalysis/presentation/screen/view_Full_Report_Solution.dart';
 import 'package:build_guard/feature/ChatProvider/models/chat_arguments.dart';
 import 'package:build_guard/feature/ChatProvider/presentation/screens/chat_screen.dart';
 import 'package:build_guard/feature/Profileprovider/presentation/screen/profile_provider_screen.dart';
@@ -11,6 +12,7 @@ import 'package:build_guard/feature/citizenHome/presentation/screen/Maintenance_
 import 'package:build_guard/feature/citizenHome/presentation/screen/citizen_Home.dart';
 import 'package:build_guard/feature/governmentHome/presentation/screen/government_Home.dart';
 import 'package:build_guard/feature/providerHome/views/screens/provider_home_screen.dart';
+import 'package:build_guard/feature/solution_problem/presentation/screen/diy_Repair_Steps.dart';
 import 'package:build_guard/feature/splash/presentation/screens/onbording_screen.dart';
 import 'package:build_guard/feature/splash/presentation/screens/splash.dart';
 import 'package:flutter/material.dart';
@@ -42,9 +44,9 @@ Route generatedRoute(settings) {
     case AppRoute.governmentHome:
       // Assuming you have a GovernmentHomeScreen defined somewhere
       return _createRoute(GovernmentHome());
-      case AppRoute.chatScreen:
+    case AppRoute.chatScreen:
       // Assuming you have a ChatScreen defined somewhere
-      final args=settings.arguments as ChatScreenArguments;
+      final args = settings.arguments as ChatScreenArguments;
       return _createRoute(ChatScreen(provider: args.provider));
     case AppRoute.maintenanceTips:
       // Assuming you have a GovernmentHomeScreen defined somewhere
@@ -59,6 +61,10 @@ Route generatedRoute(settings) {
       return _createRoute(
         ProgressImageProcessing(capturedImagePath: capturedPath),
       );
+    case AppRoute.viewfullreportSolution:
+      return _createRoute(ViewfullreportSolution());
+    case AppRoute.diyRepairSteps:
+      return _createRoute(DiyRepairSteps());
     default:
       return _createRoute(
         const Scaffold(body: Center(child: Text('No Route Found'))),
