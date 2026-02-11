@@ -51,7 +51,7 @@ class _BuildResultCardState extends State<BuildResultCard>
         return Transform.translate(
           offset: const Offset(0, -35),
           child: Container(
-            margin: const EdgeInsets.symmetric(horizontal: 20),
+            margin: const EdgeInsets.symmetric(horizontal: 14),
             padding: const EdgeInsets.all(22),
             decoration: BoxDecoration(
               color: Colors.white,
