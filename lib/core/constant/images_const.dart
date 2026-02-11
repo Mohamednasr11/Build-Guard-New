@@ -24,5 +24,8 @@ class AppImages{
   static const String camera="assets/icon/mdi-light_camera.svg";
   static const String locationIcon="assets/icon/famicons_location-outline.svg";
   static const String photoIcon="assets/icon/bitcoin-icons_photo-outline.svg";
+  static const String sendButtonChat="assets/icon/send.svg";
+  static const String documentIcon="assets/icon/document_description.svg";
+  static const String checkReadIcon="assets/icon/Check Read.svg";
 
 }
