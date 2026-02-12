@@ -49,7 +49,6 @@ class _MessageInputWidgetState extends State<MessageInputWidget> {
       top: false,
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
-        color: const Color(0xffE0E0E0),
         child: Row(
           children: [
             Expanded(

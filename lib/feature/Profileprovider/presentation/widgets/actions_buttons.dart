@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class ActionButtons extends StatelessWidget {
+class ActionButtons extends StatefulWidget {
   final VoidCallback onBookNow;
   final VoidCallback onChat;
   final bool isProviderAvailable;
@@ -14,113 +13,132 @@ class ActionButtons extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.only(
-        left: 16.w,
-        right: 16.w,
-        bottom: 24.h,
-        top: 16.h,
-      ),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(16.r),
-          topRight: Radius.circular(16.r),
-        ),
-        color: Colors.white,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: .08),
-            blurRadius: 10.r,
-            offset: Offset(0.w, -2.h),
-          ),
-        ],
-      ),
-      child: SafeArea(
-        top: false,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 40.w,
-              height: 4.h,
-              margin: EdgeInsets.only(bottom: 20.h),
-              decoration: BoxDecoration(
-                color: const Color(0xFF4A4A4A),
-                borderRadius: BorderRadius.circular(2.r),
-              ),
-            ),
+  State<ActionButtons> createState() => _ActionButtonsState();
+}
 
-            // Buttons Row
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                // Book Now Button
-                SizedBox(
-                  height: 44.h,
-                  width: 140.w,
-                  child: ElevatedButton(
-                    onPressed: isProviderAvailable ? onBookNow : null,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: isProviderAvailable
-                          ? const Color(0xFFFB8500)
-                          : Colors.grey[400],
-                      foregroundColor: Colors.white,
-                      elevation: 0,
-                      padding: EdgeInsets.symmetric(vertical: 10.h),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8.r),
-                      ),
-                      disabledBackgroundColor: Colors.grey[400],
-                      disabledForegroundColor: Colors.white,
+class _ActionButtonsState extends State<ActionButtons> {
+  final double _sheetPosition = 0.18;
+  final double minChildSize = 0.15;
+  final double maxChildSize = 0.4;
+
+  @override
+  Widget build(BuildContext context) {
+    return DraggableScrollableSheet(
+      initialChildSize: _sheetPosition,
+      minChildSize: minChildSize,
+      maxChildSize: maxChildSize,
+      expand: false,
+      snap: true,
+      snapSizes: [minChildSize, maxChildSize],
+      builder: (BuildContext context, ScrollController scrollController) {
+        return Container(
+          padding: const EdgeInsets.only(
+            left: 16,
+            right: 16,
+            bottom: 24,
+            top: 16,
+          ),
+          decoration: BoxDecoration(
+            borderRadius: const BorderRadius.only(
+              topLeft: Radius.circular(16),
+              topRight: Radius.circular(16),
+            ),
+            color: Colors.white,
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: .08),
+                blurRadius: 10,
+                offset: const Offset(0, -2),
+              ),
+            ],
+          ),
+          child: SafeArea(
+            top: false,
+            child: SingleChildScrollView(
+              controller: scrollController,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  /// Drag Indicator
+                  Container(
+                    width: 40,
+                    height: 4,
+                    margin: const EdgeInsets.only(bottom: 20),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF4A4A4A),
+                      borderRadius: BorderRadius.circular(2),
                     ),
-                    child: Center(
-                      child: Text(
-                        'Book Now',
-                        style: TextStyle(
-                          fontFamily: 'Poppins',
-                          fontSize: 16.sp,
-                          fontWeight: FontWeight.w800,
+                  ),
+
+                  /// Buttons Row
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      /// Book Now Button
+                      SizedBox(
+                        height: 44,
+                        width: 140,
+                        child: ElevatedButton(
+                          onPressed: widget.isProviderAvailable
+                              ? widget.onBookNow
+                              : null,
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: widget.isProviderAvailable
+                                ? const Color(0xFFFB8500)
+                                : Colors.grey[400],
+                            foregroundColor: Colors.white,
+                            elevation: 0,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                          ),
+                          child: const Text(
+                            'Book Now',
+                            style: TextStyle(
+                              fontFamily: 'Poppins',
+                              fontSize: 16,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
                         ),
                       ),
-                    ),
-                  ),
-                ),
 
-                SizedBox(width: 30.w),
+                      const SizedBox(width: 30),
 
-                // Chat Button
-                SizedBox(
-                  height: 44.h,
-                  width: 140.w,
-                  child: OutlinedButton(
-                    onPressed: onChat,
-                    style: OutlinedButton.styleFrom(
-                      side: BorderSide(
-                        color: const Color(0xff797979),
-                        width: 1.5.w,
+                      /// Chat Button
+                      SizedBox(
+                        height: 44,
+                        width: 140,
+                        child: OutlinedButton(
+                          onPressed: widget.onChat,
+                          style: OutlinedButton.styleFrom(
+                            side: const BorderSide(
+                              color: Color(0xff797979),
+                              width: 1.5,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                          ),
+                          child: const Text(
+                            'Chat',
+                            style: TextStyle(
+                              fontFamily: 'Poppins',
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: Color(0xff797979),
+                            ),
+                          ),
+                        ),
                       ),
-                      padding: EdgeInsets.symmetric(vertical: 10.h),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8.r),
-                      ),
-                    ),
-                    child: Text(
-                      'Chat',
-                      style: TextStyle(
-                        fontFamily: 'Poppins',
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.bold,
-                        color: const Color(0xff797979),
-                      ),
-                    ),
+                    ],
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
   }
 }

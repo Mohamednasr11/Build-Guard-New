@@ -93,4 +93,3 @@ class _ProfileProviderScreenState extends State<ProfileProviderScreen>
     );
   }
 }
-

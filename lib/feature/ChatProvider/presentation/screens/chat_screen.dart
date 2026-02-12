@@ -123,7 +123,6 @@ class _ChatScreenState extends State<ChatScreen> {
       backgroundColor: const Color(0xFFE0E0E0),
       body: Column(
         children: [
-          // ✅ Messages Area with SliverAppBar
           Expanded(
             child: CustomScrollView(
               controller: _scrollController,
@@ -141,7 +140,6 @@ class _ChatScreenState extends State<ChatScreen> {
             ),
           ),
 
-          // ✅ Message Input
           MessageInputWidget(
             onSendMessage: _sendMessage,
             onAttachmentPressed: _showAttachmentOptions,

@@ -6,7 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class AttachmentModal extends StatefulWidget {
-  final Function(String)?onTakenPhoto;
+  final Function(String)? onTakenPhoto;
 
   final VoidCallback onTakePhoto;
   final VoidCallback onDocument;
@@ -23,13 +23,13 @@ class AttachmentModal extends StatefulWidget {
   });
 
   static void show(
-      BuildContext context, {
-        required VoidCallback onTakePhoto,
-        required VoidCallback onDocument,
-        required VoidCallback onLocation,
-        required VoidCallback onPhoto,
-        Function(String)? onTakenPhoto,
-      }) {
+    BuildContext context, {
+    required VoidCallback onTakePhoto,
+    required VoidCallback onDocument,
+    required VoidCallback onLocation,
+    required VoidCallback onPhoto,
+    Function(String)? onTakenPhoto,
+  }) {
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,
@@ -51,11 +51,12 @@ class _AttachmentModalState extends State<AttachmentModal> {
   @override
   Widget build(BuildContext context) {
     return Container(
+      padding: EdgeInsets.zero,
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(20.r),
-          topRight: Radius.circular(20.r),
+          topLeft: Radius.circular(16.r),
+          topRight: Radius.circular(16.r),
         ),
       ),
       child: SafeArea(
@@ -65,37 +66,21 @@ class _AttachmentModalState extends State<AttachmentModal> {
             // Handle bar
             Container(
               margin: EdgeInsets.only(top: 12.h),
-              width: 40.w,
+              width: 44.w,
               height: 4.h,
               decoration: BoxDecoration(
-                color: Colors.grey[300],
+                color: Color(0xff797979),
                 borderRadius: BorderRadius.circular(2.r),
               ),
             ),
-
-            SizedBox(height: 8.h),
-
-            // Title
-            Text(
-              'Attachment modal',
-              style: TextStyle(
-                fontFamily: 'Poppins',
-                fontSize: 16.sp,
-                fontWeight: FontWeight.w600,
-                color: Colors.grey[700],
-              ),
-            ),
-
-            SizedBox(height: 24.h),
-
-            // Attachment Options
+            SizedBox(height: 35.h),
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 32.w),
+              padding: EdgeInsets.zero,
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   AttachmentOptionsWidget(
-                    image: SvgPicture.asset(AppImages.camera,),
+                    image: SvgPicture.asset(AppImages.camera),
                     label: 'Take Photo',
                     color: const Color(0xFFFFE29A),
                     onTap: () async {
@@ -103,7 +88,9 @@ class _AttachmentModalState extends State<AttachmentModal> {
                       navigator.pop();
                       await Future.delayed(const Duration(milliseconds: 200));
                       final String? photoPath = await navigator.push(
-                        MaterialPageRoute(builder: (context) => const CameraWidgetSetUp()),
+                        MaterialPageRoute(
+                          builder: (context) => const CameraWidgetSetUp(),
+                        ),
                       );
 
                       if (photoPath != null && mounted) {
@@ -115,7 +102,7 @@ class _AttachmentModalState extends State<AttachmentModal> {
                     },
                   ),
                   AttachmentOptionsWidget(
-                    image: SvgPicture.asset(AppImages.document,),
+                    image: SvgPicture.asset(AppImages.document),
                     label: 'Document',
                     color: const Color(0xFFEAF2FF),
                     onTap: () {
