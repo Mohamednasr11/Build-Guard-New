@@ -20,6 +20,7 @@ class DefectStatusTile extends StatelessWidget {
     double screenWidth = MediaQuery.of(context).size.width;
 
     return Container(
+      height: 76,
       margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
@@ -52,7 +53,7 @@ class DefectStatusTile extends StatelessWidget {
             children: [
               Container(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
+                  horizontal: 16,
                   vertical: 6,
                 ),
                 decoration: BoxDecoration(

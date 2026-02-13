@@ -1,11 +1,11 @@
 import 'package:build_guard/feature/AiAnalysis/data/model/AnalysisResultModel.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/widget/ActionDecisionSection.dart';
-import 'package:build_guard/feature/AiAnalysis/presentation/widget/DefectStatusTile.dart';
+import 'package:build_guard/feature/AiAnalysis/presentation/widget/BuildactionsectionFullReport.dart';
 
+import 'package:build_guard/feature/AiAnalysis/presentation/widget/DefectStatusTile.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/widget/buildImageHeader.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/widget/buildResultCard.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 class CustomBodyViewFullReport extends StatelessWidget {
   const CustomBodyViewFullReport({
@@ -56,6 +56,11 @@ class CustomBodyViewFullReport extends StatelessWidget {
         ),
         SizedBox(height: 14),
         ActionDecisionSection(dataModel: dataModel),
+        SizedBox(height: 43),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: BuildactionsectionFullReport(),
+        ),
         SizedBox(height: 30),
       ],
     );
