@@ -55,7 +55,7 @@ enum RiskLevel { veryLow, low, mediumLow, mediumHigh, high, critical }
 class AnalysisResultModel {
   final int riskScore;
   final String? imagePath;
-
+  bool get isDiySuitable => riskScore < 50;
   AnalysisResultModel({required this.riskScore, this.imagePath});
 
   // تقسيم الـ Score على 6 مستويات (كل مستوى حوالي 16-17 درجة)
@@ -74,7 +74,7 @@ class AnalysisResultModel {
       case RiskLevel.veryLow:
         return const Color(0xFF4CAF50); // أخضر زاهي
       case RiskLevel.low:
-        return const Color(0xFF8BC34A); // أخضر فاتح
+        return const Color(0xff22D073); // أخضر فاتح
       case RiskLevel.mediumLow:
         return const Color(0xFFFFEB3B); // أصفر
       case RiskLevel.mediumHigh:
