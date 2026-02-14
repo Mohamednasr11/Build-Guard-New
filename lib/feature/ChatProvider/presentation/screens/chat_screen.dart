@@ -79,6 +79,50 @@ class _ChatScreenState extends State<ChatScreen> {
     _scrollToBottom();
   }
 
+  void _sendImageMessage(String imagePath, String? caption) {
+    final messageText = caption?.isNotEmpty == true ? caption! : 'Photo';
+
+    final newMessage = Message.image(
+      id: DateTime.now().microsecondsSinceEpoch.toString(),
+      messageText: messageText,
+      date: DateTime.now(),
+      isSenderByMe: true,
+      imageUrl: imagePath,
+    );
+
+    setState(() {
+      _messages.add(newMessage);
+    });
+
+    _scrollToBottom();
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Image sent')),
+    );
+  }
+
+  void _sendDocumentMessage(String documentPath, String documentName) {
+    final newMessage = Message.file(
+      id: DateTime.now().microsecondsSinceEpoch.toString(),
+      messageText: 'Document',
+      date: DateTime.now(),
+      isSenderByMe: true,
+      fileName: documentName,
+      fileUrl: documentPath,
+      fileStatus: FileStatus.sent,
+    );
+
+    setState(() {
+      _messages.add(newMessage);
+    });
+
+    _scrollToBottom();
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Document "$documentName" sent')),
+    );
+  }
+
   void _scrollToBottom() {
     Future.delayed(const Duration(milliseconds: 100), () {
       if (_scrollController.hasClients) {
@@ -92,27 +136,22 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 
   void _showAttachmentOptions() {
+
     AttachmentModal.show(
       context,
-      onTakePhoto: () {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Opening camera...')),
-        );
+      onImageSelected: (imagePath, caption) {
+        _sendImageMessage(imagePath, caption);
       },
-      onDocument: () {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Select document...')),
-        );
+
+      onDocumentSelected: (documentPath, documentName) {
+        _sendDocumentMessage(documentPath, documentName);
       },
-      onLocation: () {
+
+      onLocationSelected: () {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Share location...')),
+          const SnackBar(content: Text('Location sharing coming soon...')),
         );
-      },
-      onPhoto: () {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Select photo...')),
-        );
+        // TODO: Implement location sharing
       },
     );
   }

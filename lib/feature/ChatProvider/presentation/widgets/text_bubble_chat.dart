@@ -76,8 +76,8 @@ class TextBubbleChat extends StatelessWidget {
                   SizedBox(width: 4.w),
                   SvgPicture.asset(
                     AppImages.checkReadIcon,
-                    width: 12.w,
-                    height: 12.h,
+                    width: 16.w,
+                    height: 16.h,
                   ),
                 ],
               ],

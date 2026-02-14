@@ -8,6 +8,7 @@ class Message extends Equatable {
   final MessageType type;
   final String? fileName;
   final String? fileUrl;
+  final String? imageUrl;
   final FileStatus? fileStatus;
 
   const Message({
@@ -19,6 +20,7 @@ class Message extends Equatable {
     this.fileName,
     this.fileUrl,
     this.fileStatus,
+    this.imageUrl,
   });
 
   factory Message.text({
@@ -61,7 +63,7 @@ class Message extends Equatable {
     required String id,
     required DateTime date,
     required bool isSenderByMe,
-    required String fileUrl,
+    required String imageUrl,
     String messageText = '',
   }) {
     return Message(
@@ -70,7 +72,7 @@ class Message extends Equatable {
       date: date,
       isSenderByMe: isSenderByMe,
       type: MessageType.image,
-      fileUrl: fileUrl,
+      imageUrl: imageUrl,
     );
   }
 
