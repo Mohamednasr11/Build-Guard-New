@@ -45,6 +45,10 @@ dependencies:
   gal: ^2.3.2
   path: ^1.9.1
   transparent_image: ^2.0.1
+  geolocator: ^14.0.2
+  url_launcher: ^6.3.2
+  geocoding: ^4.0.0
+  google_maps_flutter: ^2.14.2
 
   ##flutter_svg: ^2.0.10+1
 

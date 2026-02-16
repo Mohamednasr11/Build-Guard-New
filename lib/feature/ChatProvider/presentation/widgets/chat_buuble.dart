@@ -1,5 +1,6 @@
 import 'package:build_guard/feature/ChatProvider/presentation/widgets/file_bubble_chat.dart';
 import 'package:build_guard/feature/ChatProvider/presentation/widgets/image_bubble_chat.dart';
+import 'package:build_guard/feature/ChatProvider/presentation/widgets/location_bubble.dart';
 import 'package:build_guard/feature/ChatProvider/presentation/widgets/text_bubble_chat.dart';
 import 'package:build_guard/feature/ChatProvider/viewmodel/message_view_model.dart';
 import 'package:flutter/material.dart';
@@ -23,6 +24,8 @@ class ChatBubble extends StatelessWidget {
             ? FileBubbleChat(viewModel: viewModel)
             : viewModel.isImage
             ? ImageBubbleChat(viewModel: viewModel)
+            : viewModel.isLocation
+            ? LocationBubbleChat(viewModel: viewModel)
             : TextBubbleChat(viewModel: viewModel),
       ),
     );

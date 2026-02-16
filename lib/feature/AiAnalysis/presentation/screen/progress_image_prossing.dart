@@ -96,7 +96,7 @@ class _ProgressImageProcessingState extends State<ProgressImageProcessing>
 
     return Scaffold(
       backgroundColor: Colors.white,
-      body: Container(
+      body: SizedBox(
         width: double.infinity,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,

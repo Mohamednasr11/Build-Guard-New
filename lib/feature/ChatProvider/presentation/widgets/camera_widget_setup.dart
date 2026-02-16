@@ -114,7 +114,9 @@ class _CameraWidgetSetUpState extends State<CameraWidgetSetUp> {
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Image saved to gallery!')),
+          const SnackBar(
+            backgroundColor: Colors.green,
+              content: Text('Image saved to gallery!')),
         );
       }
     } catch (e) {

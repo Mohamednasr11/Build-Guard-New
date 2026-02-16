@@ -98,6 +98,7 @@ class CustomChatAppBar extends StatelessWidget {
                 onTap: () {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
+                      backgroundColor: Colors.green,
                       content: Text(
                         'Calling ${provider.name}...',
                       ),

@@ -1,5 +1,6 @@
 import 'package:build_guard/feature/ChatProvider/models/message_enums.dart';
 import 'package:equatable/equatable.dart';
+
 class Message extends Equatable {
   final String id;
   final String messageText;
@@ -10,6 +11,17 @@ class Message extends Equatable {
   final String? fileUrl;
   final String? imageUrl;
   final FileStatus? fileStatus;
+  final double? latitude;
+  final double? longitude;
+  final String? mapUrl;
+  final String? city;
+  final String? cityAr;
+  final String? area;
+  final String? areaAr;
+  final String? country;
+  final String? region;
+  final String? placeUrl;
+  final String? nameAr;
 
   const Message({
     required this.id,
@@ -21,6 +33,17 @@ class Message extends Equatable {
     this.fileUrl,
     this.fileStatus,
     this.imageUrl,
+    this.latitude,
+    this.longitude,
+    this.mapUrl,
+    this.city,
+    this.cityAr,
+    this.area,
+    this.areaAr,
+    this.country,
+    this.region,
+    this.placeUrl,
+    this.nameAr,
   });
 
   factory Message.text({
@@ -81,7 +104,17 @@ class Message extends Equatable {
     required String messageText,
     required DateTime date,
     required bool isSenderByMe,
-    required String fileUrl,
+    required double latitude,
+    required double longitude,
+    required String mapUrl,
+    required String city,
+    required String cityAr,
+    required String area,
+    required String areaAr,
+    required String country,
+    required String region,
+    required String placeUrl,
+    required String nameAr,
   }) {
     return Message(
       id: id,
@@ -89,7 +122,18 @@ class Message extends Equatable {
       date: date,
       isSenderByMe: isSenderByMe,
       type: MessageType.location,
-      fileUrl: fileUrl,
+      fileUrl: null,
+      latitude: null,
+      longitude: null,
+      mapUrl: null,
+      city: city,
+      cityAr: cityAr,
+      area: area,
+      areaAr: areaAr,
+      country: country,
+      region: region,
+      placeUrl: placeUrl,
+      nameAr: nameAr,
     );
   }
 
@@ -103,5 +147,17 @@ class Message extends Equatable {
     fileName,
     fileUrl,
     fileStatus,
+    imageUrl,
+    latitude,
+    longitude,
+    mapUrl,
+    city,
+    cityAr,
+    area,
+    areaAr,
+    country,
+    region,
+    placeUrl,
+    nameAr,
   ];
 }
