@@ -35,7 +35,7 @@ class _BuildactionsectionState extends State<Buildactionsection> {
           onPressed: () {
             setState(() => selectedIndex = 0);
             if (widget.onDIYPressed != null) widget.onDIYPressed!();
-            Navigator.pushNamed(context, AppRoute.diyRepairSteps);
+            Navigator.pushNamed(context, AppRoute.RepairGuideScreen);
           },
         ),
 
