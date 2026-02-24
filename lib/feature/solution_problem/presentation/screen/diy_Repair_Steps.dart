@@ -1,5 +1,4 @@
 import 'dart:ui';
-
 import 'package:build_guard/core/constant/color_const.dart';
 import 'package:flutter/material.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
@@ -13,179 +12,203 @@ class RepairGuideScreen extends StatefulWidget {
 
 class _RepairGuideScreenState extends State<RepairGuideScreen> {
   late YoutubePlayerController _controller;
+  bool _isPlayerReady = false;
 
   @override
   void initState() {
     super.initState();
-    // الـ ID الخاص بالفيديو الذي اخترته (طريقة معالجة التشققات)
-    const videoId =
-        'https://youtube.com/shorts/9b9DuBFIo2o?si=0Olcw23Bh1cr3Z9t';
+    // المعرف الصحيح للفيديو (علاج شرخ الهبوط)
+    const videoId = 'ZuON-MkMBoo';
+
     _controller = YoutubePlayerController(
       initialVideoId: videoId,
       flags: const YoutubePlayerFlags(
-        autoPlay: false,
+        autoPlay: false, // لضمان عدم التشغيل التلقائي
         mute: false,
         isLive: false,
+        disableDragSeek: false,
+        loop: false,
       ),
-    );
+    )..addListener(_onPlayerStateChange);
+  }
+
+  void _onPlayerStateChange() {
+    if (mounted && _controller.value.isReady && !_isPlayerReady) {
+      setState(() {
+        _isPlayerReady = true;
+      });
+    }
   }
 
   @override
   void dispose() {
+    // ضروري جداً لتحرير الموارد ومنع استهلاك الـ CPU في الخلفية
     _controller.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColor.backgroundColor,
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () => Navigator.pop(context),
+    return SafeArea(
+      child: Scaffold(
+        backgroundColor: AppColor.backgroundColor,
+        appBar: AppBar(
+          automaticallyImplyLeading: false,
+          backgroundColor: AppColor.backgroundColor,
+          surfaceTintColor: Colors.transparent,
+          elevation: 0,
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back, color: Colors.black),
+            onPressed: () => Navigator.pop(context),
+          ),
+          title: const Text(
+            "Repair Guide",
+            style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
+          ),
+          centerTitle: true,
         ),
-        title: const Text(
-          "Repair Guide",
-          style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
-        ),
-        centerTitle: true,
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // 1. تحذير السلامة (Yellow Warning)
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: AppColor.accentColor.withOpacity(0.15),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: const Row(
-                children: [
-                  Icon(
-                    Icons.warning_amber_rounded,
-                    color: AppColor.accentColor,
-                  ),
-                  SizedBox(width: 10),
-                  Expanded(
-                    child: Text(
-                      "Wear protective gear before starting",
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w500,
+        body: SingleChildScrollView(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // 1. تحذير السلامة
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: AppColor.accentColor.withOpacity(0.15),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: const Row(
+                  children: [
+                    Icon(
+                      Icons.warning_amber_rounded,
+                      color: AppColor.accentColor,
+                    ),
+                    SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        "Wear protective gear before starting",
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                     ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 20),
+
+              // 2. مشغل الفيديو المطور (يستخدم Thumbnail لتقليل استهلاك الموارد)
+              ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: YoutubePlayer(
+                  controller: _controller,
+                  showVideoProgressIndicator: true,
+                  progressIndicatorColor: AppColor.primaryColor,
+                  // عرض صورة الفيديو الأصلية قبل التشغيل
+                  thumbnail: Image.network(
+                    'https://img.youtube.com/vi/ZuON-MkMBoo/0.jpg',
+                    fit: BoxFit.cover,
                   ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 20),
-
-            // 2. مشغل الفيديو المدمج (Youtube Player)
-            ClipRRect(
-              borderRadius: BorderRadius.circular(12),
-              child: YoutubePlayer(
-                controller: _controller,
-                showVideoProgressIndicator: true,
-                progressIndicatorColor: AppColor.primaryColor,
-                progressColors: const ProgressBarColors(
-                  playedColor: AppColor.primaryColor,
-                  handleColor: AppColor.accentColor,
+                  progressColors: const ProgressBarColors(
+                    playedColor: AppColor.primaryColor,
+                    handleColor: AppColor.accentColor,
+                  ),
+                  onReady: () {
+                    debugPrint('Build Guard: Repair Video is Ready');
+                  },
                 ),
               ),
-            ),
-            const SizedBox(height: 24),
+              const SizedBox(height: 24),
 
-            // 3. قسم الأدوات المطلوبة (Tools Needed)
-            const Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  "Tools Needed",
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                ),
-                Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey),
-              ],
-            ),
-            const SizedBox(height: 12),
-            SizedBox(
-              height: 90,
-              child: ListView(
-                scrollDirection: Axis.horizontal,
+              // 3. قسم الأدوات المطلوبة
+              const Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  _buildToolItem("Putty Knife", Icons.architecture),
-                  _buildToolItem("Paint Brush", Icons.brush),
-                  _buildToolItem("Gloves", Icons.front_hand),
-                  _buildToolItem("Filler Paste", Icons.format_paint),
+                  Text(
+                    "Tools Needed",
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  ),
+                  Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey),
                 ],
               ),
-            ),
-            const SizedBox(height: 24),
-
-            // 4. عملية الإصلاح (Repair Process Steps)
-            const Text(
-              "Repair Process",
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 16),
-            _buildStep(
-              1,
-              "Clean the Crack",
-              "Remove loose debris, dirt, and dust from the crack and surrounding area.",
-            ),
-            _buildStep(
-              2,
-              "Fill the Crack",
-              "Apply filler paste evenly into the crack using a putty knife, overfilling slightly.",
-            ),
-            _buildStep(
-              3,
-              "Sand & Paint",
-              "Once dry, sand the surface smooth and apply paint to match the wall.",
-            ),
-            _buildStep(
-              4,
-              "Paint the Area",
-              "Apply a coat of paint that matches the wall color to hide the repair.",
-              isLast: true,
-            ),
-
-            const SizedBox(height: 30),
-
-            // 5. زر التأكيد (Mark as Fixed)
-            SizedBox(
-              width: double.infinity,
-              height: 55,
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColor.primaryColor,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
+              const SizedBox(height: 12),
+              SizedBox(
+                height: 90,
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  physics: const BouncingScrollPhysics(),
+                  children: [
+                    _buildToolItem("Putty Knife", Icons.architecture),
+                    _buildToolItem("Paint Brush", Icons.brush),
+                    _buildToolItem("Gloves", Icons.front_hand),
+                    _buildToolItem("Filler Paste", Icons.format_paint),
+                  ],
                 ),
-                onPressed: () => _showSuccessDialog(context),
-                child: const Text(
-                  "Mark as Fixed",
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
+              ),
+              const SizedBox(height: 24),
+
+              // 4. عملية الإصلاح
+              const Text(
+                "Repair Process",
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 16),
+              _buildStep(
+                1,
+                "Monitor the Crack",
+                "Do not start treatment immediately. Observe the crack using gypsum spots for 30 days.",
+              ),
+              _buildStep(
+                2,
+                "Clean & Expand",
+                "If stable, clean the area and expand the crack slightly for better adhesion.",
+              ),
+              _buildStep(
+                3,
+                "Fill & Reinforce",
+                "Apply the appropriate filler or chemical reinforcement based on the AI diagnosis.",
+              ),
+              _buildStep(
+                4,
+                "Final Finish",
+                "Sand the surface and apply a protective paint layer to match the original wall.",
+                isLast: true,
+              ),
+
+              const SizedBox(height: 30),
+
+              // 5. زر التأكيد
+              SizedBox(
+                width: double.infinity,
+                height: 55,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColor.primaryColor,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                  onPressed: () => _showSuccessDialog(context),
+                  child: const Text(
+                    "Mark as Fixed",
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
 
-  // بناء خطوات العملية بشكل متسلسل
   Widget _buildStep(
     int number,
     String title,
@@ -249,7 +272,6 @@ class _RepairGuideScreenState extends State<RepairGuideScreen> {
     );
   }
 
-  // بناء أيقونة الأداة
   Widget _buildToolItem(String name, IconData icon) {
     return Container(
       width: 85,
@@ -273,7 +295,6 @@ class _RepairGuideScreenState extends State<RepairGuideScreen> {
     );
   }
 
-  // حوار النجاح بعد الإصلاح
   void _showSuccessDialog(BuildContext context) {
     showDialog(
       context: context,
@@ -295,7 +316,7 @@ class _RepairGuideScreenState extends State<RepairGuideScreen> {
             ),
             const SizedBox(height: 10),
             const Text(
-              "The issue has been marked as fixed and saved to your building history.",
+              "This repair has been documented in Build Guard history.",
               textAlign: TextAlign.center,
               style: TextStyle(color: Colors.grey, fontSize: 13),
             ),
@@ -311,10 +332,10 @@ class _RepairGuideScreenState extends State<RepairGuideScreen> {
                   ),
                 ),
                 onPressed: () {
-                  Navigator.pop(context); // إغلاق الديالوج
-                  Navigator.pop(context); // العودة للشاشة الرئيسية
+                  Navigator.pop(context);
+                  Navigator.pop(context);
                 },
-                child: Text(
+                child: const Text(
                   "Back to Home",
                   style: TextStyle(
                     color: Colors.white,
