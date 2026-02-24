@@ -36,15 +36,15 @@ final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
         Row(
           children: [
-            Expanded(child: Divider(color: AppColor.greyColor, thickness: 1)),
+            Expanded(child: Divider(color: AppColors.greyColor, thickness: 1)),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8.0),
               child: Text(
                 "Or",
-                style: TextStyle(color: AppColor.greyColor, fontSize: 16),
+                style: TextStyle(color: AppColors.greyColor, fontSize: 16),
               ),
             ),
-            Expanded(child: Divider(color: AppColor.greyColor, thickness: 1)),
+            Expanded(child: Divider(color: AppColors.greyColor, thickness: 1)),
           ],
         ),
 

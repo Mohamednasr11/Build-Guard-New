@@ -82,9 +82,8 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
   Widget build(BuildContext context) {
     final screenSize = MediaQuery.of(context).size;
     
-    // استخدام AnimatedBuilder لضمان تحديث الشاشة مع كل فريم أنيميشن
     return Scaffold(
-      backgroundColor:  AppColor.backgroundColor,
+      backgroundColor:  AppColors.backgroundColor,
       body: AnimatedBuilder(
         animation: Listenable.merge([_controller, _textController]),
         builder: (context, child) {

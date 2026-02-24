@@ -29,7 +29,7 @@ class CustomActionButton extends StatelessWidget {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(8),
             side: BorderSide(
-              color: bgColor != AppColor.primaryColor
+              color: bgColor != AppColors.primaryColor
                   ? const Color(0xFF003354)
                   : Colors.transparent,
               width: 1.5,

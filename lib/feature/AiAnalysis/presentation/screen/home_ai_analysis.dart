@@ -9,7 +9,7 @@ class AiAnalysis extends StatelessWidget {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        backgroundColor: AppColor.backgroundColor,
+        backgroundColor: AppColors.backgroundColor,
         body: SingleChildScrollView(
           child: BodyAiAnalysis(imagePath1: imagePath ?? ""),
         ),

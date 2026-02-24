@@ -165,8 +165,8 @@ class _OnboardingContentState extends State<OnboardingContent>
                   width: widget.currentIndex == index ? 25 : 8,
                   decoration: BoxDecoration(
                     color: widget.currentIndex == index
-                        ?  AppColor.primaryColor
-                        :  AppColor.primaryColor.withOpacity(0.2),
+                        ?  AppColors.primaryColor
+                        :  AppColors.primaryColor.withOpacity(0.2),
                     borderRadius: BorderRadius.circular(10),
                   ),
                 ),

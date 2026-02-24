@@ -29,3 +29,14 @@ class AppImages{
   static const String checkReadIcon="assets/icon/Check Read.svg";
 
 }
+class AppIcons {
+  AppIcons._();
+  static const String clock='assets/icon/basil_clock-outline.svg';
+  static const String calender="assets/icon/uil_calender.svg";
+  static const String left="assets/icon/left.svg";
+  static const String right="assets/icon/right.svg";
+  static const String ediLocation="assets/icon/edit_location.svg";
+  static const String imageLocation="assets/images/location_image.png";
+  static const String warning="assets/icon/ep_warning.svg";
+  static const String indicator="assets/icon/Indicator.svg";
+}

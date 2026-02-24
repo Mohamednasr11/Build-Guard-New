@@ -48,7 +48,7 @@ class _CitizenHomeState extends State<CitizenHome> {
     return SafeArea(
       child: Scaffold(
         extendBody: true,
-        backgroundColor: AppColor.backgroundColor,
+        backgroundColor: AppColors.backgroundColor,
 
         body: IndexedStack(index: _selectedIndex, children: _getPages()),
 

@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:build_guard/core/constant/color_const.dart';
 import 'package:flutter/material.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
+import 'package:build_guard/core/routes/generat.dart';
 
 class RepairGuideScreen extends StatefulWidget {
   const RepairGuideScreen({super.key});
@@ -51,10 +52,10 @@ class _RepairGuideScreenState extends State<RepairGuideScreen> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        backgroundColor: AppColor.backgroundColor,
+        backgroundColor: AppColors.backgroundColor,
         appBar: AppBar(
           automaticallyImplyLeading: false,
-          backgroundColor: AppColor.backgroundColor,
+          backgroundColor: AppColors.backgroundColor,
           surfaceTintColor: Colors.transparent,
           elevation: 0,
           leading: IconButton(
@@ -76,14 +77,14 @@ class _RepairGuideScreenState extends State<RepairGuideScreen> {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: AppColor.accentColor.withOpacity(0.15),
+                  color: AppColors.accentColor.withOpacity(0.15),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: const Row(
                   children: [
                     Icon(
                       Icons.warning_amber_rounded,
-                      color: AppColor.accentColor,
+                      color: AppColors.accentColor,
                     ),
                     SizedBox(width: 10),
                     Expanded(
@@ -106,15 +107,15 @@ class _RepairGuideScreenState extends State<RepairGuideScreen> {
                 child: YoutubePlayer(
                   controller: _controller,
                   showVideoProgressIndicator: true,
-                  progressIndicatorColor: AppColor.primaryColor,
+                  progressIndicatorColor: AppColors.primaryColor,
                   // عرض صورة الفيديو الأصلية قبل التشغيل
                   thumbnail: Image.network(
                     'https://img.youtube.com/vi/ZuON-MkMBoo/0.jpg',
                     fit: BoxFit.cover,
                   ),
                   progressColors: const ProgressBarColors(
-                    playedColor: AppColor.primaryColor,
-                    handleColor: AppColor.accentColor,
+                    playedColor: AppColors.primaryColor,
+                    handleColor: AppColors.accentColor,
                   ),
                   onReady: () {
                     debugPrint('Build Guard: Repair Video is Ready');
@@ -186,7 +187,7 @@ class _RepairGuideScreenState extends State<RepairGuideScreen> {
                 height: 55,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColor.primaryColor,
+                    backgroundColor: AppColors.primaryColor,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
@@ -226,7 +227,7 @@ class _RepairGuideScreenState extends State<RepairGuideScreen> {
                 height: 30,
                 alignment: Alignment.center,
                 decoration: const BoxDecoration(
-                  color: AppColor.primaryColor,
+                  color: AppColors.primaryColor,
                   shape: BoxShape.circle,
                 ),
                 child: Text(
@@ -240,7 +241,7 @@ class _RepairGuideScreenState extends State<RepairGuideScreen> {
               if (!isLast)
                 Expanded(
                   child: VerticalDivider(
-                    color: AppColor.primaryColor.withOpacity(0.3),
+                    color: AppColors.primaryColor.withOpacity(0.3),
                     thickness: 2,
                   ),
                 ),
@@ -283,7 +284,7 @@ class _RepairGuideScreenState extends State<RepairGuideScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(icon, color: AppColor.primaryColor, size: 28),
+          Icon(icon, color: AppColors.primaryColor, size: 28),
           const SizedBox(height: 6),
           Text(
             name,
@@ -326,7 +327,7 @@ class _RepairGuideScreenState extends State<RepairGuideScreen> {
               height: 48,
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColor.primaryColor,
+                  backgroundColor: AppColors.primaryColor,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8),
                   ),

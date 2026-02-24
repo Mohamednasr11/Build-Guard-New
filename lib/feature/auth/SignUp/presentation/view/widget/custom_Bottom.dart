@@ -22,7 +22,7 @@ class CustomBottom extends StatelessWidget {
       borderRadius: BorderRadius.circular(8),
       child: Ink(
         decoration: BoxDecoration(
-          color: AppColor.primaryColor,
+          color: AppColors.primaryColor,
           borderRadius: BorderRadius.circular(8),
         ),
         child: Container(

@@ -19,7 +19,7 @@ class CustomUPBage extends StatelessWidget {
           height: backgroundHeight,
           width: screenWidth,
           decoration: const BoxDecoration(
-            color: AppColor.primaryColor,
+            color: AppColors.primaryColor,
             borderRadius: BorderRadius.only(
               bottomLeft: Radius.circular(35),
               bottomRight: Radius.circular(35),

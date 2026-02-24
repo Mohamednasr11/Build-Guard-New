@@ -37,11 +37,11 @@ class CheckNow extends StatelessWidget {
         width: targetWidth.clamp(80.0, 110.0),
         height: targetHeight.clamp(30.0, 40.0),
         decoration: BoxDecoration(
-          color: AppColor.primaryColor,
+          color: AppColors.primaryColor,
           borderRadius: BorderRadius.circular(8),
           boxShadow: [
             BoxShadow(
-              color: AppColor.primaryColor.withOpacity(0.3),
+              color: AppColors.primaryColor.withOpacity(0.3),
               blurRadius: 8,
               offset: const Offset(0, 4),
             ),

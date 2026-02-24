@@ -32,7 +32,7 @@ class _CustomRowLoginState extends State<CustomRowLogin> {
         Text(
           "Remember me",
           style: TextStyle(
-            color: AppColor.textColorTitle,
+            color: AppColors.textColorTitle,
             fontSize: 16,
             fontWeight: FontWeight.w500,
           ),
@@ -43,7 +43,7 @@ class _CustomRowLoginState extends State<CustomRowLogin> {
           child: Text(
             "Forgot Password?",
             style: TextStyle(
-              color: AppColor.primaryColor,
+              color: AppColors.primaryColor,
               fontSize: 16,
               fontWeight: FontWeight.w600,
             ),

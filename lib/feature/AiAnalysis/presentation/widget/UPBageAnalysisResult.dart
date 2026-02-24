@@ -9,7 +9,7 @@ class UPBageAnalysisResult extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: 60,
-      decoration: BoxDecoration(color: AppColor.backgroundColor),
+      decoration: BoxDecoration(color: AppColors.backgroundColor),
       child: Stack(
         alignment: Alignment.center,
         children: [

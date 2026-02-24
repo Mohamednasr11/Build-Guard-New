@@ -15,7 +15,7 @@ class CustomHeaderSectionFullReport extends StatelessWidget {
       //padding: EdgeInsets.top(statusBarHeight), // إزاحة المحتوى تحت الـ Status Bar
       height: statusBarHeight + 60, // ارتفاع الـ AppBar التقليدي تقريباً 56-60
       width: double.infinity,
-      color: AppColor.primaryColor, // نفس اللون الكحلي
+      color: AppColors.primaryColor, // نفس اللون الكحلي
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: screenWidth * 0.02),
         child: Row(
