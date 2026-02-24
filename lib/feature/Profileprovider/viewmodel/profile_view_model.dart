@@ -52,8 +52,8 @@ class ProfileViewModel {
   String get displayReviewCount => ' (${provider.reviewCount} Review${provider.reviewCount! > 1 ? 's' : ''})';
 
   Color get availabilityColor => provider.isAvailable
-      ? AppColor.statusTextAvailableColor
-      : AppColor.statusTextUnavailableColor;
+      ? AppColors.statusTextAvailableColor
+      : AppColors.statusTextUnavailableColor;
 
   String get availabilityText => provider.isAvailable ? 'Available' : 'Unavailable';
 

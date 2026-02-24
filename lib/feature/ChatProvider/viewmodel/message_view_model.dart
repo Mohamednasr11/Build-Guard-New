@@ -8,7 +8,7 @@ class MessageViewModel {
   MessageViewModel(this.message);
 
   /// Text to display
-  String get displayMessageText => message.messageText ?? '';
+  String get displayMessageText => message.messageText;
 
   /// Sender flag
   bool get displaySentByMe => message.isSenderByMe;

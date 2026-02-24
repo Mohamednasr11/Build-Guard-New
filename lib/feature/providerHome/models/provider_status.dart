@@ -22,7 +22,7 @@ class AvailableStatus extends ProviderStatus {
   AvailableStatus._()
       : super(
     textStatus: 'Available',
-    colorStatus: AppColor.statusTextAvailableColor,
+    colorStatus: AppColors.statusTextAvailableColor,
   );
 }
 
@@ -30,6 +30,6 @@ class UnavailableStatus extends ProviderStatus {
   UnavailableStatus._()
       : super(
     textStatus: 'Unavailable',
-    colorStatus: AppColor.statusTextUnavailableColor,
+    colorStatus: AppColors.statusTextUnavailableColor,
   );
 }

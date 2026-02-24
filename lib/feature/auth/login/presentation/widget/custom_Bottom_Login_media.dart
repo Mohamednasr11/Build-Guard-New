@@ -28,9 +28,9 @@ class CustomBottomLoginMedia extends StatelessWidget {
         height: (size.height * 0.07).clamp(48.0, 64.0),
         padding: EdgeInsets.symmetric(horizontal: size.width * 0.04),
         decoration: BoxDecoration(
-          color: AppColor.greyColor,
+          color: AppColors.greyColor,
           borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: AppColor.greyColor),
+          border: Border.all(color: AppColors.greyColor),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,

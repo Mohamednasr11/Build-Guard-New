@@ -12,13 +12,13 @@ class MaintenanceTip extends StatelessWidget {
       height: 32,
 
       decoration: BoxDecoration(
-        color: AppColor.primaryColor.withOpacity(0.1),
+        color: AppColors.primaryColor.withOpacity(0.1),
         borderRadius: BorderRadius.circular(30),
         border: Border.all(color: const Color(0x01395833), width: 5),
       ),
       child: Row(
         children: [
-          Icon(Icons.lightbulb_outline, color: AppColor.primaryColor, size: 20),
+          Icon(Icons.lightbulb_outline, color: AppColors.primaryColor, size: 20),
           const SizedBox(width: 16),
           const Expanded(
             child: Text(
@@ -26,7 +26,7 @@ class MaintenanceTip extends StatelessWidget {
               style: TextStyle(
                 fontSize: 14,
                 fontFamily: 'Poppins',
-                color: AppColor.primaryColor,
+                color: AppColors.primaryColor,
                 fontWeight: FontWeight.w500,
               ),
             ),

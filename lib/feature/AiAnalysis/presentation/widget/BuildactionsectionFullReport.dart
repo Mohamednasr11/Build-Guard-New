@@ -22,8 +22,8 @@ class _BuildactionsectionFullReportState
     extends State<BuildactionsectionFullReport> {
   int selectedIndex = 0;
 
-  final Color unselectedColor = AppColor.backgroundColor;
-  final Color unselectedTextColor = AppColor.primaryColor;
+  final Color unselectedColor = AppColors.backgroundColor;
+  final Color unselectedTextColor = AppColors.primaryColor;
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +32,7 @@ class _BuildactionsectionFullReportState
         CustomActionButton(
           text: "DIY Repair Steps",
 
-          bgColor: selectedIndex == 0 ? AppColor.primaryColor : unselectedColor,
+          bgColor: selectedIndex == 0 ? AppColors.primaryColor : unselectedColor,
           textColor: selectedIndex == 0 ? Colors.white : unselectedTextColor,
           onPressed: () {
             setState(() => selectedIndex = 0);
@@ -46,7 +46,7 @@ class _BuildactionsectionFullReportState
         CustomActionButton(
           text: "Find  Verified Engineers Near Me",
 
-          bgColor: selectedIndex == 1 ? AppColor.primaryColor : unselectedColor,
+          bgColor: selectedIndex == 1 ? AppColors.primaryColor : unselectedColor,
           textColor: selectedIndex == 1 ? Colors.white : unselectedTextColor,
           onPressed: () {
             setState(() => selectedIndex = 1);

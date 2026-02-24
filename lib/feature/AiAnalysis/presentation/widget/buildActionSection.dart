@@ -20,8 +20,8 @@ class Buildactionsection extends StatefulWidget {
 class _BuildactionsectionState extends State<Buildactionsection> {
   int selectedIndex = 0;
 
-  final Color unselectedColor = AppColor.backgroundColor;
-  final Color unselectedTextColor = AppColor.primaryColor;
+  final Color unselectedColor = AppColors.backgroundColor;
+  final Color unselectedTextColor = AppColors.primaryColor;
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +30,7 @@ class _BuildactionsectionState extends State<Buildactionsection> {
         CustomActionButton(
           text: "DIY Repair Steps",
 
-          bgColor: selectedIndex == 0 ? AppColor.primaryColor : unselectedColor,
+          bgColor: selectedIndex == 0 ? AppColors.primaryColor : unselectedColor,
           textColor: selectedIndex == 0 ? Colors.white : unselectedTextColor,
           onPressed: () {
             setState(() => selectedIndex = 0);
@@ -44,7 +44,7 @@ class _BuildactionsectionState extends State<Buildactionsection> {
         CustomActionButton(
           text: "View Full Report & Solutions",
 
-          bgColor: selectedIndex == 1 ? AppColor.primaryColor : unselectedColor,
+          bgColor: selectedIndex == 1 ? AppColors.primaryColor : unselectedColor,
           textColor: selectedIndex == 1 ? Colors.white : unselectedTextColor,
           onPressed: () {
             setState(() => selectedIndex = 1);

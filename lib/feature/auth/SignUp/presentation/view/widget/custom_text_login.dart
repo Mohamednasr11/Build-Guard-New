@@ -32,7 +32,7 @@ class CustomTextLogin extends StatelessWidget {
             title2,
             style: TextStyle(
               fontSize: 16,
-              color: AppColor.primaryColor,
+              color: AppColors.primaryColor,
               fontWeight: FontWeight.w600,
               fontFamily: "Inter",
             ),

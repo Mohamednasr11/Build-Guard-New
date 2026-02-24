@@ -9,6 +9,7 @@ import 'package:build_guard/feature/ChatProvider/presentation/widgets/camera_wid
 import 'package:build_guard/feature/Profileprovider/presentation/screen/profile_provider_screen.dart';
 import 'package:build_guard/feature/auth/SignUp/presentation/view/screen/sign_up_screen.dart';
 import 'package:build_guard/feature/auth/login/presentation/screen/log_In_screen.dart';
+import 'package:build_guard/feature/book_appointement/presentation/pages/book_appointment_page.dart';
 import 'package:build_guard/feature/citizenHome/presentation/screen/Maintenance_Tips.dart';
 import 'package:build_guard/feature/citizenHome/presentation/screen/citizen_Home.dart';
 import 'package:build_guard/feature/governmentHome/presentation/screen/government_Home.dart';
@@ -68,6 +69,8 @@ Route generatedRoute(settings) {
       return _createRoute(ViewfullreportSolution());
     case AppRoute.diyRepairSteps:
       return _createRoute(DiyRepairSteps());
+      case AppRoute.bookProvider:
+      return _createRoute(BookProviderScreen());
     default:
       return _createRoute(
         const Scaffold(body: Center(child: Text('No Route Found'))),

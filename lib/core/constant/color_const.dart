@@ -1,6 +1,7 @@
  import 'package:flutter/widgets.dart';
 
-class AppColor {
+class AppColors {
+  AppColors._();
   static const Color primaryColor = Color(0xff013958);
 
   static const Color backgroundColor = Color(0xFFE0E0E0);
@@ -13,5 +14,11 @@ class AppColor {
   static const Color statusAvailableColor=Color(0xffE4FFF0);
   static const Color statusUnavailableColor=Color(0xffFFE9E9);
 
-
+  static const Color textPrimary = Color(0xFF1A1A1A);
+  static const Color textSecondary = Color(0xFF6B7280);
+  static const Color border = Color(0xFFE0E0E0);
+  static const Color chipUnselected = Color(0xFFF0F0F0);
+  static const Color green = Color(0xFF2E7D32);
+  static const Color noteBackground = Color(0xFFFFF8E1);
+  static const Color noteBorder = Color(0xFFFFE082);
  }
