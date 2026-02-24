@@ -15,7 +15,7 @@ class ChatSliverAppBar extends StatelessWidget {
       collapsedHeight: 100.h,
       floating: true,
       snap: true,
-      pinned: false,
+      pinned: true,// remain the appbar visible when scrolling
       backgroundColor: Colors.transparent,
       elevation: 0,
       automaticallyImplyLeading: false,

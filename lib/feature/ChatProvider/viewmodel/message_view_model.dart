@@ -2,7 +2,6 @@ import 'package:build_guard/feature/ChatProvider/models/message_enums.dart';
 import 'package:build_guard/feature/ChatProvider/models/message_model.dart';
 import 'package:flutter/material.dart';
 
-
 class MessageViewModel {
   final Message message;
 
@@ -59,8 +58,11 @@ class MessageViewModel {
 
   /// Type checks
   bool get isText => message.type == MessageType.text;
+
   bool get isFile => message.type == MessageType.file;
+
   bool get isImage => message.type == MessageType.image;
+
   bool get isLocation => message.type == MessageType.location;
 
   /// File name to display
@@ -93,6 +95,37 @@ class MessageViewModel {
       FileStatus.failed => Icons.error_outline,
     };
   }
+
+  String? get displayLatitude {
+    if (message.type == MessageType.location) {
+      return message.latitude?.toStringAsFixed(6);
+    }
+    return null;
+  }
+
+  String? get displayLongitude {
+    if (message.type == MessageType.location) {
+      return message.longitude?.toStringAsFixed(6);
+    }
+    return null;
+  }
+
+  String? get mapUrl {
+    if (message.type == MessageType.location) {
+      return message.mapUrl;
+    }
+    return null;
+  }
+
+
+  String? get displayCity => message.city;
+  String? get displayCityAr => message.cityAr;
+  String? get displayArea => message.area;
+  String? get displayAreaAr => message.areaAr;
+  String? get displayCountry => message.country;
+  String? get displayRegion => message.region;
+  String? get displayPlaceUrl => message.placeUrl;
+  String? get displayNameAr => message.nameAr;
 
   Color get bubbleColor {
     return displaySentByMe ? const Color(0xff013958) : Colors.white;

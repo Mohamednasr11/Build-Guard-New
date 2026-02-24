@@ -79,6 +79,7 @@ class _ChatScreenState extends State<ChatScreen> {
     _scrollToBottom();
   }
 
+  // ✅ Send Image with Caption
   void _sendImageMessage(String imagePath, String? caption) {
     final messageText = caption?.isNotEmpty == true ? caption! : 'Photo';
 
@@ -101,6 +102,7 @@ class _ChatScreenState extends State<ChatScreen> {
     );
   }
 
+  // ✅ Send Document
   void _sendDocumentMessage(String documentPath, String documentName) {
     final newMessage = Message.file(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
@@ -123,6 +125,42 @@ class _ChatScreenState extends State<ChatScreen> {
     );
   }
 
+  // ✅ Send Location
+  void _sendLocationMessage(double latitude, double longitude, String url,String city,String cityAr,String area,String areaAr,String country,String region,String placeUrl,String nameAr) {
+    final locationText = 'Location: $latitude, $longitude';
+
+    // You can create a custom Message.location() or use text with URL
+    final newMessage = Message.location(
+      id: DateTime.now().microsecondsSinceEpoch.toString(),
+      messageText: locationText,
+      date: DateTime.now(),
+      isSenderByMe: true,
+      mapUrl: url,
+      latitude: latitude,
+      longitude: longitude,
+      city: city,
+      cityAr: cityAr,
+      area: area,
+      areaAr: areaAr,
+      country: country,
+      region: region,
+      placeUrl: placeUrl,
+      nameAr: nameAr,
+      // If your Message model supports location, use it here
+      // locationUrl: url,
+    );
+
+    setState(() {
+      _messages.add(newMessage);
+    });
+
+    _scrollToBottom();
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Location sent')),
+    );
+  }
+
   void _scrollToBottom() {
     Future.delayed(const Duration(milliseconds: 100), () {
       if (_scrollController.hasClients) {
@@ -136,22 +174,21 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 
   void _showAttachmentOptions() {
-
     AttachmentModal.show(
       context,
+      // ✅ Image Selected (from Camera or Gallery)
       onImageSelected: (imagePath, caption) {
         _sendImageMessage(imagePath, caption);
       },
 
+      // ✅ Document Selected
       onDocumentSelected: (documentPath, documentName) {
         _sendDocumentMessage(documentPath, documentName);
       },
 
-      onLocationSelected: () {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Location sharing coming soon...')),
-        );
-        // TODO: Implement location sharing
+      // ✅ Location Selected
+      onLocationSelected: (latitude, longitude, url,city,cityAr,area,areaAr,country,region,placeUrl,nameAr) {
+        _sendLocationMessage(latitude, longitude, url,city,cityAr,area,areaAr,country,region,placeUrl,nameAr);
       },
     );
   }

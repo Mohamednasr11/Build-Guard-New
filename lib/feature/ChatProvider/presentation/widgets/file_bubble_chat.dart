@@ -37,7 +37,9 @@ class FileBubbleChat extends StatelessWidget {
       OpenFile.open(filePath);
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('File not found')),
+        const SnackBar(
+            backgroundColor: Colors.red,
+            content: Text('File not found')),
       );
     }
   }
