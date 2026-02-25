@@ -19,11 +19,11 @@ class ServiceTypeSelector extends StatelessWidget {
       children: ServiceType.values.map((type) {
         final isSelected = type == selected;
         return Padding(
-          padding: const EdgeInsets.only(right: 10),
+          padding: const EdgeInsets.only(right: 6),
           child: GestureDetector(
             onTap: () => onSelected(type),
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
               decoration: BoxDecoration(
                 color: isSelected ? AppColors.primaryColor : Colors.white,
                 borderRadius: BorderRadius.circular(90

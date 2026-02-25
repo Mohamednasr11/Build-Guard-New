@@ -62,5 +62,4 @@ class BookAppointmentCubit extends Cubit<BookAppointmentState> {
     emit(state.copyWith(isSubmitting: false));
   }
 
-
 }

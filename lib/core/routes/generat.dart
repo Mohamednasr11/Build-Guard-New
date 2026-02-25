@@ -67,13 +67,10 @@ Route generatedRoute(settings) {
       );
     case AppRoute.viewfullreportSolution:
       return _createRoute(ViewfullreportSolution());
-
-    case AppRoute.RepairGuideScreen:
-      return _createRoute(RepairGuideScreen());
-
-    case AppRoute.bookProvider:
+    case AppRoute.diyRepairSteps:
+      return _createRoute(DiyRepairSteps());
+      case AppRoute.bookProvider:
       return _createRoute(BookProviderScreen());
-
     default:
       return _createRoute(
         const Scaffold(body: Center(child: Text('No Route Found'))),

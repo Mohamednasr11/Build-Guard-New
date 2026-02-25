@@ -1,7 +1,7 @@
 import 'package:build_guard/core/constant/color_const.dart';
+import 'package:build_guard/feature/book_appointement/domain/entities/time_slot.dart';
 import 'package:flutter/material.dart';
 
-import '../../domain/entities/time_slot.dart';
 
 class TimeSlotSelector extends StatelessWidget {
   final List<TimeSlot> timeSlots;

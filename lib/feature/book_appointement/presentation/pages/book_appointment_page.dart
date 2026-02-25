@@ -1,4 +1,6 @@
 import 'package:build_guard/core/constant/color_const.dart';
+import 'package:build_guard/feature/booking_role/presentation/widgets/payment_confirmation_dialog.dart';
+import 'package:build_guard/feature/providerHome/models/provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../cubit/book_appointement_state.dart';
@@ -11,20 +13,25 @@ import '../widgets/location_section.dart';
 import '../widgets/note_section.dart';
 import '../widgets/bottom_booking_bar.dart';
 
+
 class BookProviderScreen extends StatelessWidget {
-  const BookProviderScreen({super.key});
+  final Provider? provider;
+
+  const BookProviderScreen({super.key, this.provider});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => BookAppointmentCubit(),
-      child: const _BookAppointmentView(),
+      child: _BookAppointmentView(provider: provider),
     );
   }
 }
 
 class _BookAppointmentView extends StatelessWidget {
-  const _BookAppointmentView();
+  final Provider? provider;
+
+  const _BookAppointmentView({this.provider});
 
   @override
   Widget build(BuildContext context) {
@@ -152,7 +159,28 @@ class _BookAppointmentView extends StatelessWidget {
                 selectedDate: state.selectedDate,
                 selectedTimeSlot: state.selectedTimeSlot,
                 isSubmitting: state.isSubmitting,
-                onConfirm: context.read<BookAppointmentCubit>().confirmBooking,
+                onConfirm: () async {
+                  if (state.selectedDate == null ||
+                      state.selectedTimeSlot == null) return;
+
+                  if (provider != null) {
+                    final result = await PaymentConfirmationDialog.show(
+                      context,
+                      providerId: provider!.id,
+                      providerName: provider!.name,
+                      serviceType: state.serviceType.label,
+                      date: state.selectedDate!,
+                      timeSlot: state.selectedTimeSlot!,
+                      totalFee: state.totalFee,
+                    );
+
+                    if (result == true && context.mounted) {
+                      Navigator.pop(context);
+                    }
+                  } else {
+                    context.read<BookAppointmentCubit>().confirmBooking();
+                  }
+                },
               ),
             ],
           );

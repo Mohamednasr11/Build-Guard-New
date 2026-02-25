@@ -4,12 +4,14 @@ class ActionButtons extends StatefulWidget {
   final VoidCallback onBookNow;
   final VoidCallback onChat;
   final bool isProviderAvailable;
+  final bool hasActiveBooking;
 
   const ActionButtons({
     super.key,
     required this.onBookNow,
     required this.onChat,
     required this.isProviderAvailable,
+    this.hasActiveBooking = false,
   });
 
   @override
@@ -112,22 +114,39 @@ class _ActionButtonsState extends State<ActionButtons> {
                         child: OutlinedButton(
                           onPressed: widget.onChat,
                           style: OutlinedButton.styleFrom(
-                            side: const BorderSide(
-                              color: Color(0xff797979),
+                            side: BorderSide(
+                              color: widget.hasActiveBooking
+                                  ? const Color(0xff797979)
+                                  : const Color(0xFFBDBDBD),
                               width: 1.5,
                             ),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),
                             ),
                           ),
-                          child: const Text(
-                            'Chat',
-                            style: TextStyle(
-                              fontFamily: 'Poppins',
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                              color: Color(0xff797979),
-                            ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              if (!widget.hasActiveBooking) ...[
+                                Icon(
+                                  Icons.lock_outline,
+                                  size: 16,
+                                  color: const Color(0xFFBDBDBD),
+                                ),
+                                const SizedBox(width: 6),
+                              ],
+                              Text(
+                                'Chat',
+                                style: TextStyle(
+                                  fontFamily: 'Poppins',
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                  color: widget.hasActiveBooking
+                                      ? const Color(0xff797979)
+                                      : const Color(0xFFBDBDBD),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ),

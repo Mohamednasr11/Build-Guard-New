@@ -1,9 +1,12 @@
 import 'package:build_guard/feature/Profileprovider/viewmodel/profile_view_model.dart'
     hide PreviousWorkTab, ReviewsTab, AboutTab;
 import 'package:build_guard/feature/Profileprovider/presentation/widgets/sliver_app_bar_delegate.dart';
+import 'package:build_guard/feature/booking_role/presentation/cubit/booking_role_cubit.dart';
+import 'package:build_guard/feature/booking_role/presentation/cubit/booking_role_state.dart';
 import 'package:build_guard/feature/providerHome/models/provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../widgets/header_section.dart';
 import '../widgets/tab_bar_section.dart';
@@ -60,10 +63,19 @@ class _ProfileProviderScreenState extends State<ProfileProviderScreen>
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFe0e0e0),
-      bottomNavigationBar: ActionButtons(
-        onBookNow: () => _viewModel.bookNow(context),
-        onChat: () => _viewModel.startChat(context),
-        isProviderAvailable: _viewModel.isAvailable,
+      bottomNavigationBar: BlocBuilder<BookingRoleCubit, BookingRoleState>(
+        builder: (context, bookingState) {
+          final hasBooking = _viewModel.provider.id.isNotEmpty &&
+              bookingState.hasActiveBookingWith(_viewModel.provider.id);
+
+          return ActionButtons(
+            onBookNow: () => _viewModel.bookNow(context),
+            onChat: () =>
+                _viewModel.startChat(context, hasActiveBooking: hasBooking),
+            isProviderAvailable: _viewModel.isAvailable,
+            hasActiveBooking: hasBooking,
+          );
+        },
       ),
       body: NestedScrollView(
         physics: const ClampingScrollPhysics(),

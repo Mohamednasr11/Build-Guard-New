@@ -27,7 +27,7 @@ class BottomBookingBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    bool isDateSelected = selectedDate != null && selectedTimeSlot != null;    return Container(
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: const BorderRadius.only(
@@ -85,14 +85,15 @@ class BottomBookingBar extends StatelessWidget {
                     ),
                   ),
                   SizedBox(
-                    height: 52,
+                    height: 44,
+                    width: 165,
                     child: ElevatedButton(
                       onPressed: isSubmitting ? null : onConfirm,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.primaryColor,
+                        backgroundColor: isDateSelected?Color(0xffFB8500):Color(0xff797979),
                         foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(8),
                         ),
                         padding: const EdgeInsets.symmetric(horizontal: 24),
                         elevation: 0,
@@ -109,7 +110,8 @@ class BottomBookingBar extends StatelessWidget {
                           : const Text(
                               'Confirm Booking',
                               style: TextStyle(
-                                fontSize: 16,
+                                overflow: TextOverflow.ellipsis,
+                                fontSize: 15,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),

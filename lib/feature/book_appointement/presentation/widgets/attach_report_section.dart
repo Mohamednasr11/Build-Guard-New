@@ -1,6 +1,7 @@
 import 'package:build_guard/core/constant/color_const.dart';
 import 'package:build_guard/core/constant/images_const.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class AttachReportSection extends StatelessWidget {
@@ -19,24 +20,24 @@ class AttachReportSection extends StatelessWidget {
       onTap: onAttach,
       child: Container(
         width: double.infinity,
-        padding: const EdgeInsets.symmetric(vertical: 28),
+        padding:  EdgeInsets.symmetric(vertical: 28.h),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(12.r),
           border: Border.all(color: AppColors.border),
         ),
         child: Column(
           children: [
-            if (reportPath != null) const Icon(
+            if (reportPath != null)  Icon(
                     Icons.file_upload_outlined,
-                    size: 28,
+                    size: 28.sp,
                     color: AppColors.textSecondary,
-                  ) else SvgPicture.asset(AppImages.attach, width: 36, height: 32),
-            const SizedBox(height: 8),
+                  ) else SvgPicture.asset(AppImages.attach, width: 36.r, height: 32.h),
+             SizedBox(height: 8.h),
             Text(
               reportPath != null ? 'Report Attached' : 'Attach Report',
-              style: const TextStyle(
-                fontSize: 14,
+              style:  TextStyle(
+                fontSize: 14.sp,
                 color: AppColors.textPrimary,
                 fontWeight: FontWeight.w500,
               ),

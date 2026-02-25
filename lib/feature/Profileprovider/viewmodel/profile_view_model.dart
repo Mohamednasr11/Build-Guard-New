@@ -1,6 +1,7 @@
 import 'package:build_guard/core/constant/images_const.dart';
 import 'package:build_guard/core/routes/route.dart';
 import 'package:build_guard/feature/ChatProvider/models/chat_arguments.dart';
+import 'package:build_guard/feature/booking_role/presentation/widgets/book_first_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:build_guard/core/constant/color_const.dart';
 import 'package:build_guard/feature/Profileprovider/models/about.dart';
@@ -68,12 +69,10 @@ class ProfileViewModel {
     };
   }
 
-  // Getters للبيانات
   String get aboutText => aboutProfileProvider.bio;
   List<String> get skills => aboutProfileProvider.skills;
   bool get isAvailable => provider.isAvailable;
 
-  // ✅ Helper methods لإنشاء البيانات
   static String _generateAboutText(Provider provider) {
     return "A professional ${provider.profession} with extensive experience in the field. "
         "Dedicated to delivering high-quality work and exceeding client expectations. "
@@ -161,15 +160,25 @@ class ProfileViewModel {
     Navigator.pushNamed(
       context,
       AppRoute.bookProvider,
+      arguments: provider,
     );
   }
-  void startChat(BuildContext context) {
-    Navigator.pushNamed(
+
+  void startChat(BuildContext context, {bool hasActiveBooking = false}) {
+    if (!hasActiveBooking) {
+      BookFirstDialog.show(
         context,
-        AppRoute.chatScreen,
-        arguments: ChatScreenArguments(provider: provider)
-  );
-}
+        onBookNow: () => bookNow(context),
+      );
+      return;
+    }
+
+    Navigator.pushNamed(
+      context,
+      AppRoute.chatScreen,
+      arguments: ChatScreenArguments(provider: provider),
+    );
+  }
 
 
 }
