@@ -2,7 +2,8 @@
   "permissions": {
     "allow": [
       "Bash(ls:*)",
-      "Bash(cd \"D:/AndroidDev/Projects/Build-Guard\" && flutter analyze 2>&1)"
+      "Bash(cd \"D:/AndroidDev/Projects/Build-Guard\" && flutter analyze 2>&1)",
+      "Bash(cd \"D:/AndroidDev/Projects/Build-Guard\" && git stash pop 2>&1)"
     ]
   }
 }
