@@ -1,6 +1,8 @@
+import 'package:equatable/equatable.dart';
+
 enum BookingStatus { pending, confirmed, completed, cancelled }
 
-class BookingEntity {
+class BookingEntity extends Equatable {
   final String id;
   final String providerId;
   final String providerName;
@@ -25,4 +27,17 @@ class BookingEntity {
 
   bool get isActive =>
       status == BookingStatus.confirmed || status == BookingStatus.pending;
+
+  @override
+  List<Object?> get props => [
+    id,
+    providerId,
+    providerName,
+    serviceType,
+    date,
+    timeSlot,
+    totalFee,
+    bookedAt,
+    status,
+  ];
 }

@@ -1,6 +1,8 @@
 import 'package:build_guard/core/constant/color_const.dart';
+import 'package:build_guard/feature/ChatProvider/presentation/screens/document_preview.dart';
 import 'package:build_guard/feature/booking_role/presentation/widgets/payment_confirmation_dialog.dart';
 import 'package:build_guard/feature/providerHome/models/provider.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../cubit/book_appointement_state.dart';
@@ -13,25 +15,29 @@ import '../widgets/location_section.dart';
 import '../widgets/note_section.dart';
 import '../widgets/bottom_booking_bar.dart';
 
-
 class BookProviderScreen extends StatelessWidget {
   final Provider? provider;
+  final Function(String documentPath, String documentName)? onDocumentSelected;
 
-  const BookProviderScreen({super.key, this.provider});
+  const BookProviderScreen({super.key, this.provider, this.onDocumentSelected});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => BookAppointmentCubit(),
-      child: _BookAppointmentView(provider: provider),
+      child: _BookAppointmentView(
+        onDocumentSelected: onDocumentSelected,
+        provider: provider,
+      ),
     );
   }
 }
 
 class _BookAppointmentView extends StatelessWidget {
   final Provider? provider;
+  final Function(String documentPath, String documentName)? onDocumentSelected;
 
-  const _BookAppointmentView({this.provider});
+  const _BookAppointmentView({this.onDocumentSelected, this.provider});
 
   @override
   Widget build(BuildContext context) {
@@ -127,9 +133,29 @@ class _BookAppointmentView extends StatelessWidget {
                       const SizedBox(height: 24),
 
                       AttachReportSection(
+                        fileSize: state.fileSize,
                         reportPath: state.reportPath,
+                        reportName: state.reportName,
+                        onRemove: () {
+                          context
+                              .read<BookAppointmentCubit>()
+                              .removeReport();
+                        },
+                        onPreview: () {
+                          if (state.reportPath != null) {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => DocumentPreviewScreen(
+                                  documentPath: state.reportPath!,
+                                  documentName: state.reportName ?? '',
+                                ),
+                              ),
+                            );
+                          }
+                        },
                         onAttach: () {
-                          // TODO: Implement file picker
+                          _pickFile(context);
                         },
                       ),
 
@@ -161,7 +187,9 @@ class _BookAppointmentView extends StatelessWidget {
                 isSubmitting: state.isSubmitting,
                 onConfirm: () async {
                   if (state.selectedDate == null ||
-                      state.selectedTimeSlot == null) return;
+                      state.selectedTimeSlot == null) {
+                    return;
+                  }
 
                   if (provider != null) {
                     final result = await PaymentConfirmationDialog.show(
@@ -187,6 +215,41 @@ class _BookAppointmentView extends StatelessWidget {
         },
       ),
     );
+  }
+
+  void _pickFile(BuildContext context) async {
+    try {
+      FilePickerResult? result = await FilePicker.platform.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: ['pdf', 'doc', 'docx', 'txt', 'xls', 'xlsx'],
+        allowMultiple: false,
+      );
+
+      if (result != null && result.files.isNotEmpty) {
+        final file = result.files.first;
+
+        final previewResult = await Navigator.push<Map<String, dynamic>>(
+          context,
+          MaterialPageRoute(
+            builder: (_) => DocumentPreviewScreen(
+              documentPath: file.path!,
+              documentName: file.name,
+            ),
+          ),
+        );
+
+        if (previewResult != null && context.mounted) {
+          final path = previewResult['path'] as String;
+          final name = previewResult['name'] as String;
+          context.read<BookAppointmentCubit>().updateReportPath(path, name);
+          if (onDocumentSelected != null) {
+            onDocumentSelected!(path, name);
+          }
+        }
+      }
+    } catch (e) {
+      debugPrint('Error in picking document: $e');
+    }
   }
 }
 

@@ -40,6 +40,13 @@ class BookAppointmentCubit extends Cubit<BookAppointmentState> {
   void setReportPath(String path) {
     emit(state.copyWith(reportPath: path));
   }
+  Future<void>updateReportPath(String path,String name)async {
+    emit(state.copyWith(reportPath: path,reportName: name));
+  }
+  void removeReport(){
+    emit(state.copyWith(clearReportPath: true));
+  }
+
 
   void setLocation({
     required double latitude,

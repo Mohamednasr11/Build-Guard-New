@@ -13,6 +13,7 @@ import 'package:build_guard/feature/book_appointement/presentation/pages/book_ap
 import 'package:build_guard/feature/citizenHome/presentation/screen/Maintenance_Tips.dart';
 import 'package:build_guard/feature/citizenHome/presentation/screen/citizen_Home.dart';
 import 'package:build_guard/feature/governmentHome/presentation/screen/government_Home.dart';
+import 'package:build_guard/feature/providerHome/models/provider.dart';
 import 'package:build_guard/feature/providerHome/views/screens/provider_home_screen.dart';
 import 'package:build_guard/feature/solution_problem/presentation/screen/diy_Repair_Steps.dart';
 import 'package:build_guard/feature/splash/presentation/screens/onbording_screen.dart';
@@ -67,10 +68,11 @@ Route generatedRoute(settings) {
       );
     case AppRoute.viewfullreportSolution:
       return _createRoute(ViewfullreportSolution());
-    case AppRoute.diyRepairSteps:
-      return _createRoute(DiyRepairSteps());
+    case AppRoute.RepairGuideScreen:
+      return _createRoute(RepairGuideScreen());
       case AppRoute.bookProvider:
-      return _createRoute(BookProviderScreen());
+      final provider = settings.arguments as Provider?;
+      return _createRoute(BookProviderScreen(provider: provider));
     default:
       return _createRoute(
         const Scaffold(body: Center(child: Text('No Route Found'))),

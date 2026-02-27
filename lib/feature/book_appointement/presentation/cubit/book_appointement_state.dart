@@ -11,6 +11,8 @@ class BookAppointmentState extends Equatable {
   final double? longitude;
   final String? locationAddress;
   final String? reportPath;
+  final String? fileSize;
+  final String? reportName;
   final bool isSubmitting;
   final List<TimeSlot> availableTimeSlots;
 
@@ -20,6 +22,8 @@ class BookAppointmentState extends Equatable {
     this.selectedDate,
     this.selectedTimeSlot,
     this.reportPath,
+    this.reportName,
+    this.fileSize,
     this.latitude,
     this.longitude,
     this.locationAddress,
@@ -45,6 +49,8 @@ class BookAppointmentState extends Equatable {
     DateTime? selectedDate,
     String? selectedTimeSlot,
     String? reportPath,
+    String? reportName,
+    String? fileSize,
     double? latitude,
     double? longitude,
     String? locationAddress,
@@ -57,11 +63,15 @@ class BookAppointmentState extends Equatable {
     return BookAppointmentState(
       serviceType: serviceType ?? this.serviceType,
       focusedMonth: focusedMonth ?? this.focusedMonth,
-      selectedDate: clearSelectedDate ? null : (selectedDate ??
-          this.selectedDate),
-      selectedTimeSlot: clearSelectedTimeSlot ? null : (selectedTimeSlot ??
-          this.selectedTimeSlot),
+      selectedDate: clearSelectedDate
+          ? null
+          : (selectedDate ?? this.selectedDate),
+      selectedTimeSlot: clearSelectedTimeSlot
+          ? null
+          : (selectedTimeSlot ?? this.selectedTimeSlot),
       reportPath: clearReportPath ? null : (reportPath ?? this.reportPath),
+      reportName: clearReportPath ? null : (reportName ?? this.reportName),
+      fileSize: fileSize ?? this.fileSize,
       latitude: latitude ?? this.latitude,
       longitude: longitude ?? this.longitude,
       locationAddress: locationAddress ?? this.locationAddress,
@@ -77,9 +87,11 @@ class BookAppointmentState extends Equatable {
     selectedDate,
     selectedTimeSlot,
     reportPath,
+    reportName,
     latitude,
     longitude,
     locationAddress,
+    fileSize,
     isSubmitting,
     availableTimeSlots,
   ];
