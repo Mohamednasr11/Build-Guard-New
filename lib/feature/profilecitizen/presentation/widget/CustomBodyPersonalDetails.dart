@@ -1,3 +1,4 @@
+import 'package:build_guard/core/constant/color_const.dart';
 import 'package:build_guard/feature/auth/SignUp/presentation/view/widget/custom_text_filed%20.dart';
 import 'package:build_guard/feature/auth/SignUp/presentation/view/widget/custom_title_text_login.dart';
 import 'package:flutter/material.dart';
@@ -44,6 +45,7 @@ class CustomBodyPersonalDetails extends StatelessWidget {
         SizedBox(height: 12),
         CustomTextFiled(
           hintText: "Full Name",
+          myColor: AppColors.primaryColor,
           keyboardType: TextInputType.name,
         ),
         SizedBox(height: 16),
@@ -52,6 +54,7 @@ class CustomBodyPersonalDetails extends StatelessWidget {
         CustomTextFiled(
           hintText: "Email Address",
           keyboardType: TextInputType.emailAddress,
+          myColor: AppColors.primaryColor,
         ),
         SizedBox(height: 16),
         CustomTitleTextFiledLogin(title: "Password"),
@@ -60,6 +63,7 @@ class CustomBodyPersonalDetails extends StatelessWidget {
           hintText: "Password",
           keyboardType: TextInputType.visiblePassword,
           isPassword: true,
+          myColor: AppColors.primaryColor,
         ),
       ],
     );

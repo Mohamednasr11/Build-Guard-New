@@ -1,3 +1,4 @@
+import 'package:build_guard/core/constant/color_const.dart';
 import 'package:flutter/material.dart';
 
 class CustomTextFiled extends StatefulWidget {
@@ -9,6 +10,7 @@ class CustomTextFiled extends StatefulWidget {
 
     this.isPassword = false,
     this.validator,
+    this.myColor,
   });
   //final TextEditingController controller;
   final String hintText;
@@ -17,7 +19,7 @@ class CustomTextFiled extends StatefulWidget {
 
   final bool isPassword;
   final String? Function(String?)? validator;
-
+  final Color? myColor;
   @override
   State<CustomTextFiled> createState() => _CustomTextFiledState();
 }
@@ -34,22 +36,29 @@ class _CustomTextFiledState extends State<CustomTextFiled> {
         SizedBox(
           height: MediaQuery.of(context).size.height * 0.065,
           child: TextFormField(
+            style: TextStyle(
+              color: AppColors.primaryColor, // لون النص المكتوب
+              fontSize: 14,
+              fontFamily: "Inter",
+            ),
             validator: (value) {
               final result = widget.validator?.call(value);
               setState(() => _errorText = result);
-              return   result;
+              return result;
             },
+
             //controller: controller,
             keyboardType: widget.keyboardType,
             obscureText: widget.isPassword ? _isHidden : false,
             decoration: InputDecoration(
-                errorStyle: const TextStyle(height: 0, fontSize: 0),
+              errorStyle: const TextStyle(height: 0, fontSize: 0),
               hintText: widget.hintText,
+
               hintStyle: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w400,
                 fontFamily: "Inter",
-                color: Color(0xFF797979),
+                color: const Color(0xFF797979),
               ),
 
               suffixIcon: widget.isPassword
@@ -77,7 +86,7 @@ class _CustomTextFiledState extends State<CustomTextFiled> {
         ),
         if (_errorText != null)
           Padding(
-            padding: const EdgeInsets.only(top:  4.0, left: 4.0),
+            padding: const EdgeInsets.only(top: 4.0, left: 4.0),
             child: Text(
               _errorText!,
               style: const TextStyle(color: Colors.red, fontSize: 12),
