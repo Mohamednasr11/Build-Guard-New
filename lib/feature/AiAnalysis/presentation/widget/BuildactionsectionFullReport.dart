@@ -32,12 +32,14 @@ class _BuildactionsectionFullReportState
         CustomActionButton(
           text: "DIY Repair Steps",
 
-          bgColor: selectedIndex == 0 ? AppColors.primaryColor : unselectedColor,
+          bgColor: selectedIndex == 0
+              ? AppColors.primaryColor
+              : unselectedColor,
           textColor: selectedIndex == 0 ? Colors.white : unselectedTextColor,
           onPressed: () {
             setState(() => selectedIndex = 0);
             if (widget.onDIYPressed != null) widget.onDIYPressed!();
-            Navigator.pushNamed(context, AppRoute.RepairGuideScreen);
+            Navigator.pushNamed(context, AppRoute.repairGuideScreen);
           },
         ),
 
@@ -46,7 +48,9 @@ class _BuildactionsectionFullReportState
         CustomActionButton(
           text: "Find  Verified Engineers Near Me",
 
-          bgColor: selectedIndex == 1 ? AppColors.primaryColor : unselectedColor,
+          bgColor: selectedIndex == 1
+              ? AppColors.primaryColor
+              : unselectedColor,
           textColor: selectedIndex == 1 ? Colors.white : unselectedTextColor,
           onPressed: () {
             setState(() => selectedIndex = 1);

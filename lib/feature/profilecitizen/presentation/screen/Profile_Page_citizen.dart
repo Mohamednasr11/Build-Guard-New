@@ -1,3 +1,5 @@
+import 'package:build_guard/core/constant/color_const.dart';
+import 'package:build_guard/feature/profilecitizen/presentation/widget/BodyProfileCitizen.dart';
 import 'package:flutter/material.dart';
 
 class ProfilePageCitizen extends StatelessWidget {
@@ -5,6 +7,9 @@ class ProfilePageCitizen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(body: Center(child: Text('Profile Citizen Screen')));
+    return Scaffold(
+      backgroundColor: AppColors.backgroundColor,
+      body: BodyProfileCitizen(),
+    );
   }
 }
