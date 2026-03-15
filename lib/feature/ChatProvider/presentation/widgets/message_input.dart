@@ -77,7 +77,7 @@ class _MessageInputWidgetState extends State<MessageInputWidget> {
                     GestureDetector(
                       onTap: widget.onAttachmentPressed,
                       child: SvgPicture.asset(
-                        AppImages.attach,
+                        AppImages.attachChatIcon,
                         width: 20.w,
                         height: 20.h,
                       ),

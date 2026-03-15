@@ -21,6 +21,7 @@ class AppImages{
   static const String sentByMe="assets/icon/sentByMe.png";
   static const String document="assets/icon/document.svg";
   static const String attach="assets/icon/attach.svg";
+  static const String attachChatIcon="assets/icon/attach_chat_icon.svg";
   static const String camera="assets/icon/mdi-light_camera.svg";
   static const String locationIcon="assets/icon/famicons_location-outline.svg";
   static const String photoIcon="assets/icon/bitcoin-icons_photo-outline.svg";

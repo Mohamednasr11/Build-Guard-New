@@ -31,9 +31,13 @@ class LocationActionButtons extends StatelessWidget {
         top: false,
         child: Row(
           children: [
-            LocationCancelButton(onPressed: onCancel),
+            Expanded(
+              flex: 1,
+                child: LocationCancelButton(onPressed: onCancel)),
             SizedBox(width: 12.w),
-            LocationSendButton(onPressed: onSend),
+            Expanded(
+                flex: 1,
+                child: LocationSendButton(onPressed: onSend)),
           ],
         ),
       ),

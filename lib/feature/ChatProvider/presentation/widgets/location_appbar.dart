@@ -3,8 +3,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class LocationAppBar extends StatelessWidget implements PreferredSizeWidget {
   final VoidCallback onClose;
+  final VoidCallback onRefresh;
 
-  const LocationAppBar({super.key, required this.onClose});
+  const LocationAppBar({super.key, required this.onClose, required this.onRefresh  });
 
   @override
   Widget build(BuildContext context) {

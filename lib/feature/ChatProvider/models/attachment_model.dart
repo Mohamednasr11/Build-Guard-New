@@ -145,37 +145,37 @@ class _AttachmentModalState extends State<AttachmentModal> {
   }
 
   // ✅ Share Location
-  Future<void> _shareLocation() async {
-    try {
-      final rootNavigator = Navigator.of(context, rootNavigator: true);
-      Navigator.of(context).pop();
-      await Future.delayed(const Duration(milliseconds: 300));
+  // ✅ Share Location
+  Future<void> _shareLocation() async {try {
+    final rootNavigator = Navigator.of(context, rootNavigator: true);
+    Navigator.of(context).pop();
+    await Future.delayed(const Duration(milliseconds: 300));
 
-      final result = await rootNavigator.push<Map<String, dynamic>>(
-        MaterialPageRoute(
-          builder: (context) => const LocationPickerScreen(),
-        ),
+    final result = await rootNavigator.push<Map<String, dynamic>>(
+      MaterialPageRoute(
+        builder: (context) => const LocationPickerScreen(),
+      ),
+    );
+
+    if (result != null && widget.onLocationSelected != null) {
+      // ✅ استخدام ?? '' للتأكد إن مفيش قيمة هتكون Null وتعمل Crash
+      widget.onLocationSelected!(
+        result['latitude'] as double? ?? 0.0,
+        result['longitude'] as double? ?? 0.0,
+        result['url'] as String? ?? result['placeUrl'] as String? ?? '',
+        result['city'] as String? ?? 'Unknown',
+        result['cityAr'] as String? ?? result['city'] as String? ?? 'غير معروف',
+        result['area'] as String? ?? result['address'] as String? ?? '',
+        result['areaAr'] as String? ?? '',
+        result['country'] as String? ?? '',
+        result['region'] as String? ?? '',
+        result['placeUrl'] as String? ?? '',
+        result['nameAr'] as String? ?? result['city'] as String? ?? 'موقع',
       );
-
-      if (result != null && widget.onLocationSelected != null) {
-        widget.onLocationSelected!(
-          result['latitude'] as double,
-          result['longitude'] as double,
-          result['url'] as String,
-          result['city'] as String,
-          result['cityAr'] as String,
-          result['area'] as String,
-          result['areaAr'] as String,
-          result['country'] as String,
-          result['region'] as String,
-          result['placeUrl'] as String,
-          result['nameAr'] as String,
-
-        );
-      }
-    } catch (e) {
-      debugPrint('Error in _shareLocation: $e');
     }
+  } catch (e) {
+    debugPrint('Error in _shareLocation: $e');
+  }
   }
 
   @override

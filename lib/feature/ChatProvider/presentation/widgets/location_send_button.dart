@@ -8,25 +8,22 @@ class LocationSendButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      flex: 2,
-      child: ElevatedButton.icon(
-        onPressed: onPressed,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFF013958),
-          padding: EdgeInsets.symmetric(vertical: 16.h),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12.r),
-          ),
+    return ElevatedButton.icon(
+      onPressed: onPressed,
+      style: ElevatedButton.styleFrom(
+        backgroundColor: const Color(0xFF013958),
+        padding: EdgeInsets.symmetric(vertical: 16.h),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12.r),
         ),
-        label: Text(
-          'Send Location',
-          style: TextStyle(
-            fontFamily: 'Poppins',
-            fontSize: 16.sp,
-            fontWeight: FontWeight.w600,
-            color: Colors.white,
-          ),
+      ),
+      label: Text(
+        'Send Location',
+        style: TextStyle(
+          fontFamily: 'Poppins',
+          fontSize: 16.sp,
+          fontWeight: FontWeight.w600,
+          color: Colors.white,
         ),
       ),
     );
