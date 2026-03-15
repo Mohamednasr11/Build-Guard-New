@@ -29,8 +29,10 @@ class LocationSection extends StatelessWidget {
             height: 160,
             width: double.infinity,
             child: Center(
-              child:Image.network(
-              );
+              child: Image.asset(
+                width: double.infinity,
+                height: double.infinity,
+                AppIcons.imageLocation,fit: BoxFit.cover,)
             ),
           ),
           Padding(
