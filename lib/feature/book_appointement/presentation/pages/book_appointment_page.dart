@@ -1,4 +1,5 @@
 import 'package:build_guard/core/constant/color_const.dart';
+import 'package:build_guard/core/routes/route.dart';
 import 'package:build_guard/feature/ChatProvider/presentation/screens/document_preview.dart';
 import 'package:build_guard/feature/booking_role/presentation/widgets/payment_confirmation_dialog.dart';
 import 'package:build_guard/feature/providerHome/models/provider.dart';
@@ -137,9 +138,7 @@ class _BookAppointmentView extends StatelessWidget {
                         reportPath: state.reportPath,
                         reportName: state.reportName,
                         onRemove: () {
-                          context
-                              .read<BookAppointmentCubit>()
-                              .removeReport();
+                          context.read<BookAppointmentCubit>().removeReport();
                         },
                         onPreview: () {
                           if (state.reportPath != null) {
@@ -166,8 +165,34 @@ class _BookAppointmentView extends StatelessWidget {
 
                       LocationSection(
                         address: state.locationAddress,
-                        onChooseLocation: () {
-                          // TODO: Navigate to location picker
+                        onChooseLocation: () async {
+                          final result =
+                              await Navigator.pushNamed(
+                                    context,
+                                    AppRoute.locationPickerScreen,
+                                  )
+                                  as Map<String, dynamic>?;
+                          if (result != null && context.mounted) {
+                            final latitude = result['latitude'] as double;
+                            final longitude = result['longitude'] as double;
+                            final address =
+                                result['address'] as String? ??
+                                result['city'] as String? ??
+                                'Selected Location';
+                            final staticMapUrl =
+                                result['placeUrl'] as String? ?? '';
+                            context.read<BookAppointmentCubit>().setLocation(
+                              latitude: latitude,
+                              longitude: longitude,
+                              address: address,
+                            );
+                            context
+                                .read<BookAppointmentCubit>()
+                                .updateReportPath(
+                                  staticMapUrl,
+                                  'Share Location',
+                                );
+                          }
                         },
                       ),
 
