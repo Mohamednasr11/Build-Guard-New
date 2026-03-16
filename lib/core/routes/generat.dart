@@ -8,6 +8,7 @@ import 'package:build_guard/feature/ChatProvider/presentation/screens/chat_scree
 import 'package:build_guard/feature/ChatProvider/presentation/screens/location_picker_screen.dart';
 import 'package:build_guard/feature/ChatProvider/presentation/widgets/camera_widget_setup.dart';
 import 'package:build_guard/feature/Profileprovider/presentation/screen/profile_provider_screen.dart';
+import 'package:build_guard/feature/RequestsProvider/presentation/view/screen/request_provider.dart';
 import 'package:build_guard/feature/auth/SignUp/presentation/view/screen/sign_up_screen.dart';
 import 'package:build_guard/feature/auth/login/presentation/screen/log_In_screen.dart';
 import 'package:build_guard/feature/book_appointement/presentation/pages/book_appointment_page.dart';
@@ -83,6 +84,9 @@ Route generatedRoute(settings) {
       return _createRoute(SettingsScreen());
     case AppRoute.personalDetails:
       return _createRoute(PersonalDetails());
+    case AppRoute.MyRequestsScreen:
+      return _createRoute(MyRequestsScreen());
+
     default:
       return _createRoute(
         const Scaffold(body: Center(child: Text('No Route Found'))),

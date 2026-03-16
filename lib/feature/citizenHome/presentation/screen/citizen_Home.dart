@@ -1,7 +1,7 @@
 import 'package:build_guard/core/constant/color_const.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/screen/home_ai_analysis.dart';
 
-import 'package:build_guard/feature/RequestsProvider/presentation/screen/Requests_Provider.dart';
+import 'package:build_guard/feature/RequestsProvider/presentation/view/screen/request_provider.dart';
 import 'package:build_guard/feature/citizenHome/presentation/widget/citizen_bottom_navBar.dart';
 import 'package:build_guard/feature/citizenHome/presentation/widget/body_home_citizen.dart';
 import 'package:build_guard/feature/profilecitizen/presentation/screen/Profile_Page_citizen.dart';
@@ -29,7 +29,7 @@ class _CitizenHomeState extends State<CitizenHome> {
       SingleChildScrollView(child: const BodyHomeCitizen()), // 0
       const ProviderHomeScreen(), // 1
       AiAnalysis(imagePath: _capturedImagePath ?? ""), // 2 (حجزناه للكاميرا)
-      const RequestsProvider(), // 3
+      MyRequestsScreen(), // 3,
       const ProfilePageCitizen(), // 4
     ];
   }
