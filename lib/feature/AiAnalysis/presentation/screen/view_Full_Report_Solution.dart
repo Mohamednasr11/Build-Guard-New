@@ -6,7 +6,11 @@ import 'package:flutter/material.dart';
 
 class ViewfullreportSolution extends StatelessWidget {
   ViewfullreportSolution({super.key, this.capturedImagePath});
-  final dataModel = AnalysisResultModel(riskScore: 90);
+
+  final dataModel = AnalysisResultModel(
+    riskScore: 90,
+    id: DateTime.now().millisecondsSinceEpoch.toString(),
+  );
   final String? capturedImagePath;
 
   @override

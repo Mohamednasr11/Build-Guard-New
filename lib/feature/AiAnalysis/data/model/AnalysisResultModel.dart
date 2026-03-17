@@ -53,10 +53,19 @@ import 'package:flutter/material.dart';
 enum RiskLevel { veryLow, low, mediumLow, mediumHigh, high, critical }
 
 class AnalysisResultModel {
+  final String id;
+  final DateTime createdAt;
   final int riskScore;
   final String? imagePath;
+
   bool get isDiySuitable => riskScore < 50;
-  AnalysisResultModel({required this.riskScore, this.imagePath});
+
+  AnalysisResultModel({
+    required this.riskScore,
+    required this.id,
+    this.imagePath,
+    DateTime? createdAt,
+  }) : createdAt = createdAt ?? DateTime.now();
 
   // تقسيم الـ Score على 6 مستويات (كل مستوى حوالي 16-17 درجة)
   RiskLevel get level {

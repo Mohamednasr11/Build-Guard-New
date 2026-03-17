@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:build_guard/feature/AiAnalysis/data/model/AnalysisResultModel.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/widget/ActionDecisionSection.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/widget/BuildactionsectionFullReport.dart';
@@ -6,6 +8,7 @@ import 'package:build_guard/feature/AiAnalysis/presentation/widget/DefectStatusT
 import 'package:build_guard/feature/AiAnalysis/presentation/widget/buildImageHeader.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/widget/buildResultCard.dart';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class CustomBodyViewFullReport extends StatelessWidget {
   const CustomBodyViewFullReport({
@@ -17,8 +20,37 @@ class CustomBodyViewFullReport extends StatelessWidget {
   final String? imagePath;
   final AnalysisResultModel dataModel;
 
+  Future<void> _saveReport() async {
+    final prefs = await SharedPreferences.getInstance();
+    List<String> reports = prefs.getStringList('saved_reports') ?? [];
+
+    Map<String, dynamic> newReport = {
+      'id': dataModel.id,
+      'name': "Report #${dataModel.id.substring(0, 5)}",
+      'date': dataModel.createdAt.toIso8601String(),
+      'path': dataModel.imagePath,
+      'status': dataModel.label,
+      'riskScore': dataModel.riskScore,
+    };
+
+    String newReportEncoded = jsonEncode(newReport);
+
+    bool alreadyExists = reports.any(
+      (item) => jsonDecode(item)['id'] == dataModel.id,
+    );
+
+    if (!alreadyExists) {
+      reports.add(newReportEncoded);
+      await prefs.setStringList('saved_reports', reports);
+      print("✅ Report Saved Successfully!");
+    } else {
+      print("ℹ️ Report already exists in local storage.");
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    Future.microtask(() => _saveReport());
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

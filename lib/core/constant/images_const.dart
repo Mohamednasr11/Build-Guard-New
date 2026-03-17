@@ -17,6 +17,8 @@ class AppImages{
   static const String likeReviews="assets/icon/solar_like-linear (1).png";
   static const String rateLike="assets/icon/Rate.png";
   static const String backArrowChat="assets/icon/back_chat.png";
+  static const String backArrowLibrary="assets/icon/backArrow.svg";
+  static const String noReports="assets/images/no_reports.png";
   static const String phone="assets/icon/Phone.png";
   static const String sentByMe="assets/icon/sentByMe.png";
   static const String document="assets/icon/document.svg";
@@ -33,6 +35,7 @@ class AppImages{
 class AppIcons {
   AppIcons._();
   static const String clock='assets/icon/basil_clock-outline.svg';
+  static const String filterReport='assets/icon/report_filter.svg';
   static const String calender="assets/icon/uil_calender.svg";
   static const String left="assets/icon/left.svg";
   static const String right="assets/icon/right.svg";

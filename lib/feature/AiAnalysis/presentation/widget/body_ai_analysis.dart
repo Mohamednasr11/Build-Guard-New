@@ -54,7 +54,7 @@ class _BodyAiAnalysisState extends State<BodyAiAnalysis> {
 
       
         CustomGalleryAnalysis(
-          currentPath: displayImagePath, // باصي المسار المتغير هنا
+          currentPath: displayImagePath,
           onImageSelected: (newGalleryPath) {
             setState(() {
               displayImagePath = newGalleryPath;

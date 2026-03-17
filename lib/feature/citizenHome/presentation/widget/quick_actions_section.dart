@@ -48,7 +48,9 @@ class QuickActionsSection extends StatelessWidget {
               imagePath: 'assets/images/Nearby.png',
             ),
             QuickActionButton(
-              onTap: () {},
+              onTap: () {
+                Navigator.pushNamed(context, AppRoute.reportLibrary);
+              },
               title: 'Reports Library',
               imagePath: 'assets/images/report.png',
             ),

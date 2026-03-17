@@ -18,6 +18,7 @@ import 'package:build_guard/feature/profilecitizen/presentation/screen/Personal_
 import 'package:build_guard/feature/profilecitizen/presentation/screen/SettingsScreen.dart';
 import 'package:build_guard/feature/providerHome/models/provider.dart';
 import 'package:build_guard/feature/providerHome/views/screens/provider_home_screen.dart';
+import 'package:build_guard/feature/reports/presentation/screen/report_screen.dart';
 import 'package:build_guard/feature/solution_problem/presentation/screen/diy_Repair_Steps.dart';
 import 'package:build_guard/feature/splash/presentation/screens/onbording_screen.dart';
 import 'package:build_guard/feature/splash/presentation/screens/splash.dart';
@@ -61,6 +62,8 @@ Route generatedRoute(settings) {
       return _createRoute(AiAnalysis(imagePath: "imagePath"));
     case AppRoute.cameraWidgetSetUp:
       return _createRoute(CameraWidgetSetUp());
+    case AppRoute.reportLibrary:
+      return _createRoute(ReportLibraryScreen());
     case AppRoute.analysisResultImage:
       final imagePath = settings.arguments as String?;
       return _createRoute(AnalysisResultImage(capturedImagePath: imagePath));

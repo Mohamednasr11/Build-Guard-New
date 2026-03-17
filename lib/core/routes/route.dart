@@ -13,6 +13,7 @@ class AppRoute {
   static const String profilePageCitizen = "ProfilePageCitizen";
   static const String maintenanceTips = "MaintenanceTips";
   static const String progressImageProssing = "ProgressImageProssing";
+  static const String reportLibrary = "ReportLibraryScreen";
   static const String analysisResultImage = "AnalysisResultImage";
   static const String viewfullreportSolution = "ViewfullreportSolution";
   static const String chatScreen = "ChatScreen";
