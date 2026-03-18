@@ -28,7 +28,9 @@ class _CitizenHomeState extends State<CitizenHome> {
     return [
       SingleChildScrollView(child: const BodyHomeCitizen()), // 0
       const ProviderHomeScreen(), // 1
-      AiAnalysis(imagePath: _capturedImagePath ?? ""), // 2 (حجزناه للكاميرا)
+      AiAnalysis(
+        key: ValueKey(_capturedImagePath),
+          imagePath: _capturedImagePath ?? ""), // 2 (حجزناه للكاميرا)
       MyRequestsScreen(), // 3,
       const ProfilePageCitizen(), // 4
     ];

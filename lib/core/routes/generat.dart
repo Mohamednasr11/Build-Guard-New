@@ -74,7 +74,10 @@ Route generatedRoute(settings) {
         ProgressImageProcessing(capturedImagePath: capturedPath),
       );
     case AppRoute.viewfullreportSolution:
-      return _createRoute(ViewfullreportSolution());
+      final imagePath=settings.arguments as String?;
+      return _createRoute(ViewfullreportSolution(
+        capturedImagePath: imagePath,
+      ));
     case AppRoute.locationPickerScreen:
       return _createRoute(const LocationPickerScreen());
 

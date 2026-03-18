@@ -15,7 +15,6 @@ class ThemeProvider with ChangeNotifier {
     prefs.setBool('isDarkMode', value);
     notifyListeners();
   }
-
   _loadTheme() async {
     final prefs = await SharedPreferences.getInstance();
     _isDarkMode = prefs.getBool('isDarkMode') ?? false;

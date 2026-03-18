@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 class AnalysisResultImage extends StatefulWidget {
   final String? capturedImagePath;
 
+
   const AnalysisResultImage({super.key, this.capturedImagePath});
 
   @override
@@ -15,10 +16,18 @@ class AnalysisResultImage extends StatefulWidget {
 
 class _AnalysisResultImageState extends State<AnalysisResultImage>
     with SingleTickerProviderStateMixin {
-  final dataModel = AnalysisResultModel(
-    riskScore: 90,
-    id: DateTime.now().millisecondsSinceEpoch.toString(),
-  );
+
+  late final AnalysisResultModel dataModel;
+
+  @override
+  void initState() {
+    super.initState();
+    dataModel = AnalysisResultModel(
+      riskScore: 90,
+      id: DateTime.now().millisecondsSinceEpoch.toString(),
+      imagePath: widget.capturedImagePath,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +41,6 @@ class _AnalysisResultImageState extends State<AnalysisResultImage>
                 child: Column(
                   children: [
                     const SizedBox(height: 55),
-
                     BodyResultAnalysis(
                       imagePath: widget.capturedImagePath,
                       dataModel: dataModel,
@@ -41,7 +49,6 @@ class _AnalysisResultImageState extends State<AnalysisResultImage>
                 ),
               ),
             ),
-
             const Positioned(
               top: 0,
               left: 0,

@@ -21,6 +21,8 @@ class CustomBodyViewFullReport extends StatelessWidget {
   final AnalysisResultModel dataModel;
 
   Future<void> _saveReport() async {
+    debugPrint('saving imagePath = ${dataModel.imagePath}');
+
     final prefs = await SharedPreferences.getInstance();
     List<String> reports = prefs.getStringList('saved_reports') ?? [];
 
@@ -28,7 +30,7 @@ class CustomBodyViewFullReport extends StatelessWidget {
       'id': dataModel.id,
       'name': "Report #${dataModel.id.substring(0, 5)}",
       'date': dataModel.createdAt.toIso8601String(),
-      'path': dataModel.imagePath,
+      'imagePath': dataModel.imagePath,
       'status': dataModel.label,
       'riskScore': dataModel.riskScore,
     };

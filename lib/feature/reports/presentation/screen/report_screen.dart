@@ -1,10 +1,10 @@
 import 'package:build_guard/core/constant/color_const.dart';
 import 'package:build_guard/core/constant/images_const.dart';
-import 'package:build_guard/feature/AiAnalysis/data/model/AnalysisResultModel.dart';
 import 'package:build_guard/feature/reports/data/repo/report_repo.dart';
 import 'package:build_guard/feature/reports/presentation/cubit/report_library_cubit.dart';
+import 'package:build_guard/feature/reports/presentation/widgets/empty_report_widget.dart';
 import 'package:build_guard/feature/reports/presentation/widgets/filter_sort_bottom_sheet.dart';
-import 'package:build_guard/feature/reports/presentation/widgets/report_card.dart';
+import 'package:build_guard/feature/reports/presentation/widgets/report_list_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -60,9 +60,7 @@ class _ReportLibraryView extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
                 child: GestureDetector(
                   onTap: () => _openFilterSheet(context, cubit, state),
-                  child: SvgPicture.asset(
-                    AppIcons.filterReport,
-                  ),
+                  child: SvgPicture.asset(AppIcons.filterReport),
                 ),
               );
             },
@@ -73,17 +71,17 @@ class _ReportLibraryView extends StatelessWidget {
         builder: (context, state) {
           return switch (state) {
             ReportLibraryLoading() => const Center(
-                child: CircularProgressIndicator(),
-              ),
-            ReportLibraryEmpty() => _EmptyState(),
-            ReportLibraryLoaded(:final reports) => _ReportList(
-                reports: reports,
-                onRename: cubit.renameReport,
-                onDelete: cubit.deleteReport,
-              ),
+              child: CircularProgressIndicator(),
+            ),
+            ReportLibraryEmpty() => EmptyReportWidget(),
+            ReportLibraryLoaded(:final reports) => ReportListWidget(
+              reports: reports,
+              onRename: cubit.renameReport,
+              onDelete: cubit.deleteReport,
+            ),
             ReportsLibraryError(:final errorMessage) => Center(
-                child: Text(errorMessage),
-              ),
+              child: Text(errorMessage),
+            ),
             _ => const SizedBox.shrink(),
           };
         },
@@ -108,71 +106,6 @@ class _ReportLibraryView extends StatelessWidget {
           Navigator.pop(context);
         },
       ),
-    );
-  }
-}
-
-// ── Empty State ───────────────────────────────────────────────────────────────
-
-class _EmptyState extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Image.asset(AppImages.noReports),
-          SizedBox(height: 24.h),
-          Text(
-            'No Scans Yet',
-            style: TextStyle(
-              fontSize: 24.sp,
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
-            ),
-          ),
-          SizedBox(height: 8.h),
-          Text(
-            'Your inspection reports will\nappear here.',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 16.sp,
-              color: const Color(0xff797979),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-// ── Report List ───────────────────────────────────────────────────────────────
-
-class _ReportList extends StatelessWidget {
-  final List<AnalysisResultModel> reports;
-  final void Function(String id, String newName) onRename;
-  final void Function(String id) onDelete;
-
-  const _ReportList({
-    super.key,
-    required this.reports,
-    required this.onRename,
-    required this.onDelete,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView.builder(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
-      itemCount: reports.length,
-      itemBuilder: (_, index) {
-        final report = reports[index];
-        return ReportCard(
-          report: report,
-          onDelete: () => onDelete(report.id),
-          onRename: (newName) => onRename(report.id, newName),
-        );
-      },
     );
   }
 }

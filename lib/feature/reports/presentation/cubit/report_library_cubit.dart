@@ -13,7 +13,6 @@ class ReportLibraryCubit extends Cubit<ReportLibraryState> {
 
   ReportLibraryCubit(this._repo) : super(ReportLibraryLoading());
 
-  // ── كل الـ raw reports (قبل الفلتر) ──────────────────────────────────────
   List<AnalysisResultModel> _allReports = [];
   RiskFilter _activeFilter = RiskFilter.all;
   SortOrder _activeSort = SortOrder.newest;
@@ -38,7 +37,6 @@ class ReportLibraryCubit extends Cubit<ReportLibraryState> {
   Future<void> renameReport(String id, String newName) async {
     try {
       await _repo.renameReport(id, newName);
-      // أعد تحميل القائمة كلها بعد التعديل (ده هيضمن إن الاسم الجديد يظهر فورًا)
       await loadReports();
     } catch (e) {
       emit(ReportsLibraryError('Failed to rename report: $e'));

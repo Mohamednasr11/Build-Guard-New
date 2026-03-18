@@ -4,14 +4,26 @@ import 'package:build_guard/feature/AiAnalysis/presentation/widget/CustomBodyVie
 import 'package:build_guard/feature/AiAnalysis/presentation/widget/CustomUPBageFullReport.dart';
 import 'package:flutter/material.dart';
 
-class ViewfullreportSolution extends StatelessWidget {
-  ViewfullreportSolution({super.key, this.capturedImagePath});
-
-  final dataModel = AnalysisResultModel(
-    riskScore: 90,
-    id: DateTime.now().millisecondsSinceEpoch.toString(),
-  );
+class ViewfullreportSolution extends StatefulWidget {
+  const ViewfullreportSolution({super.key, this.capturedImagePath});
   final String? capturedImagePath;
+
+  @override
+  State<ViewfullreportSolution> createState() => _ViewfullreportSolutionState();
+}
+
+class _ViewfullreportSolutionState extends State<ViewfullreportSolution> {
+  late final AnalysisResultModel dataModel;
+
+  @override
+  void initState() {
+    super.initState();
+    dataModel = AnalysisResultModel(
+      riskScore: 90,
+      id: DateTime.now().millisecondsSinceEpoch.toString(),
+      imagePath: widget.capturedImagePath, // ✅ إضافة الـ imagePath
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -25,16 +37,14 @@ class ViewfullreportSolution extends StatelessWidget {
                 child: Column(
                   children: [
                     const SizedBox(height: 118),
-
                     CustomBodyViewFullReport(
-                      imagePath: capturedImagePath,
+                      imagePath: widget.capturedImagePath,
                       dataModel: dataModel,
                     ),
                   ],
                 ),
               ),
             ),
-
             const Positioned(
               top: 0,
               left: 0,

@@ -60,6 +60,8 @@ class AnalysisResultModel {
   final String? name;
 
   bool get isDiySuitable => riskScore < 50;
+  String get image =>imagePath??'';
+
 
   AnalysisResultModel({
      this.name,
@@ -93,7 +95,7 @@ class AnalysisResultModel {
       case RiskLevel.high:
         return const Color(0xFFFF9800); // برتقالي
       case RiskLevel.critical:
-        return const Color(0xFFF44336); // أحمر زاهي
+        return const Color(0xffe90303); // أحمر زاهي
     }
   }
 

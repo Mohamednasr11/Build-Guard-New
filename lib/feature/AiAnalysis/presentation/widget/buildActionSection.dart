@@ -6,11 +6,13 @@ import 'package:flutter/material.dart';
 class Buildactionsection extends StatefulWidget {
   final VoidCallback? onDIYPressed;
   final VoidCallback? onReportPressed;
+  final String?imagePath;
 
   const Buildactionsection({
     super.key,
     this.onDIYPressed,
     this.onReportPressed,
+    this.imagePath,
   });
 
   @override
@@ -54,7 +56,7 @@ class _BuildactionsectionState extends State<Buildactionsection> {
             setState(() => selectedIndex = 1);
             if (widget.onReportPressed != null) widget.onReportPressed!();
 
-            Navigator.pushNamed(context, AppRoute.viewfullreportSolution);
+            Navigator.pushNamed(context, AppRoute.viewfullreportSolution,arguments: widget.imagePath);
           },
         ),
 

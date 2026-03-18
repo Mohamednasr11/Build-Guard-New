@@ -31,7 +31,7 @@ class ReportRepo {
       final map = jsonDecode(r) as Map<String, dynamic>;
       return map['id'] == id;
     });
-    if(index == -1) return;
+    if (index == -1) return;
     final jsonMap = jsonDecode(raw[index]) as Map<String, dynamic>;
     jsonMap['name'] = newName;
     final updatedJsonString = jsonEncode(jsonMap);
@@ -44,7 +44,7 @@ class ReportRepo {
       name: json['name'] as String?,
       id: json['id'] as String? ?? '',
       riskScore: json['riskScore'] as int? ?? 0,
-      imagePath: json['path'] as String?,
+      imagePath: json['imagePath'] as String?,
       createdAt: json['date'] != null
           ? DateTime.tryParse(json['date'] as String)
           : null,

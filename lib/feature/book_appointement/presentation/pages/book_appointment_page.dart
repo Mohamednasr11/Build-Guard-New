@@ -3,6 +3,7 @@ import 'package:build_guard/core/routes/route.dart';
 import 'package:build_guard/feature/ChatProvider/presentation/screens/document_preview.dart';
 import 'package:build_guard/feature/booking_role/presentation/widgets/payment_confirmation_dialog.dart';
 import 'package:build_guard/feature/providerHome/models/provider.dart';
+import 'package:build_guard/feature/reports/presentation/screen/report_screen.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -145,10 +146,7 @@ class _BookAppointmentView extends StatelessWidget {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (_) => DocumentPreviewScreen(
-                                  documentPath: state.reportPath!,
-                                  documentName: state.reportName ?? '',
-                                ),
+                                builder: (_) =>ReportLibraryScreen()
                               ),
                             );
                           }

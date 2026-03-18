@@ -22,9 +22,11 @@ class BodyResultAnalysis extends StatelessWidget {
         // تمرير البيانات للكارت
         BuildResultCard(dataModel: dataModel),
         // إضافة Padding حول الأزرار لضمان التنسيق
-        const Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20),
-          child: Buildactionsection(),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Buildactionsection(
+            imagePath: imagePath,
+          ),
         ),
       ],
     );
