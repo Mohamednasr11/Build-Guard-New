@@ -13,7 +13,8 @@ class ReportRepo {
         .map((e) => _fromJson(jsonDecode(e) as Map<String, dynamic>))
         .toList();
   }
-  Future<void>deleteReport(String id)async{
+
+  Future<void> deleteReport(String id) async {
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getStringList(_key) ?? [];
     raw.removeWhere((e) {
@@ -22,8 +23,25 @@ class ReportRepo {
     });
     await prefs.setStringList(_key, raw);
   }
+
+  Future<void> renameReport(String id, String newName) async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getStringList(_key) ?? [];
+    final index = raw.indexWhere((r) {
+      final map = jsonDecode(r) as Map<String, dynamic>;
+      return map['id'] == id;
+    });
+    if(index == -1) return;
+    final jsonMap = jsonDecode(raw[index]) as Map<String, dynamic>;
+    jsonMap['name'] = newName;
+    final updatedJsonString = jsonEncode(jsonMap);
+    raw[index] = updatedJsonString;
+    await prefs.setStringList(_key, raw);
+  }
+
   AnalysisResultModel _fromJson(Map<String, dynamic> json) {
     return AnalysisResultModel(
+      name: json['name'] as String?,
       id: json['id'] as String? ?? '',
       riskScore: json['riskScore'] as int? ?? 0,
       imagePath: json['path'] as String?,

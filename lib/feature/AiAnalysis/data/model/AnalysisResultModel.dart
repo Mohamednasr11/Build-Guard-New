@@ -57,10 +57,12 @@ class AnalysisResultModel {
   final DateTime createdAt;
   final int riskScore;
   final String? imagePath;
+  final String? name;
 
   bool get isDiySuitable => riskScore < 50;
 
   AnalysisResultModel({
+     this.name,
     required this.riskScore,
     required this.id,
     this.imagePath,
@@ -101,15 +103,15 @@ class AnalysisResultModel {
       case RiskLevel.veryLow:
         return "Safe / Very Low";
       case RiskLevel.low:
-        return "Low Risk";
+        return "Low ";
       case RiskLevel.mediumLow:
-        return "Moderate Risk";
+        return "Moderate ";
       case RiskLevel.mediumHigh:
-        return "Significant Risk";
+        return "Significant ";
       case RiskLevel.high:
-        return "High Risk";
+        return "High ";
       case RiskLevel.critical:
-        return "Critical Risk";
+        return "Critical ";
     }
   }
 }

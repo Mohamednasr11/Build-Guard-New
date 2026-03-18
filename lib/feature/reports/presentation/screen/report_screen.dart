@@ -16,7 +16,6 @@ class ReportLibraryScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      // ✅ الـ Cubit بيتخلق هنا من الأول صح
       create: (_) => ReportLibraryCubit(ReportRepo())..loadReports(),
       child: const _ReportLibraryView(),
     );
@@ -28,7 +27,6 @@ class _ReportLibraryView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // ✅ context.read صح هنا لأن الـ BlocProvider فوقيها
     final cubit = context.read<ReportLibraryCubit>();
 
     return Scaffold(
@@ -59,12 +57,13 @@ class _ReportLibraryView extends StatelessWidget {
             builder: (context, state) {
               if (state is! ReportLibraryLoaded) return const SizedBox.shrink();
               return Padding(
-                padding:  EdgeInsets.symmetric(horizontal: 16.w),
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
                 child: GestureDetector(
                   onTap: () => _openFilterSheet(context, cubit, state),
                   child: SvgPicture.asset(
                     AppIcons.filterReport,
-                )),
+                  ),
+                ),
               );
             },
           ),
@@ -74,16 +73,17 @@ class _ReportLibraryView extends StatelessWidget {
         builder: (context, state) {
           return switch (state) {
             ReportLibraryLoading() => const Center(
-              child: CircularProgressIndicator(),
-            ),
+                child: CircularProgressIndicator(),
+              ),
             ReportLibraryEmpty() => _EmptyState(),
             ReportLibraryLoaded(:final reports) => _ReportList(
-              reports: reports,
-              onDelete: cubit.deleteReport,
-            ),
+                reports: reports,
+                onRename: cubit.renameReport,
+                onDelete: cubit.deleteReport,
+              ),
             ReportsLibraryError(:final errorMessage) => Center(
-              child: Text(errorMessage),
-            ),
+                child: Text(errorMessage),
+              ),
             _ => const SizedBox.shrink(),
           };
         },
@@ -92,10 +92,10 @@ class _ReportLibraryView extends StatelessWidget {
   }
 
   void _openFilterSheet(
-      BuildContext context,
-      ReportLibraryCubit cubit,
-      ReportLibraryLoaded state,
-      ) {
+    BuildContext context,
+    ReportLibraryCubit cubit,
+    ReportLibraryLoaded state,
+  ) {
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,
@@ -150,11 +150,13 @@ class _EmptyState extends StatelessWidget {
 
 class _ReportList extends StatelessWidget {
   final List<AnalysisResultModel> reports;
+  final void Function(String id, String newName) onRename;
   final void Function(String id) onDelete;
 
   const _ReportList({
     super.key,
     required this.reports,
+    required this.onRename,
     required this.onDelete,
   });
 
@@ -168,6 +170,7 @@ class _ReportList extends StatelessWidget {
         return ReportCard(
           report: report,
           onDelete: () => onDelete(report.id),
+          onRename: (newName) => onRename(report.id, newName),
         );
       },
     );

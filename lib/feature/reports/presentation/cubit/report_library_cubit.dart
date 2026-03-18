@@ -35,6 +35,15 @@ class ReportLibraryCubit extends Cubit<ReportLibraryState> {
     _allReports.removeWhere((r) => r.id == id);
     _emitFiltered();
   }
+  Future<void> renameReport(String id, String newName) async {
+    try {
+      await _repo.renameReport(id, newName);
+      // أعد تحميل القائمة كلها بعد التعديل (ده هيضمن إن الاسم الجديد يظهر فورًا)
+      await loadReports();
+    } catch (e) {
+      emit(ReportsLibraryError('Failed to rename report: $e'));
+    }
+  }
 
   // ── Filter & Sort ─────────────────────────────────────────────────────────
   void applyFilterAndSort(RiskFilter filter, SortOrder sort) {

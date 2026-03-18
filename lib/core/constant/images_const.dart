@@ -44,4 +44,5 @@ class AppIcons {
   static const String warning="assets/icon/ep_warning.svg";
   static const String indicator="assets/icon/Indicator.svg";
   static const String docAttach="assets/icon/doc_attach.svg";
+  static const String editDots="assets/icon/menu-dots.svg";
 }
