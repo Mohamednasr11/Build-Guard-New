@@ -66,7 +66,7 @@ class CitizenBottomNavBar extends StatelessWidget {
                   BuildNavItem(
                     onTap: () => onItemSelected(3), // لاحظ هنا 3 مش 2
                     svgPath: 'assets/icon/requests.svg',
-                    label: "Requests",
+                    label: "Bookings",
                     color: currentIndex == 3 ? activeColor : inactiveColor,
                     isActive: currentIndex == 3,
                   ),
