@@ -128,15 +128,20 @@ class _BookAppointmentView extends StatelessWidget {
                         address: state.locationAddress,
                         mapImageUrl: state.mapImageUrl,
                         onChooseLocation: () async {
-                          final result = await Navigator.pushNamed(
-                            context,
-                            AppRoute.locationPickerScreen,
-                          ) as Map<String, dynamic>?;
+                          final result =
+                              await Navigator.pushNamed(
+                                    context,
+                                    AppRoute.locationPickerScreen,
+                                  )
+                                  as Map<String, dynamic>?;
 
                           if (result != null && context.mounted) {
                             final latitude = result['latitude'] as double;
                             final longitude = result['longitude'] as double;
-                            final address = result['address'] ?? result['city'] ?? 'Selected Location';
+                            final address =
+                                result['address'] ??
+                                result['city'] ??
+                                'Selected Location';
 
                             final staticMapUrl = result['url'] as String? ?? '';
 
@@ -206,22 +211,24 @@ class _BookAppointmentView extends StatelessWidget {
       if (result != null && result.files.isNotEmpty) {
         final file = result.files.first;
 
-        final previewResult = await Navigator.push<Map<String, dynamic>>(
-          context,
-          MaterialPageRoute(
-            builder: (_) => DocumentPreviewScreen(
-              documentPath: file.path!,
-              documentName: file.name,
+        if (context.mounted) {
+          final previewResult = await Navigator.push<Map<String, dynamic>>(
+            context,
+            MaterialPageRoute(
+              builder: (_) => DocumentPreviewScreen(
+                documentPath: file.path!,
+                documentName: file.name,
+              ),
             ),
-          ),
-        );
+          );
 
-        if (previewResult != null && context.mounted) {
-          final path = previewResult['path'] as String;
-          final name = previewResult['name'] as String;
-          context.read<BookAppointmentCubit>().updateReportPath(path, name);
-          if (onDocumentSelected != null) {
-            onDocumentSelected!(path, name);
+          if (previewResult != null && context.mounted) {
+            final path = previewResult['path'] as String;
+            final name = previewResult['name'] as String;
+            context.read<BookAppointmentCubit>().updateReportPath(path, name);
+            if (onDocumentSelected != null) {
+              onDocumentSelected!(path, name);
+            }
           }
         }
       }
