@@ -52,12 +52,14 @@ class BookAppointmentCubit extends Cubit<BookAppointmentState> {
     required double latitude,
     required double longitude,
     required String address,
+    required String mapImageUrl,
   }) {
     emit(
       state.copyWith(
         latitude: latitude,
         longitude: longitude,
         locationAddress: address,
+        mapImageUrl:mapImageUrl,
       ),
     );
   }

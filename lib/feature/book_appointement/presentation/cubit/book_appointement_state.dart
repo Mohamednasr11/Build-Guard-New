@@ -9,6 +9,7 @@ class BookAppointmentState extends Equatable {
   final String? selectedTimeSlot;
   final double? latitude;
   final double? longitude;
+  final String? mapImageUrl;
   final String? locationAddress;
   final String? reportPath;
   final String? fileSize;
@@ -21,6 +22,7 @@ class BookAppointmentState extends Equatable {
     required this.focusedMonth,
     this.selectedDate,
     this.selectedTimeSlot,
+    this.mapImageUrl,
     this.reportPath,
     this.reportName,
     this.fileSize,
@@ -49,6 +51,7 @@ class BookAppointmentState extends Equatable {
     DateTime? selectedDate,
     String? selectedTimeSlot,
     String? reportPath,
+    String? mapImageUrl,
     String? reportName,
     String? fileSize,
     double? latitude,
@@ -71,6 +74,7 @@ class BookAppointmentState extends Equatable {
           : (selectedTimeSlot ?? this.selectedTimeSlot),
       reportPath: clearReportPath ? null : (reportPath ?? this.reportPath),
       reportName: clearReportPath ? null : (reportName ?? this.reportName),
+      mapImageUrl: mapImageUrl??mapImageUrl,
       fileSize: fileSize ?? this.fileSize,
       latitude: latitude ?? this.latitude,
       longitude: longitude ?? this.longitude,
@@ -87,6 +91,7 @@ class BookAppointmentState extends Equatable {
     selectedDate,
     selectedTimeSlot,
     reportPath,
+    mapImageUrl,
     reportName,
     latitude,
     longitude,
