@@ -54,6 +54,9 @@ class BookAppointmentCubit extends Cubit<BookAppointmentState> {
     required String address,
     required String mapImageUrl,
   }) {
+    print('🔄 Cubit: Setting New Location');
+    print('📍 Address: $address');
+    print('🖼️ Image URL: $mapImageUrl');
     emit(
       state.copyWith(
         latitude: latitude,

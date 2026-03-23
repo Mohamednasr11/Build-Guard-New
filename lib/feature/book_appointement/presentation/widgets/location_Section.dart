@@ -1,17 +1,20 @@
-import 'package:build_guard/core/constant/color_const.dart';
 import 'package:build_guard/core/constant/images_const.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+
 class LocationSection extends StatelessWidget {
+  final double? latitude;
+  final double? longitude;
   final String? address;
-  final String? mapImageUrl;
   final VoidCallback onChooseLocation;
 
   const LocationSection({
     super.key,
+    this.latitude,
+    this.longitude,
     this.address,
-    this.mapImageUrl,
     required this.onChooseLocation,
   });
 
@@ -21,22 +24,30 @@ class LocationSection extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: Colors.grey.shade300),
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(
             height: 160,
             width: double.infinity,
-            child: mapImageUrl != null && mapImageUrl!.startsWith('http')
-                ? Image.network(
-                    mapImageUrl!,
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) =>
-                        Image.asset(AppIcons.imageLocation, fit: BoxFit.cover),
-                  )
+            child: (latitude != null && longitude != null)
+                ? GoogleMap(
+              initialCameraPosition: CameraPosition(
+                target: LatLng(latitude!, longitude!),
+                zoom: 15,
+              ),
+              liteModeEnabled: true,
+              myLocationButtonEnabled: false,
+              zoomControlsEnabled: false,
+              markers: {
+                Marker(
+                  markerId: const MarkerId('pos'),
+                  position: LatLng(latitude!, longitude!),
+                ),
+              },
+            )
                 : Image.asset(AppIcons.imageLocation, fit: BoxFit.cover),
           ),
           Padding(

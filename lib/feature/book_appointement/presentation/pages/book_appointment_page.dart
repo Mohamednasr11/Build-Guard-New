@@ -125,8 +125,9 @@ class _BookAppointmentView extends StatelessWidget {
                       const SizedBox(height: 10),
 
                       LocationSection(
+                        latitude: state.latitude,
+                        longitude: state.longitude,
                         address: state.locationAddress,
-                        mapImageUrl: state.mapImageUrl,
                         onChooseLocation: () async {
                           final result = await Navigator.pushNamed(
                             context,
@@ -134,6 +135,7 @@ class _BookAppointmentView extends StatelessWidget {
                           ) as Map<String, dynamic>?;
 
                           if (result != null && context.mounted) {
+                            print('📥 Received Result from Picker: $result');
                             final latitude = result['latitude'] as double;
                             final longitude = result['longitude'] as double;
                             final address = result['address'] ?? result['city'] ?? 'Selected Location';

@@ -79,7 +79,9 @@ Route generatedRoute(settings) {
         capturedImagePath: imagePath,
       ));
     case AppRoute.locationPickerScreen:
-      return _createRoute(const LocationPickerScreen());
+      final googleMapsApiKey = settings.arguments as String?;
+      const String apiKey = "AIzaSyByCpjcEQ7hxgWJZ7QFRO_2XPqkfEyVNk4";
+      return _createRoute(ReusableLocationPicker(googleMapsApiKey: googleMapsApiKey??apiKey));
 
     case AppRoute.repairGuideScreen:
       return _createRoute(RepairGuideScreen());

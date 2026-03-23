@@ -153,12 +153,11 @@ class _AttachmentModalState extends State<AttachmentModal> {
 
     final result = await rootNavigator.push<Map<String, dynamic>>(
       MaterialPageRoute(
-        builder: (context) => const LocationPickerScreen(),
+        builder: (context) => const ReusableLocationPicker(googleMapsApiKey: "AIzaSyByCpjcEQ7hxgWJZ7QFRO_2XPqkfEyVNk4",),
       ),
     );
 
     if (result != null && widget.onLocationSelected != null) {
-      // ✅ استخدام ?? '' للتأكد إن مفيش قيمة هتكون Null وتعمل Crash
       widget.onLocationSelected!(
         result['latitude'] as double? ?? 0.0,
         result['longitude'] as double? ?? 0.0,
