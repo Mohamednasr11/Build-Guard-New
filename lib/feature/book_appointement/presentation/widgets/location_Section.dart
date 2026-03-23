@@ -5,11 +5,13 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 class LocationSection extends StatelessWidget {
   final String? address;
+  final String? mapImageUrl;
   final VoidCallback onChooseLocation;
 
   const LocationSection({
     super.key,
     this.address,
+    this.mapImageUrl,
     required this.onChooseLocation,
   });
 
@@ -28,12 +30,14 @@ class LocationSection extends StatelessWidget {
           SizedBox(
             height: 160,
             width: double.infinity,
-            child: Center(
-              child: Image.asset(
-                width: double.infinity,
-                height: double.infinity,
-                AppIcons.imageLocation,fit: BoxFit.cover,)
-            ),
+            child: mapImageUrl != null && mapImageUrl!.startsWith('http')
+                ? Image.network(
+                    mapImageUrl!,
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) =>
+                        Image.asset(AppIcons.imageLocation, fit: BoxFit.cover),
+                  )
+                : Image.asset(AppIcons.imageLocation, fit: BoxFit.cover),
           ),
           Padding(
             padding: const EdgeInsets.all(16),

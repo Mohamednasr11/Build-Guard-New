@@ -121,19 +121,20 @@ class _LocationPickerScreenState extends State<LocationPickerScreen>
       }
     }
   }
-
   void _sendLocation() {
     if (_currentPosition == null) return;
     final lat = _currentPosition!.latitude;
     final lng = _currentPosition!.longitude;
+
+    final String staticImageUrl =
+        "https://maps.googleapis.com/maps/api/staticmap?center=$lat,$lng&zoom=15&size=600x300&markers=color:red%7C$lat,$lng&key=YOUR_API_KEY";
+
     Navigator.pop(context, {
       'latitude': lat,
       'longitude': lng,
-      'url': 'https://maps.google.com/?q=$lat,$lng',
+      'url': staticImageUrl,
+      'address': _locationText,
       'city': _placeMark?.locality ?? '',
-      'area': _placeMark?.subLocality ?? '',
-      'country': _placeMark?.country ?? '',
-      'region': _placeMark?.administrativeArea ?? '',
     });
   }
 

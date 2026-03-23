@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../cubit/book_appointement_state.dart';
 import '../cubit/book_appointment_cubit.dart';
+import '../widgets/custom_appointment_appbar.dart';
 import '../widgets/service_type_selector.dart';
 import '../widgets/appointment_calendar.dart';
 import '../widgets/time_slot_selector.dart';
@@ -45,52 +46,14 @@ class _BookAppointmentView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xffe0e0e0),
-      appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(140),
-        child: Container(
-          height: 140,
-          decoration: const BoxDecoration(
-            color: Color(0xff013958),
-            borderRadius: BorderRadius.only(
-              bottomLeft: Radius.circular(8),
-              bottomRight: Radius.circular(8),
-            ),
-          ),
-          child: SafeArea(
-            bottom: false,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
-              child: Row(
-                children: [
-                  GestureDetector(
-                    onTap: () => Navigator.pop(context),
-                    child: const Icon(Icons.arrow_back, color: Colors.white),
-                  ),
-                  const SizedBox(width: 82),
-                  const Text(
-                    'Book Appointment',
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.white,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
+      appBar: CustomAppointmentAppbar(),
       body: BlocBuilder<BookAppointmentCubit, BookAppointmentState>(
         builder: (context, state) {
           return Column(
             children: [
               Expanded(
                 child: SingleChildScrollView(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 20,
-                    vertical: 16,
-                  ),
+                  padding: const EdgeInsets.fromLTRB(24, 20, 24, 20),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -146,7 +109,7 @@ class _BookAppointmentView extends StatelessWidget {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (_) =>ReportLibraryScreen()
+                                builder: (_) => ReportLibraryScreen(),
                               ),
                             );
                           }
@@ -163,37 +126,29 @@ class _BookAppointmentView extends StatelessWidget {
 
                       LocationSection(
                         address: state.locationAddress,
+                        mapImageUrl: state.mapImageUrl,
                         onChooseLocation: () async {
-                          final result =
-                              await Navigator.pushNamed(
-                                    context,
-                                    AppRoute.locationPickerScreen,
-                                  )
-                                  as Map<String, dynamic>?;
+                          final result = await Navigator.pushNamed(
+                            context,
+                            AppRoute.locationPickerScreen,
+                          ) as Map<String, dynamic>?;
+
                           if (result != null && context.mounted) {
                             final latitude = result['latitude'] as double;
                             final longitude = result['longitude'] as double;
-                            final address =
-                                result['address'] as String? ??
-                                result['city'] as String? ??
-                                'Selected Location';
-                            final staticMapUrl =
-                                result['placeUrl'] as String? ?? '';
+                            final address = result['address'] ?? result['city'] ?? 'Selected Location';
+
+                            final staticMapUrl = result['url'] as String? ?? '';
+
                             context.read<BookAppointmentCubit>().setLocation(
                               latitude: latitude,
                               longitude: longitude,
                               address: address,
+                              mapImageUrl: staticMapUrl,
                             );
-                            context
-                                .read<BookAppointmentCubit>()
-                                .updateReportPath(
-                                  staticMapUrl,
-                                  'Share Location',
-                                );
                           }
                         },
                       ),
-
                       const SizedBox(height: 24),
 
                       const NoteSection(),
