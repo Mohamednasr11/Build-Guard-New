@@ -8,7 +8,7 @@ class DioFactory {
 
   static Dio? _dio;
 
-  static Dio getDoi() {
+  static Dio getDio() {
     Duration timeOut = const Duration(seconds: 60);
     if (_dio == null) {
       _dio = Dio();

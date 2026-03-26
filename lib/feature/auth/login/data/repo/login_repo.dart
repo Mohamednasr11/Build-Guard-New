@@ -1,7 +1,7 @@
+import 'package:build_guard/core/models/auth_response.dart';
 import 'package:build_guard/core/network_service/api_error_handler.dart';
 import 'package:build_guard/core/network_service/api_services.dart';
 import 'package:build_guard/feature/auth/login/data/model/login_request_body.dart';
-import 'package:build_guard/feature/auth/login/data/model/login_response_body.dart';
 
 import '../../../../../core/network_service/api_result.dart';
 
@@ -10,7 +10,7 @@ class LoginRepo {
 
   LoginRepo(this._apiServices);
 
-  Future<ApiResult<LoginResponseBody>> logIn(
+  Future<ApiResult<AuthResponse>> logIn(
     LoginRequestBody loginRequestBody,
   ) async {
     try {

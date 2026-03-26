@@ -1,8 +1,10 @@
-import 'package:build_guard/feature/auth/login/data/model/login_response_body.dart';
 import 'package:dio/dio.dart';
+import 'package:retrofit/error_logger.dart';
 import 'package:retrofit/http.dart';
 
+import '../../feature/auth/SignUp/data/model/sign_up_request_body.dart';
 import '../../feature/auth/login/data/model/login_request_body.dart';
+import '../models/auth_response.dart';
 import 'api_constants.dart';
 
 part 'api_services.g.dart';
@@ -10,7 +12,7 @@ part 'api_services.g.dart';
 abstract class ApiServices {
   factory ApiServices(Dio dio, {String baseUrl}) = _ApiServices;
   @POST(ApiEndpoints.signUp)
-  Future<SignUpResponse> signUp(@Body() SignUpRequestBody body);
+  Future<AuthResponse> signUp(@Body() SignUpRequestBody body);
   @POST(ApiEndpoints.logIn)
-  Future<LoginResponseBody> logIn(@Body() LoginRequestBody body);
+  Future<AuthResponse> logIn(@Body() LoginRequestBody body);
 }

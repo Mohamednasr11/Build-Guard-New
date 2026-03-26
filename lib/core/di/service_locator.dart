@@ -1,0 +1,37 @@
+import 'package:build_guard/core/network_service/api_services.dart';
+import 'package:build_guard/core/network_service/dio_factory.dart';
+import 'package:build_guard/feature/auth/SignUp/data/repo/sign_up_repo.dart';
+import 'package:build_guard/feature/auth/SignUp/presentation/sign_up_cubit/sign_up_cubit.dart';
+import 'package:dio/dio.dart';
+import 'package:get_it/get_it.dart';
+
+import '../../feature/auth/login/data/repo/login_repo.dart';
+import '../../feature/auth/login/login_cubit/login_cubit.dart';
+import '../../feature/reports/data/repo/report_repo.dart';
+import '../../feature/reports/presentation/cubit/report_library_cubit.dart';
+
+final getIt = GetIt.instance;
+
+class ServiceLocator {
+  static void init() {
+    /// Dio Settings Logger
+    getIt.registerLazySingleton<Dio>(() => DioFactory.getDio());
+
+    /// Api Services
+    getIt.registerLazySingleton<ApiServices>(() => ApiServices(getIt<Dio>()));
+
+    /// Repos
+    getIt.registerLazySingleton<SignUpRepo>(
+      () => SignUpRepo(getIt<ApiServices>()),
+    );
+    getIt.registerLazySingleton<LoginRepo>(
+      () => LoginRepo(getIt<ApiServices>()),
+    );
+    getIt.registerLazySingleton<ReportRepo>(() => ReportRepo());
+
+    /// Cubits
+    getIt.registerFactory<SignUpCubit>(() => SignUpCubit(getIt<SignUpRepo>()));
+    getIt.registerFactory<LoginCubit>(() => LoginCubit(getIt<LoginRepo>()));
+    getIt.registerFactory<ReportLibraryCubit>(() => ReportLibraryCubit(getIt<ReportRepo>()));
+  }
+}

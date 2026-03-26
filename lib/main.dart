@@ -10,19 +10,21 @@ import 'package:provider/provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'core/di/service_locator.dart';
+
 void main() async {
   // التأكد من تهيئة الإضافات قبل تشغيل التطبيق
   WidgetsFlutterBinding.ensureInitialized();
   await EasyLocalization.ensureInitialized();
   final prefs = await SharedPreferences.getInstance();
   await prefs.clear();
+  ServiceLocator.init();
 
   runApp(
     EasyLocalization(
       supportedLocales: const [Locale('ar'), Locale('en')],
       path: 'assets/translations',
       fallbackLocale: const Locale('ar'),
-      // تغليف التطبيق بالـ ThemeProvider لحفظ حالة الوضع الداكن
       child: ChangeNotifierProvider(
         create: (_) => ThemeProvider(),
         child: const BuildGuard(),

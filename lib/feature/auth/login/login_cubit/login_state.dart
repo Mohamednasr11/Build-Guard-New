@@ -6,9 +6,9 @@ class LoginInitial extends LoginState {}
 class LoginLoading extends LoginState {}
 
 class LoginSuccess extends LoginState {
-  final LoginResponseBody loginResponseBody;
+  final AuthResponse authResponse;
 
-  LoginSuccess(this.loginResponseBody);
+  LoginSuccess(this.authResponse);
 }
 
 class LoginFailure extends LoginState {

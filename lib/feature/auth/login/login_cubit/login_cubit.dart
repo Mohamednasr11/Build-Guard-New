@@ -1,10 +1,11 @@
+import 'package:build_guard/core/models/auth_response.dart';
 import 'package:build_guard/core/network_service/api_result.dart';
 import 'package:build_guard/feature/auth/login/data/repo/login_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/storage/secure_storage_service.dart';
 import '../data/model/login_request_body.dart';
-import '../data/model/login_response_body.dart';
 
 part 'login_state.dart';
 
@@ -23,11 +24,17 @@ class LoginCubit extends Cubit<LoginState> {
       LoginRequestBody(email: email, password: password),
     );
     result.when(
-      success: (response) {
-        emit(LoginSuccess(response));
+      success: (response) async{
+     if(response.token!=null&&response.userId!=null){
+       await SecureStorageService.saveAutData(
+         token: response.token!,
+         userId: response.userId!,
+       );
+       emit(LoginSuccess(response));
+     }
       },
       failure: (errorHandler) {
-        emit(LoginFailure(errorHandler.apiErrorModel.message!));
+        emit(LoginFailure(errorHandler.apiErrorModel.message?? 'Unknown error'));
       },
     );
   }
