@@ -1,10 +1,8 @@
 import 'package:build_guard/core/constant/color_const.dart';
 import 'package:build_guard/core/routes/route.dart';
-import 'package:build_guard/feature/ChatProvider/presentation/screens/document_preview.dart';
 import 'package:build_guard/feature/booking_role/presentation/widgets/payment_confirmation_dialog.dart';
 import 'package:build_guard/feature/providerHome/models/provider.dart';
 import 'package:build_guard/feature/reports/presentation/screen/report_screen.dart';
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../cubit/book_appointement_state.dart';
@@ -104,14 +102,27 @@ class _BookAppointmentView extends StatelessWidget {
                         onRemove: () {
                           context.read<BookAppointmentCubit>().removeReport();
                         },
-                        onAttach: () {
-                          if (state.reportPath != null) {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => ReportLibraryScreen(),
-                              ),
+                        onAttach: () async {
+                          final result = await Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => ReportLibraryScreen(),
+                            ),
+                          ) as Map<String, dynamic>?;
+                          if (result != null && context.mounted) {
+                            print('📥 Received Report: $result');
+
+                            final reportPath = result['path'] as String;
+                            final reportName = result['name'] as String;
+                            final fileSize = result['size'] as String?;
+                            context.read<BookAppointmentCubit>().updateReportPath(
+                              path: reportPath,
+                              name: reportName,
+                              size: fileSize,
                             );
+                            if (onDocumentSelected != null) {
+                              onDocumentSelected!(reportPath, reportName);
+                            }
                           }
                         },
                       ),
@@ -126,16 +137,21 @@ class _BookAppointmentView extends StatelessWidget {
                         longitude: state.longitude,
                         address: state.locationAddress,
                         onChooseLocation: () async {
-                          final result = await Navigator.pushNamed(
-                            context,
-                            AppRoute.locationPickerScreen,
-                          ) as Map<String, dynamic>?;
+                          final result =
+                              await Navigator.pushNamed(
+                                    context,
+                                    AppRoute.locationPickerScreen,
+                                  )
+                                  as Map<String, dynamic>?;
 
                           if (result != null && context.mounted) {
                             print('📥 Received Result from Picker: $result');
                             final latitude = result['latitude'] as double;
                             final longitude = result['longitude'] as double;
-                            final address = result['address'] ?? result['city'] ?? 'Selected Location';
+                            final address =
+                                result['address'] ??
+                                result['city'] ??
+                                'Selected Location';
 
                             final staticMapUrl = result['url'] as String? ?? '';
 

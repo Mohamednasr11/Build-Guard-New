@@ -7,6 +7,8 @@ import 'package:get_it/get_it.dart';
 
 import '../../feature/auth/login/data/repo/login_repo.dart';
 import '../../feature/auth/login/login_cubit/login_cubit.dart';
+import '../../feature/auth/logout/cubit/logout_cubit.dart';
+import '../../feature/auth/logout/data/repo.dart';
 import '../../feature/reports/data/repo/report_repo.dart';
 import '../../feature/reports/presentation/cubit/report_library_cubit.dart';
 
@@ -28,10 +30,16 @@ class ServiceLocator {
       () => LoginRepo(getIt<ApiServices>()),
     );
     getIt.registerLazySingleton<ReportRepo>(() => ReportRepo());
+    getIt.registerLazySingleton<LogoutRepo>(
+          () => LogoutRepo(getIt<ApiServices>()),
+    );
 
     /// Cubits
     getIt.registerFactory<SignUpCubit>(() => SignUpCubit(getIt<SignUpRepo>()));
     getIt.registerFactory<LoginCubit>(() => LoginCubit(getIt<LoginRepo>()));
+    getIt.registerFactory<LogoutCubit>(
+          () => LogoutCubit(getIt<LogoutRepo>()),
+    );
     getIt.registerFactory<ReportLibraryCubit>(() => ReportLibraryCubit(getIt<ReportRepo>()));
   }
 }

@@ -17,7 +17,7 @@ SignUpRequestBody _$SignUpRequestBodyFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$SignUpRequestBodyToJson(SignUpRequestBody instance) =>
     <String, dynamic>{
       'userName': instance.userName,
+      'fullName': instance.fullName,
       'email': instance.email,
       'password': instance.password,
-      'fullName': instance.fullName,
     };

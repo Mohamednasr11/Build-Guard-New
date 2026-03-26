@@ -23,16 +23,7 @@ class LogInCustomAppBar extends StatelessWidget {
           color: Color(0xFF121212),
         ),
       ),
-      leading: IconButton(
-        icon: SvgPicture.asset(
-          "assets/icon/arrow_back.svg",
-          width: 24,
-          height: 24,
-        ),
-        onPressed: () {
-          Navigator.of(context).pop();
-        },
-      ),
+      leading: SizedBox.shrink()
     );
   }
 }

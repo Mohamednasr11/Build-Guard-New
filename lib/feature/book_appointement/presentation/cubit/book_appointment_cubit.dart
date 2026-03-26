@@ -40,8 +40,12 @@ class BookAppointmentCubit extends Cubit<BookAppointmentState> {
   void setReportPath(String path) {
     emit(state.copyWith(reportPath: path));
   }
-  Future<void>updateReportPath(String path,String name)async {
-    emit(state.copyWith(reportPath: path,reportName: name));
+  Future<void>updateReportPath({required String path,required String name,String?size})async {
+    emit(state.copyWith(
+      reportPath: path,
+      reportName: name,
+      fileSize: size,
+    ));
   }
   void removeReport(){
     emit(state.copyWith(clearReportPath: true));

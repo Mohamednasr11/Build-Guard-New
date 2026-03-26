@@ -26,21 +26,27 @@ class SignUpCubit extends Cubit<SignUpState> {
   }) async {
     emit(SignUpLoading());
     final result = await _signUpRepo.signUp(
-      SignUpRequestBody(userName: userName, fullName: fullName,email: email, password: password),
+      SignUpRequestBody(
+        userName: userName,
+        fullName: fullName,
+        email: email,
+        password: password,
+      ),
     );
     result.when(
-      success: (response)async {
-        if(response.token!=null&&response.userId!=null){
+      success: (response) async {
+        if (response.token != null && response.userId != null) {
           await SecureStorageService.saveAutData(
             token: response.token!,
             userId: response.userId!,
           );
           emit(SignUpSuccess(response));
         }
-
       },
       failure: (errorHandler) {
-        emit(SignUpFailure(errorHandler.apiErrorModel.message??'Unknown Error'));
+        emit(
+          SignUpFailure(errorHandler.apiErrorModel.message ?? 'Unknown Error'),
+        );
       },
     );
   }
