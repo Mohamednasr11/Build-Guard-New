@@ -6,83 +6,132 @@ import 'package:build_guard/feature/auth/login/presentation/widget/custom_Bottom
 import 'package:build_guard/feature/auth/login/presentation/widget/custom_Input_login.dart';
 import 'package:build_guard/feature/auth/login/presentation/widget/custom_row_login.dart';
 import 'package:flutter/material.dart';
+import 'package:build_guard/feature/auth/login/login_cubit/login_cubit.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get_it/get_it.dart';
 
-class CustomBodyLogIn extends StatelessWidget {
-CustomBodyLogIn({super.key});
-final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+class CustomBodyLogIn extends StatefulWidget {
+  const CustomBodyLogIn({super.key});
+
+  @override
+  State<CustomBodyLogIn> createState() => _CustomBodyLogInState();
+}
+
+class _CustomBodyLogInState extends State<CustomBodyLogIn> {
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Form(
-      key: _formKey,
-      child: Column(
-        children: [
-        CustomInputLogin(),
-        SizedBox(height: 12),
-        CustomRowLogin(
-          onRememberMeChanged: () {
-            // Handle forgot password action
-          },
-        ),
-        SizedBox(height: 24),
-        CustomBottom(
-          title: "Log In",
-          onTap: () {
-            if (_formKey.currentState!.validate()) {
-            //Navigator.pushNamed(context, AppRoute.citizenHome);
-            }
-          },
-        ),
-        SizedBox(height: 24),
+    return BlocProvider(
+      create: (_) => GetIt.instance<LoginCubit>(),
+      child: BlocConsumer<LoginCubit, LoginState>(
+        listener: (context, state) {
+          if (state is LoginSuccess) {
+            Navigator.pushReplacementNamed(context, AppRoute.citizenHome);
+          } else if (state is LoginFailure) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(state.message)),
+            );
+          }
+        },
+        builder: (context, state) {
+          return Form(
+            key: _formKey,
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  CustomInputLogin(
+                    emailController: _emailController,
+                    passwordController: _passwordController,
+                  ),
+                  const SizedBox(height: 12),
+                  CustomRowLogin(
+                    onRememberMeChanged: () {
+                    },
+                  ),
+                  const SizedBox(height: 24),
 
-        Row(
-          children: [
-            Expanded(child: Divider(color: AppColors.greyColor, thickness: 1)),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8.0),
-              child: Text(
-                "Or",
-                style: TextStyle(color: AppColors.greyColor, fontSize: 16),
+                  state is LoginLoading
+                      ? const CircularProgressIndicator()
+                      : CustomBottom(
+                    title: "Log In",
+                    onTap: () {
+                      if (_formKey.currentState!.validate()) {
+                        LoginCubit.get(context).logIn(
+                          email: _emailController.text.trim(),
+                          password: _passwordController.text.trim(),
+                        );
+                      }
+                    },
+                  ),
+
+                  const SizedBox(height: 24),
+                  Row(
+                    children: [
+                      const Expanded(
+                        child: Divider(color: AppColors.greyColor, thickness: 1),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                        child: Text(
+                          "Or",
+                          style: TextStyle(
+                              color: AppColors.greyColor, fontSize: 16),
+                        ),
+                      ),
+                      const Expanded(
+                        child: Divider(color: AppColors.greyColor, thickness: 1),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 24),
+                  CustomBottomLoginMedia(
+                    title: "Continue with Google",
+                    imagePath: "assets/images/Google.png",
+                    onTap: () {
+                      // Handle Google login action
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                  CustomBottomLoginMedia(
+                    title: "Continue with Facebook",
+                    imagePath: "assets/images/facebook.png",
+                    onTap: () {
+                      // Handle Facebook login action
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                  CustomBottomLoginMedia(
+                    title: "Continue with Apple",
+                    imagePath: "assets/images/apple.png",
+                    onTap: () {
+                      // Handle Apple login action
+                    },
+                  ),
+                  const SizedBox(height: 40),
+                  CustomTextLogin(
+                    title: "Don't have an account? ",
+                    title2: "Sign up",
+                    onTap: () {
+                      Navigator.pushNamed(context, AppRoute.signUp);
+                    },
+                  ),
+                  const SizedBox(height: 24),
+                ],
               ),
             ),
-            Expanded(child: Divider(color: AppColors.greyColor, thickness: 1)),
-          ],
-        ),
-
-        SizedBox(height: 24),
-        CustomBottomLoginMedia(
-          title: "Continue with Google",
-          imagePath: "assets/images/Google.png",
-          onTap: () {
-            // Handle Google login action
-          },
-        ),
-        SizedBox(height: 16),
-        CustomBottomLoginMedia(
-          title: "Continue with Facebook",
-          imagePath: "assets/images/facebook.png",
-          onTap: () {
-            // Handle Facebook login action
-          },
-        ),
-        SizedBox(height: 16),
-        CustomBottomLoginMedia(
-          title: "Continue with Apple",
-          imagePath: "assets/images/apple.png",
-          onTap: () {
-            // Handle Apple login action
-          },
-        ),
-        SizedBox(height: 109),
-        CustomTextLogin(
-          title: "Don't have an account? ",
-          title2: "Sign up",
-          onTap: () {
-          
-            Navigator.pushNamed(context, AppRoute.signUp);
-          },
-        ),
-        SizedBox(height: 24),
-      ],)
+          );
+        },
+      ),
     );
   }
 }

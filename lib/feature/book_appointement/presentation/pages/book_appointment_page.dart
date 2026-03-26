@@ -104,7 +104,7 @@ class _BookAppointmentView extends StatelessWidget {
                         onRemove: () {
                           context.read<BookAppointmentCubit>().removeReport();
                         },
-                        onPreview: () {
+                        onAttach: () {
                           if (state.reportPath != null) {
                             Navigator.push(
                               context,
@@ -113,9 +113,6 @@ class _BookAppointmentView extends StatelessWidget {
                               ),
                             );
                           }
-                        },
-                        onAttach: () {
-                          _pickFile(context);
                         },
                       ),
 
@@ -195,41 +192,6 @@ class _BookAppointmentView extends StatelessWidget {
         },
       ),
     );
-  }
-
-  void _pickFile(BuildContext context) async {
-    try {
-      FilePickerResult? result = await FilePicker.platform.pickFiles(
-        type: FileType.custom,
-        allowedExtensions: ['pdf', 'doc', 'docx', 'txt', 'xls', 'xlsx'],
-        allowMultiple: false,
-      );
-
-      if (result != null && result.files.isNotEmpty) {
-        final file = result.files.first;
-
-        final previewResult = await Navigator.push<Map<String, dynamic>>(
-          context,
-          MaterialPageRoute(
-            builder: (_) => DocumentPreviewScreen(
-              documentPath: file.path!,
-              documentName: file.name,
-            ),
-          ),
-        );
-
-        if (previewResult != null && context.mounted) {
-          final path = previewResult['path'] as String;
-          final name = previewResult['name'] as String;
-          context.read<BookAppointmentCubit>().updateReportPath(path, name);
-          if (onDocumentSelected != null) {
-            onDocumentSelected!(path, name);
-          }
-        }
-      }
-    } catch (e) {
-      debugPrint('Error in picking document: $e');
-    }
   }
 }
 
