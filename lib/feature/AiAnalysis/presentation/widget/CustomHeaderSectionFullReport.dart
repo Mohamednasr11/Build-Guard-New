@@ -2,29 +2,38 @@ import 'package:build_guard/core/constant/color_const.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
+import '../../data/model/AnalysisResultModel.dart';
+
 class CustomHeaderSectionFullReport extends StatelessWidget {
-  const CustomHeaderSectionFullReport({super.key, required this.title});
   final String title;
+  final VoidCallback? onDownload;
+  final VoidCallback? onShare;
+  List<AnalysisResultModel>? reports;
+
+  CustomHeaderSectionFullReport({
+    super.key,
+    required this.title,
+    this.onDownload,
+    this.onShare,
+     this.reports,
+  });
+
   @override
   Widget build(BuildContext context) {
-    // الحصول على حجم الـ padding العلوي (الساعة والبطارية) لضمان عدم تداخل المحتوى معها
     final double statusBarHeight = MediaQuery.of(context).padding.top;
     final double screenWidth = MediaQuery.of(context).size.width;
 
     return Container(
-      //padding: EdgeInsets.top(statusBarHeight), // إزاحة المحتوى تحت الـ Status Bar
-      height: statusBarHeight + 60, // ارتفاع الـ AppBar التقليدي تقريباً 56-60
+      height: statusBarHeight + 60,
       width: double.infinity,
-      color: AppColors.primaryColor, // نفس اللون الكحلي
+      color: AppColors.primaryColor,
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: screenWidth * 0.02),
         child: Row(
           children: [
             // زر الرجوع
             IconButton(
-              onPressed: () {
-                Navigator.pop(context);
-              },
+              onPressed: () => Navigator.pop(context),
               icon: SvgPicture.asset("assets/icon/arrow2.svg"),
             ),
             SizedBox(width: 6.5),
@@ -38,20 +47,20 @@ class CustomHeaderSectionFullReport extends StatelessWidget {
               ),
             ),
 
-            const Spacer(), // دفع الأيقونات لليمين
-            // أيقونة التحميل
+            const Spacer(),
+
             IconButton(
               icon: const Icon(
                 Icons.file_download_outlined,
                 color: Colors.white,
               ),
-              onPressed: () {},
+              onPressed: onDownload,
             ),
 
             // أيقونة المشاركة
             IconButton(
               icon: SvgPicture.asset("assets/icon/share.svg"),
-              onPressed: () {},
+              onPressed: onShare,
             ),
           ],
         ),

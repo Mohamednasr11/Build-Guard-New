@@ -28,7 +28,7 @@ class CustomBodyViewFullReport extends StatelessWidget {
 
     Map<String, dynamic> newReport = {
       'id': dataModel.id,
-      'name': "Report #${dataModel.id.substring(0, 5)}",
+      'name': "${dataModel.name} Report ",
       'date': dataModel.createdAt.toIso8601String(),
       'imagePath': dataModel.imagePath,
       'status': dataModel.label,
@@ -56,12 +56,10 @@ class CustomBodyViewFullReport extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // تم حذف CustomUPBageFullReport من هنا لأنه أصبح ثابتاً في الأعلى
         Buildimageheader(imagePath: imagePath ?? ""),
 
         BuildResultCard(dataModel: dataModel),
 
-        // مساحة إضافية في الأسفل لضمان ظهور الكارت بالكامل عند السكرول
         const SizedBox(height: 8),
 
         Padding(
@@ -85,7 +83,7 @@ class CustomBodyViewFullReport extends StatelessWidget {
         ),
         DefectStatusTile(
           title: "3. Peeling",
-          statusText: "High", // مثال لحالة مختلفة
+          statusText: "High",
           statusColor: Colors.red,
         ),
         SizedBox(height: 14),

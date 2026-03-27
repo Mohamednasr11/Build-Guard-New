@@ -23,6 +23,28 @@ class ReportRepo {
     });
     await prefs.setStringList(_key, raw);
   }
+  Future<void> saveReport(AnalysisResultModel report) async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getStringList(_key) ?? [];
+
+    bool isExist = raw.any((element) {
+      final map = jsonDecode(element) as Map<String, dynamic>;
+      return map['id'] == report.id;
+    });
+
+    if (isExist) return;
+
+    final Map<String, dynamic> jsonMap = {
+      'id': report.id,
+      'riskScore': report.riskScore,
+      'imagePath': report.imagePath,
+      'name': report.name ?? 'AI Building Analysis',
+      'date': report.createdAt.toIso8601String(),
+    };
+
+    raw.add(jsonEncode(jsonMap));
+    await prefs.setStringList(_key, raw);
+  }
 
   Future<void> renameReport(String id, String newName) async {
     final prefs = await SharedPreferences.getInstance();

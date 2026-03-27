@@ -23,9 +23,10 @@ class ReportCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final dateStr = DateFormat('MMM d, yyyy').format(report.createdAt);
     return Container(
-      padding: EdgeInsets.all(12.r),
-      width: 320.w,
-      height: 70.h,
+      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
+      constraints: BoxConstraints(
+        minHeight: 75.h,
+      ),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(8.r),
@@ -38,15 +39,18 @@ class ReportCard extends StatelessWidget {
         ],
       ),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           ThumbnailImageWidget(report: report),
           SizedBox(width: 12.w),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  report.name ?? 'Report #${report.id.substring(0, 6)}',
+                  report.name ?? 'Ai Analysis ',
                   style: TextStyle(
                     fontSize: 15.sp,
                     fontWeight: FontWeight.bold,
@@ -111,7 +115,7 @@ class ReportCard extends StatelessWidget {
 
   void _showRenameDialog(BuildContext context) {
     final controller = TextEditingController(
-      text: report.name ?? 'Report #${report.id.substring(0, 6)}',
+      text: report.name ?? 'Ai Building Analysis',
     );
     showDialog(
       context: context,
