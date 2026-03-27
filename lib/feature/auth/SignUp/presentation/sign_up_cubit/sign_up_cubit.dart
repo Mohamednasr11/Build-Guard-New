@@ -19,7 +19,6 @@ class SignUpCubit extends Cubit<SignUpState> {
   final SignUpRepo _signUpRepo;
 
   Future<void> signUp({
-    required String userName,
     required String fullName,
     required String email,
     required String password,
@@ -27,7 +26,6 @@ class SignUpCubit extends Cubit<SignUpState> {
     emit(SignUpLoading());
     final result = await _signUpRepo.signUp(
       SignUpRequestBody(
-        userName: userName,
         fullName: fullName,
         email: email,
         password: password,
@@ -39,6 +37,8 @@ class SignUpCubit extends Cubit<SignUpState> {
           await SecureStorageService.saveAutData(
             token: response.token!,
             userId: response.userId!,
+            fullName: response.fullName??'',
+            email: response.email??'',
           );
           emit(SignUpSuccess(response));
         }

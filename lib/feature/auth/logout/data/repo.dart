@@ -1,4 +1,3 @@
-// lib/feature/auth/logout/data/repo/logout_repo.dart
 import 'package:build_guard/core/models/message_response.dart';
 import 'package:build_guard/core/network_service/api_error_handler.dart';
 import 'package:build_guard/core/network_service/api_result.dart';
@@ -13,9 +12,12 @@ class LogoutRepo {
   Future<ApiResult<MessageResponse>> logout() async {
     try {
       final response = await _apiServices.logout();
+
       await SecureStorageService.clearData();
       return ApiResult.success(response);
+
     } catch (e) {
+      await SecureStorageService.clearData();
       return ApiResult.failure(ErrorHandler.handle(e));
     }
   }

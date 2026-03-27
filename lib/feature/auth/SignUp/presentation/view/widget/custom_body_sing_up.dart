@@ -21,14 +21,12 @@ class CustomBodySingUp extends StatefulWidget {
 class _CustomBodySingUpState extends State<CustomBodySingUp> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   String? selectedRole;
-  final _userNameController = TextEditingController();
   final _fullNameController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
   @override
   void dispose() {
-    _userNameController.dispose();
     _fullNameController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
@@ -59,7 +57,6 @@ class _CustomBodySingUpState extends State<CustomBodySingUp> {
             child: Column(
               children: [
                 CustomInputSingUp(
-                  userNameController: _userNameController,
                   emailController: _emailController,
                   passwordController: _passwordController,
                   fullNameController: _fullNameController,
@@ -88,8 +85,7 @@ class _CustomBodySingUpState extends State<CustomBodySingUp> {
                       if (_formKey.currentState!.validate()) {
                         _formKey.currentState!.save();
                         SignUpCubit.get(context).signUp(
-                          fullName: _userNameController.text.trim(),
-                          userName: _userNameController.text.trim(),
+                          fullName: _fullNameController.text.trim(),
                           email: _emailController.text.trim(),
                           password: _passwordController.text.trim(),
                         );

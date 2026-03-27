@@ -4,8 +4,36 @@ import 'package:build_guard/feature/auth/SignUp/presentation/view/widget/custom_
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 
-class CustomBodyPersonalDetails extends StatelessWidget {
+import '../../../../core/storage/secure_storage_service.dart';
+
+class CustomBodyPersonalDetails extends StatefulWidget {
   const CustomBodyPersonalDetails({super.key});
+
+  @override
+  State<CustomBodyPersonalDetails> createState() =>
+      _CustomBodyPersonalDetailsState();
+}
+
+class _CustomBodyPersonalDetailsState extends State<CustomBodyPersonalDetails> {
+  String fullName = "Guest";
+  String email = "Guest123@gmail.com";
+
+  @override
+  initState() {
+    super.initState();
+    _loadPersonalData();
+  }
+
+  Future<void> _loadPersonalData() async {
+    final savedFullName = await SecureStorageService.getFullName();
+    final savedEmail = await SecureStorageService.getEmail();
+    if (mounted) {
+      setState(() {
+        fullName = savedFullName ?? fullName;
+        email = savedEmail ?? email;
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -36,10 +64,10 @@ class CustomBodyPersonalDetails extends StatelessWidget {
         ),
         SizedBox(height: 12),
         Text(
-          "Ahmed Ali",
+          fullName,
           style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
         ),
-        Text("ahmed@gmail.com", style: TextStyle(color: Colors.grey)),
+        Text(email, style: TextStyle(color: Colors.grey)),
         SizedBox(height: 24),
         CustomTitleTextFiledLogin(title: "Full Name"),
         SizedBox(height: 12),

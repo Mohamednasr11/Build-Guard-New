@@ -7,13 +7,19 @@ class AuthResponse {
   final String? token;
   final String? userId;
   final String? userName;
+  final String?name;
+  final String? fullName;
+  final String? email;
   final int? role;
   final bool? isVerified;
 
   const AuthResponse({
     this.token,
     this.userId,
+    this.name,
     this.userName,
+    this.fullName,
+    this.email,
     this.role,
     this.isVerified,
   });

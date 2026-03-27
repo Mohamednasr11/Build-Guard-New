@@ -5,8 +5,36 @@ import 'package:build_guard/feature/profilecitizen/presentation/widget/ProfileMe
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
-class BodyProfileCitizen extends StatelessWidget {
+
+import '../../../../core/storage/secure_storage_service.dart';
+
+class BodyProfileCitizen extends StatefulWidget {
   const BodyProfileCitizen({super.key});
+
+  @override
+  State<BodyProfileCitizen> createState() => _BodyProfileCitizenState();
+}
+
+class _BodyProfileCitizenState extends State<BodyProfileCitizen> {
+  String fullName = "Guest";
+  String email = "Guest123@gmail.com";
+
+  @override
+  void initState() {
+    super.initState();
+    _loadPersonalData();
+  }
+
+  Future<void> _loadPersonalData() async {
+    final savedFullName = await SecureStorageService.getFullName();
+    final savedEmail = await SecureStorageService.getEmail();
+    if (mounted) {
+      setState(() {
+        fullName = savedFullName ?? fullName;
+        email = savedEmail ?? email;
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -39,10 +67,10 @@ class BodyProfileCitizen extends StatelessWidget {
           ),
           SizedBox(height: 12),
           Text(
-            "Ahmed Ali",
+            fullName,
             style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
-          Text("ahmed@gmail.com", style: TextStyle(color: Colors.grey)),
+          Text(email, style: TextStyle(color: Colors.grey)),
           SizedBox(height: 30),
 
           // القائمة
@@ -85,13 +113,13 @@ class BodyProfileCitizen extends StatelessWidget {
               Navigator.pushNamedAndRemoveUntil(
                 context,
                 AppRoute.logInScreen,
-                    (route) => false,
+                (route) => false,
               );
             } else if (state is LogoutFailure) {
               Navigator.pop(context);
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text(state.errorMessage)),
-              );
+              ScaffoldMessenger.of(
+                context,
+              ).showSnackBar(SnackBar(content: Text(state.errorMessage)));
             }
           },
           builder: (context, state) {
@@ -121,10 +149,7 @@ class BodyProfileCitizen extends StatelessWidget {
                     const Text(
                       "Are you sure you want to log out?",
                       textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: Color(0xFF757575),
-                        fontSize: 14,
-                      ),
+                      style: TextStyle(color: Color(0xFF757575), fontSize: 14),
                     ),
                     const SizedBox(height: 24),
                     Row(
@@ -145,21 +170,21 @@ class BodyProfileCitizen extends StatelessWidget {
                                 : () => context.read<LogoutCubit>().logout(),
                             child: state is LogoutLoading
                                 ? const SizedBox(
-                              width: 20,
-                              height: 20,
-                              child: CircularProgressIndicator(
-                                color: Colors.white,
-                                strokeWidth: 2,
-                              ),
-                            )
+                                    width: 20,
+                                    height: 20,
+                                    child: CircularProgressIndicator(
+                                      color: Colors.white,
+                                      strokeWidth: 2,
+                                    ),
+                                  )
                                 : const Text(
-                              "Yes",
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 14,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
+                                    "Yes",
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
                           ),
                         ),
                         SizedBox(
@@ -196,4 +221,5 @@ class BodyProfileCitizen extends StatelessWidget {
         ),
       ),
     );
-  }}
+  }
+}

@@ -29,6 +29,8 @@ class LoginCubit extends Cubit<LoginState> {
        await SecureStorageService.saveAutData(
          token: response.token!,
          userId: response.userId!,
+         fullName: response.fullName??'',
+         email: response.email??'',
        );
        emit(LoginSuccess(response));
      }

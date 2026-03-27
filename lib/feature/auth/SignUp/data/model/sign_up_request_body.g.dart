@@ -8,7 +8,6 @@ part of 'sign_up_request_body.dart';
 
 SignUpRequestBody _$SignUpRequestBodyFromJson(Map<String, dynamic> json) =>
     SignUpRequestBody(
-      userName: json['userName'] as String?,
       email: json['email'] as String?,
       password: json['password'] as String?,
       fullName: json['fullName'] as String?,
@@ -16,7 +15,6 @@ SignUpRequestBody _$SignUpRequestBodyFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$SignUpRequestBodyToJson(SignUpRequestBody instance) =>
     <String, dynamic>{
-      'userName': instance.userName,
       'fullName': instance.fullName,
       'email': instance.email,
       'password': instance.password,
