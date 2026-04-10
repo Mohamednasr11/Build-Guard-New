@@ -1,5 +1,5 @@
 import 'package:build_guard/core/constant/images_const.dart';
-import 'package:build_guard/feature/ChatProvider/models/attachment_model.dart';
+
 import 'package:build_guard/feature/ChatProvider/presentation/screens/document_preview.dart';
 import 'package:build_guard/feature/ChatProvider/presentation/screens/image_preview_screen.dart';
 import 'package:build_guard/feature/ChatProvider/presentation/screens/location_picker_screen.dart';
@@ -14,7 +14,20 @@ import 'package:image_picker/image_picker.dart';
 class AttachmentModal extends StatefulWidget {
   final Function(String imagePath, String? caption)? onImageSelected;
   final Function(String documentPath, String documentName)? onDocumentSelected;
-  final Function(double latitude, double longitude, String url,String city,String cityAr,String area,String areaAr,String country,String region,String placeUrl,String nameAr)? onLocationSelected;
+  final Function(
+    double latitude,
+    double longitude,
+    String url,
+    String city,
+    String cityAr,
+    String area,
+    String areaAr,
+    String country,
+    String region,
+    String placeUrl,
+    String nameAr,
+  )?
+  onLocationSelected;
 
   const AttachmentModal({
     super.key,
@@ -24,11 +37,24 @@ class AttachmentModal extends StatefulWidget {
   });
 
   static void show(
-      BuildContext context, {
-        Function(String imagePath, String? caption)? onImageSelected,
-        Function(String documentPath, String documentName)? onDocumentSelected,
-        Function(double latitude, double longitude, String url,String city,String cityAr,String area,String areaAr,String country,String region,String placeUrl,String nameAr)? onLocationSelected,
-      }) {
+    BuildContext context, {
+    Function(String imagePath, String? caption)? onImageSelected,
+    Function(String documentPath, String documentName)? onDocumentSelected,
+    Function(
+      double latitude,
+      double longitude,
+      String url,
+      String city,
+      String cityAr,
+      String area,
+      String areaAr,
+      String country,
+      String region,
+      String placeUrl,
+      String nameAr,
+    )?
+    onLocationSelected,
+  }) {
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,
@@ -54,9 +80,7 @@ class _AttachmentModalState extends State<AttachmentModal> {
       await Future.delayed(const Duration(milliseconds: 300));
 
       final String? photoPath = await rootNavigator.push<String>(
-        MaterialPageRoute(
-          builder: (context) => const CameraWidgetSetUp(),
-        ),
+        MaterialPageRoute(builder: (context) => const CameraWidgetSetUp()),
       );
 
       if (photoPath != null) {
@@ -146,36 +170,40 @@ class _AttachmentModalState extends State<AttachmentModal> {
 
   // ✅ Share Location
   // ✅ Share Location
-  Future<void> _shareLocation() async {try {
-    final rootNavigator = Navigator.of(context, rootNavigator: true);
-    Navigator.of(context).pop();
-    await Future.delayed(const Duration(milliseconds: 300));
+  Future<void> _shareLocation() async {
+    try {
+      final rootNavigator = Navigator.of(context, rootNavigator: true);
+      Navigator.of(context).pop();
+      await Future.delayed(const Duration(milliseconds: 300));
 
-    final result = await rootNavigator.push<Map<String, dynamic>>(
-      MaterialPageRoute(
-        builder: (context) => const LocationPickerScreen(),
-      ),
-    );
-
-    if (result != null && widget.onLocationSelected != null) {
-      // ✅ استخدام ?? '' للتأكد إن مفيش قيمة هتكون Null وتعمل Crash
-      widget.onLocationSelected!(
-        result['latitude'] as double? ?? 0.0,
-        result['longitude'] as double? ?? 0.0,
-        result['url'] as String? ?? result['placeUrl'] as String? ?? '',
-        result['city'] as String? ?? 'Unknown',
-        result['cityAr'] as String? ?? result['city'] as String? ?? 'غير معروف',
-        result['area'] as String? ?? result['address'] as String? ?? '',
-        result['areaAr'] as String? ?? '',
-        result['country'] as String? ?? '',
-        result['region'] as String? ?? '',
-        result['placeUrl'] as String? ?? '',
-        result['nameAr'] as String? ?? result['city'] as String? ?? 'موقع',
+      final result = await rootNavigator.push<Map<String, dynamic>>(
+        MaterialPageRoute(
+          builder: (context) => const ReusableLocationPicker(
+            googleMapsApiKey: "AIzaSyByCpjcEQ7hxgWJZ7QFRO_2XPqkfEyVNk4",
+          ),
+        ),
       );
+
+      if (result != null && widget.onLocationSelected != null) {
+        widget.onLocationSelected!(
+          result['latitude'] as double? ?? 0.0,
+          result['longitude'] as double? ?? 0.0,
+          result['url'] as String? ?? result['placeUrl'] as String? ?? '',
+          result['city'] as String? ?? 'Unknown',
+          result['cityAr'] as String? ??
+              result['city'] as String? ??
+              'غير معروف',
+          result['area'] as String? ?? result['address'] as String? ?? '',
+          result['areaAr'] as String? ?? '',
+          result['country'] as String? ?? '',
+          result['region'] as String? ?? '',
+          result['placeUrl'] as String? ?? '',
+          result['nameAr'] as String? ?? result['city'] as String? ?? 'موقع',
+        );
+      }
+    } catch (e) {
+      debugPrint('Error in _shareLocation: $e');
     }
-  } catch (e) {
-    debugPrint('Error in _shareLocation: $e');
-  }
   }
 
   @override

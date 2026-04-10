@@ -2,6 +2,14 @@ import 'package:build_guard/core/constant/color_const.dart';
 import 'package:flutter/material.dart';
 
 class CustomTextFiled extends StatefulWidget {
+  final String hintText;
+  final TextEditingController? controller;
+  final IconData? suffixIcon;
+  final TextInputType keyboardType;
+
+  final bool isPassword;
+  final String? Function(String?)? validator;
+  final Color? myColor;
   const CustomTextFiled({
     super.key,
     required this.hintText,
@@ -11,15 +19,8 @@ class CustomTextFiled extends StatefulWidget {
     this.isPassword = false,
     this.validator,
     this.myColor,
+    this.controller,
   });
-  //final TextEditingController controller;
-  final String hintText;
-  final IconData? suffixIcon;
-  final TextInputType keyboardType;
-
-  final bool isPassword;
-  final String? Function(String?)? validator;
-  final Color? myColor;
   @override
   State<CustomTextFiled> createState() => _CustomTextFiledState();
 }
@@ -36,6 +37,7 @@ class _CustomTextFiledState extends State<CustomTextFiled> {
         SizedBox(
           height: MediaQuery.of(context).size.height * 0.065,
           child: TextFormField(
+            controller: widget.controller,
             style: TextStyle(
               color: AppColors.primaryColor, // لون النص المكتوب
               fontSize: 14,

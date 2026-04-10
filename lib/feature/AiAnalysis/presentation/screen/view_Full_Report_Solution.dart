@@ -8,6 +8,7 @@ class ViewfullreportSolution extends StatefulWidget {
   const ViewfullreportSolution({super.key, this.capturedImagePath});
   final String? capturedImagePath;
 
+
   @override
   State<ViewfullreportSolution> createState() => _ViewfullreportSolutionState();
 }
@@ -45,11 +46,13 @@ class _ViewfullreportSolutionState extends State<ViewfullreportSolution> {
                 ),
               ),
             ),
-            const Positioned(
+             Positioned(
               top: 0,
               left: 0,
               right: 0,
-              child: CustomUPBageFullReport(),
+              child: CustomUPBageFullReport(
+                reportsData: dataModel,
+              ),
             ),
           ],
         ),

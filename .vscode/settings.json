@@ -9,5 +9,6 @@
   },
   "files.watcherExclude": {
     "**/.fvm": true
-  }
+  },
+  "flutterTools.displaySignalsContextMenu": false
 }

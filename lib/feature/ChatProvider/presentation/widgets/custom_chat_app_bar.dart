@@ -1,5 +1,5 @@
 import 'package:build_guard/core/constant/images_const.dart';
-import 'package:build_guard/feature/providerHome/models/provider.dart';
+import 'package:build_guard/feature/service_provider_Home/models/service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 

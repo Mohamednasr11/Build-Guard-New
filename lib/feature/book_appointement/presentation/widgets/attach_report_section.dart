@@ -9,9 +9,8 @@ class AttachReportSection extends StatefulWidget {
   final String? reportPath;
   final String? reportName;
   final String? fileSize;
-  final VoidCallback onAttach;
+  final VoidCallback? onAttach;
   final VoidCallback? onRemove;
-  final VoidCallback? onPreview;
 
   const AttachReportSection({
     super.key,
@@ -20,7 +19,6 @@ class AttachReportSection extends StatefulWidget {
     this.fileSize,
     required this.onAttach,
     this.onRemove,
-    this.onPreview,
   });
 
   @override
@@ -122,7 +120,7 @@ class _AttachReportSectionState extends State<AttachReportSection> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 GestureDetector(
-                  onTap: widget.onPreview != null ? () => widget.onPreview!() : null,
+                  onTap: widget.onAttach != null ? () => widget.onAttach!() : null,
                   child: Container(
                     padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
                     child: Text(
@@ -130,7 +128,7 @@ class _AttachReportSectionState extends State<AttachReportSection> {
                       style: TextStyle(
                         fontFamily: 'Poppins',
                         fontSize: 14.sp,
-                        color: widget.onPreview != null
+                        color: widget.onAttach != null
                             ? const Color(0xFF013958)
                             : Colors.grey,
                         fontWeight: FontWeight.w600,

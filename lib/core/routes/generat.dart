@@ -7,18 +7,18 @@ import 'package:build_guard/feature/ChatProvider/models/chat_arguments.dart';
 import 'package:build_guard/feature/ChatProvider/presentation/screens/chat_screen.dart';
 import 'package:build_guard/feature/ChatProvider/presentation/screens/location_picker_screen.dart';
 import 'package:build_guard/feature/ChatProvider/presentation/widgets/camera_widget_setup.dart';
-import 'package:build_guard/feature/Profileprovider/presentation/screen/profile_provider_screen.dart';
-import 'package:build_guard/feature/RequestsProvider/presentation/view/screen/request_provider.dart';
+import 'package:build_guard/feature/service_provider_profile/presentation/screen/profile_service_screen.dart';
+import 'package:build_guard/feature/BookProvider/presentation/view/screen/bookin_provider.dart';
 import 'package:build_guard/feature/auth/SignUp/presentation/view/screen/sign_up_screen.dart';
 import 'package:build_guard/feature/auth/login/presentation/screen/log_In_screen.dart';
 import 'package:build_guard/feature/book_appointement/presentation/pages/book_appointment_page.dart';
-import 'package:build_guard/feature/citizenHome/presentation/screen/Maintenance_Tips.dart';
-import 'package:build_guard/feature/citizenHome/presentation/screen/citizen_Home.dart';
+import 'package:build_guard/feature/citizen_home/presentation/screen/Maintenance_Tips.dart';
+import 'package:build_guard/feature/citizen_home/presentation/screen/citizen_Home.dart';
 import 'package:build_guard/feature/governmentHome/presentation/screen/government_Home.dart';
-import 'package:build_guard/feature/profilecitizen/presentation/screen/Personal_details.dart';
-import 'package:build_guard/feature/profilecitizen/presentation/screen/SettingsScreen.dart';
-import 'package:build_guard/feature/providerHome/models/provider.dart';
-import 'package:build_guard/feature/providerHome/views/screens/provider_home_screen.dart';
+import 'package:build_guard/feature/citizen_profile/presentation/screen/Personal_details.dart';
+import 'package:build_guard/feature/citizen_profile/presentation/screen/SettingsScreen.dart';
+import 'package:build_guard/feature/service_provider_Home/models/service.dart';
+import 'package:build_guard/feature/service_provider_Home/views/screens/service_home_screen.dart';
 import 'package:build_guard/feature/reports/presentation/screen/report_screen.dart';
 import 'package:build_guard/feature/solution_problem/presentation/screen/diy_Repair_Steps.dart';
 import 'package:build_guard/feature/splash/presentation/screens/onbording_screen.dart';
@@ -79,7 +79,9 @@ Route generatedRoute(settings) {
         capturedImagePath: imagePath,
       ));
     case AppRoute.locationPickerScreen:
-      return _createRoute(const LocationPickerScreen());
+      final googleMapsApiKey = settings.arguments as String?;
+      const String apiKey = "AIzaSyByCpjcEQ7hxgWJZ7QFRO_2XPqkfEyVNk4";
+      return _createRoute(ReusableLocationPicker(googleMapsApiKey: googleMapsApiKey??apiKey));
 
     case AppRoute.repairGuideScreen:
       return _createRoute(RepairGuideScreen());

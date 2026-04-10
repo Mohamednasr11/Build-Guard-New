@@ -1,5 +1,5 @@
 import 'package:build_guard/feature/ChatProvider/presentation/widgets/custom_chat_app_bar.dart';
-import 'package:build_guard/feature/providerHome/models/provider.dart';
+import 'package:build_guard/feature/service_provider_Home/models/service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 

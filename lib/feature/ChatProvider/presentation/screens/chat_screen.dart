@@ -5,8 +5,9 @@ import 'package:build_guard/feature/ChatProvider/presentation/widgets/chat_heade
 import 'package:build_guard/feature/ChatProvider/presentation/widgets/chat_messages_list.dart';
 import 'package:build_guard/feature/ChatProvider/presentation/widgets/chat_sliver_app_bar.dart';
 import 'package:build_guard/feature/ChatProvider/presentation/widgets/message_input.dart';
-import 'package:build_guard/feature/providerHome/models/provider.dart';
+import 'package:build_guard/feature/service_provider_Home/models/service.dart';
 import 'package:flutter/material.dart';
+import '../../../../core/routes/route.dart';
 
 class ChatScreen extends StatefulWidget {
   final Provider provider;
@@ -20,6 +21,8 @@ class ChatScreen extends StatefulWidget {
 class _ChatScreenState extends State<ChatScreen> {
   final List<Message> _messages = [];
   final ScrollController _scrollController = ScrollController();
+
+  final String apiKeyGoogle = 'AIzaSyByCpjcEQ7hxgWJZ7QFRO_2XPqkfEyVNk4';
 
   @override
   void initState() {
@@ -52,12 +55,6 @@ class _ChatScreenState extends State<ChatScreen> {
           date: DateTime.now().subtract(const Duration(minutes: 42)),
           isSenderByMe: false,
         ),
-        Message.text(
-          id: '3',
-          messageText: 'Please follow the location in the booking details.',
-          date: DateTime.now().subtract(const Duration(minutes: 39)),
-          isSenderByMe: true,
-        ),
       ]);
     });
   }
@@ -79,10 +76,8 @@ class _ChatScreenState extends State<ChatScreen> {
     _scrollToBottom();
   }
 
-  // ✅ Send Image with Caption
   void _sendImageMessage(String imagePath, String? caption) {
     final messageText = caption?.isNotEmpty == true ? caption! : 'Photo';
-
     final newMessage = Message.image(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
       messageText: messageText,
@@ -90,19 +85,10 @@ class _ChatScreenState extends State<ChatScreen> {
       isSenderByMe: true,
       imageUrl: imagePath,
     );
-
-    setState(() {
-      _messages.add(newMessage);
-    });
-
+    setState(() => _messages.add(newMessage));
     _scrollToBottom();
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Image sent')),
-    );
   }
 
-  // ✅ Send Document
   void _sendDocumentMessage(String documentPath, String documentName) {
     final newMessage = Message.file(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
@@ -113,51 +99,58 @@ class _ChatScreenState extends State<ChatScreen> {
       fileUrl: documentPath,
       fileStatus: FileStatus.sent,
     );
-
-    setState(() {
-      _messages.add(newMessage);
-    });
-
+    setState(() => _messages.add(newMessage));
     _scrollToBottom();
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Document "$documentName" sent')),
-    );
   }
 
-  // ✅ Send Location
-  void _sendLocationMessage(double latitude, double longitude, String url,String city,String cityAr,String area,String areaAr,String country,String region,String placeUrl,String nameAr) {
-    final locationText = 'Location: $latitude, $longitude';
+  void _sendLocationMessage(
+      double latitude,
+      double longitude,
+      String staticImageUrl,
+      String address,
+      ) {
+    final String googleMapsUrl = "https://www.google.com/maps/search/?api=1&query=$latitude,$longitude";
 
-    // You can create a custom Message.location() or use text with URL
     final newMessage = Message.location(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
-      messageText: locationText,
+      messageText: address,
       date: DateTime.now(),
       isSenderByMe: true,
-      mapUrl: url,
       latitude: latitude,
       longitude: longitude,
-      city: city,
-      cityAr: cityAr,
-      area: area,
-      areaAr: areaAr,
-      country: country,
-      region: region,
-      placeUrl: placeUrl,
-      nameAr: nameAr,
-      // If your Message model supports location, use it here
-      // locationUrl: url,
+      mapUrl: staticImageUrl,
+      placeUrl: googleMapsUrl,
+      city: address,
+      cityAr: "", area: "", areaAr: "", country: "", region: "", nameAr: "",
     );
 
-    setState(() {
-      _messages.add(newMessage);
-    });
 
+    setState(() => _messages.add(newMessage));
     _scrollToBottom();
+  }
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Location sent')),
+  void _showAttachmentOptions() {
+    AttachmentModal.show(
+      context,
+      onImageSelected: (imagePath, caption) => _sendImageMessage(imagePath, caption),
+      onDocumentSelected: (documentPath, documentName) => _sendDocumentMessage(documentPath, documentName),
+      onLocationSelected: (lat, lng, url, city, cityAr, area, areaAr, country, region, pUrl, nAr) async {
+
+        final result = await Navigator.pushNamed(
+          context,
+          AppRoute.locationPickerScreen,
+          arguments: apiKeyGoogle,
+        ) as Map<String, dynamic>?;
+
+        if (result != null && mounted) {
+          _sendLocationMessage(
+            result['latitude'],
+            result['longitude'],
+            result['url'],
+            result['address'],
+          );
+        }
+      },
     );
   }
 
@@ -173,26 +166,6 @@ class _ChatScreenState extends State<ChatScreen> {
     });
   }
 
-  void _showAttachmentOptions() {
-    AttachmentModal.show(
-      context,
-      // ✅ Image Selected (from Camera or Gallery)
-      onImageSelected: (imagePath, caption) {
-        _sendImageMessage(imagePath, caption);
-      },
-
-      // ✅ Document Selected
-      onDocumentSelected: (documentPath, documentName) {
-        _sendDocumentMessage(documentPath, documentName);
-      },
-
-      // ✅ Location Selected
-      onLocationSelected: (latitude, longitude, url,city,cityAr,area,areaAr,country,region,placeUrl,nameAr) {
-        _sendLocationMessage(latitude, longitude, url,city,cityAr,area,areaAr,country,region,placeUrl,nameAr);
-      },
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -204,18 +177,12 @@ class _ChatScreenState extends State<ChatScreen> {
               controller: _scrollController,
               physics: const BouncingScrollPhysics(),
               slivers: [
-                // App Bar
                 ChatSliverAppBar(provider: widget.provider),
-
-                // Date & Privacy Notice
                 const ChatHeader(),
-
-                // Messages List
                 ChatMessagesList(messages: _messages),
               ],
             ),
           ),
-
           MessageInputWidget(
             onSendMessage: _sendMessage,
             onAttachmentPressed: _showAttachmentOptions,

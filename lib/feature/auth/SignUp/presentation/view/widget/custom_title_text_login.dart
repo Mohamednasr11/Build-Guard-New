@@ -4,10 +4,12 @@ class CustomTitleTextFiledLogin extends StatelessWidget {
   const CustomTitleTextFiledLogin({
     super.key,
     this.imagePath,
+    this.controller,
     required this.title,
   });
   final String? imagePath;
   final String title;
+  final TextEditingController? controller;
 
   @override
   Widget build(BuildContext context) {
