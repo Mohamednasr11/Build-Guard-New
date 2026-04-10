@@ -113,12 +113,14 @@ class _BookAppointmentView extends StatelessWidget {
                                     ),
                                   )
                                   as Map<String, dynamic>?;
+
                           if (result != null && context.mounted) {
                             print('📥 Received Report: $result');
 
                             final reportPath = result['path'] as String;
                             final reportName = result['name'] as String;
                             final fileSize = result['size'] as String?;
+
                             context
                                 .read<BookAppointmentCubit>()
                                 .updateReportPath(
@@ -126,6 +128,15 @@ class _BookAppointmentView extends StatelessWidget {
                                   name: reportName,
                                   size: fileSize,
                                 );
+
+                            context
+                                .read<BookAppointmentCubit>()
+                                .updateReportPath(
+                                  path: reportPath,
+                                  name: reportName,
+                                  size: fileSize,
+                                );
+
                             if (onDocumentSelected != null) {
                               onDocumentSelected!(reportPath, reportName);
                             }
