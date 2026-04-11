@@ -13,7 +13,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'core/di/service_locator.dart';
 
 void main() async {
-  // التأكد من تهيئة الإضافات قبل تشغيل التطبيق
   WidgetsFlutterBinding.ensureInitialized();
   await EasyLocalization.ensureInitialized();
   final prefs = await SharedPreferences.getInstance();
@@ -38,7 +37,6 @@ class BuildGuard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // مراقبة حالة الثيم من الـ Provider
     final themeProvider = Provider.of<ThemeProvider>(context);
 
     return MultiBlocProvider(
