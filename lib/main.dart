@@ -10,6 +10,7 @@ import 'package:provider/provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'build_gaurd.dart';
 import 'core/di/service_locator.dart';
 
 void main() async {
@@ -32,64 +33,4 @@ void main() async {
   );
 }
 
-class BuildGuard extends StatelessWidget {
-  const BuildGuard({super.key});
 
-  @override
-  Widget build(BuildContext context) {
-    final themeProvider = Provider.of<ThemeProvider>(context);
-
-    return MultiBlocProvider(
-      providers: [
-        BlocProvider(create: (context) => SearchBloc()),
-        BlocProvider(create: (context) => BookingRoleCubit()..loadBookings()),
-      ],
-      child: ScreenUtilInit(
-        designSize: const Size(375, 812),
-        minTextAdapt: true,
-        splitScreenMode: true,
-        builder: (context, child) {
-          return MaterialApp(
-            // إعدادات اللغة (Localization)
-            localizationsDelegates: context.localizationDelegates,
-            supportedLocales: context.supportedLocales,
-            locale: context.locale,
-
-            debugShowCheckedModeBanner: false,
-
-            // إعدادات الثيم (Light & Dark)
-            themeMode: themeProvider.isDarkMode
-                ? ThemeMode.dark
-                : ThemeMode.light,
-
-            // الثيم الفاتح
-            theme: ThemeData(
-              useMaterial3: true,
-              brightness: Brightness.light,
-              colorSchemeSeed: const Color(0xFF003D5B),
-              scaffoldBackgroundColor: const Color(0xFFF2F2F2),
-              appBarTheme: const AppBarTheme(
-                backgroundColor: Colors.transparent,
-                elevation: 0,
-                centerTitle: true,
-              ),
-            ),
-
-            // الثيم الداكن
-            darkTheme: ThemeData(
-              useMaterial3: true,
-              brightness: Brightness.dark,
-              colorSchemeSeed: const Color(0xFF003D5B),
-              scaffoldBackgroundColor: const Color(
-                0xFF121212,
-              ), // لون خلفية داكن مريح
-            ),
-
-            onGenerateRoute: generatedRoute,
-            initialRoute: AppRoute.SplashScreen,
-          );
-        },
-      ),
-    );
-  }
-}
