@@ -8,7 +8,7 @@ import 'package:build_guard/feature/ChatProvider/models/chat_arguments.dart';
 import 'package:build_guard/feature/ChatProvider/presentation/screens/chat_screen.dart';
 import 'package:build_guard/feature/ChatProvider/presentation/screens/location_picker_screen.dart';
 import 'package:build_guard/feature/ChatProvider/presentation/widgets/camera_widget_setup.dart';
-import 'package:build_guard/feature/government/presentation/screen/government_Home.dart';
+import 'package:build_guard/feature/government/presentation/screen/government_Home.dart'; // ✅ keep
 import 'package:build_guard/feature/provider/home/presentation/screen/home_provider.dart';
 import 'package:build_guard/feature/service_provider_profile/presentation/screen/profile_service_screen.dart';
 import 'package:build_guard/feature/auth/SignUp/presentation/view/screen/sign_up_screen.dart';
@@ -25,9 +25,6 @@ import 'package:build_guard/feature/solution_problem/presentation/screen/diy_Rep
 import 'package:build_guard/feature/splash/presentation/screens/onbording_screen.dart';
 import 'package:build_guard/feature/splash/presentation/screens/splash.dart';
 import 'package:flutter/material.dart';
-
-import '../../feature/BookProvider/presentation/view/screen/bookin_provider.dart';
-
 
 _createRoute(Widget page) {
   return MaterialPageRoute(builder: (context) => page);
@@ -72,29 +69,26 @@ Route generatedRoute(RouteSettings settings) {
       );
     case AppRoute.viewFullReportSolution:
       final imagePath = settings.arguments as String?;
-      return _createRoute(ViewfullreportSolution(
-        capturedImagePath: imagePath,
-      ));
+      return _createRoute(ViewfullreportSolution(capturedImagePath: imagePath));
     case AppRoute.locationPickerScreen:
       final googleMapsApiKey = settings.arguments as String?;
       const String apiKey = "AIzaSyByCpjcEQ7hxgWJZ7QFRO_2XPqkfEyVNk4";
-      return _createRoute(ReusableLocationPicker(googleMapsApiKey: googleMapsApiKey ?? apiKey));
-
+      return _createRoute(
+        ReusableLocationPicker(googleMapsApiKey: googleMapsApiKey ?? apiKey),
+      );
     case AppRoute.repairGuideScreen:
       return _createRoute(RepairGuideScreen());
     case AppRoute.bookProvider:
       final provider = settings.arguments as Provider?;
       return _createRoute(BookProviderScreen(provider: provider));
     case AppRoute.settingsScreen:
-      return _createRoute( SettingsScreen());
+      return _createRoute(SettingsScreen());
     case AppRoute.personalDetails:
       return _createRoute(const PersonalDetails());
-
-    case AppRoute.myBooKingProvider:
+    case AppRoute.myBooKingProvider: // ✅ تأكد إن الاسم ده موجود في route.dart
       return _createRoute(const MyBooKingProvider());
     case AppRoute.homeProvider:
       return _createRoute(const HomeProvider());
-
     default:
       return _createRoute(
         const Scaffold(body: Center(child: Text('No Route Found'))),
