@@ -25,4 +25,5 @@ class AppRoute {
   static const String settingsScreen = "SettingsScreen";
   static const String personalDetails = "PersonalDetails";
   static const String HomeProvider = "HomeProvider";
+  static const String MyBooKingProvider = "MyBooKingProvider";
 }

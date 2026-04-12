@@ -3,10 +3,12 @@ import 'package:build_guard/feature/AiAnalysis/presentation/screen/analysis_resu
 import 'package:build_guard/feature/AiAnalysis/presentation/screen/home_ai_analysis.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/screen/progress_image_prossing.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/screen/view_Full_Report_Solution.dart';
+import 'package:build_guard/feature/BookProvider/presentation/view/screen/bookin_provider.dart';
 import 'package:build_guard/feature/ChatProvider/models/chat_arguments.dart';
 import 'package:build_guard/feature/ChatProvider/presentation/screens/chat_screen.dart';
 import 'package:build_guard/feature/ChatProvider/presentation/screens/location_picker_screen.dart';
 import 'package:build_guard/feature/ChatProvider/presentation/widgets/camera_widget_setup.dart';
+import 'package:build_guard/feature/government/presentation/screen/government_Home.dart';
 import 'package:build_guard/feature/provider/home/presentation/screen/home_provider.dart';
 import 'package:build_guard/feature/service_provider_profile/presentation/screen/profile_service_screen.dart';
 import 'package:build_guard/feature/BookProvider/presentation/view/screen/bookin_provider.dart';
@@ -15,7 +17,6 @@ import 'package:build_guard/feature/auth/login/presentation/screen/log_In_screen
 import 'package:build_guard/feature/book_appointement/presentation/pages/book_appointment_page.dart';
 import 'package:build_guard/feature/citizen_home/presentation/screen/Maintenance_Tips.dart';
 import 'package:build_guard/feature/citizen_home/presentation/screen/citizen_Home.dart';
-import 'package:build_guard/feature/governmentHome/presentation/screen/government_Home.dart';
 import 'package:build_guard/feature/citizen_profile/presentation/screen/Personal_details.dart';
 import 'package:build_guard/feature/citizen_profile/presentation/screen/SettingsScreen.dart';
 import 'package:build_guard/feature/service_provider_Home/models/service.dart';
@@ -93,7 +94,8 @@ Route generatedRoute(settings) {
       return _createRoute(SettingsScreen());
     case AppRoute.personalDetails:
       return _createRoute(PersonalDetails());
-    case AppRoute.MyRequestsScreen:
+
+    case AppRoute.MyBooKingProvider:
       return _createRoute(MyBooKingProvider());
     case AppRoute.HomeProvider:
       return _createRoute(HomeProvider());
