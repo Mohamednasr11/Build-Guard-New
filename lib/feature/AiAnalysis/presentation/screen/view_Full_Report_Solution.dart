@@ -22,7 +22,7 @@ class _ViewfullreportSolutionState extends State<ViewfullreportSolution> {
     dataModel = AnalysisResultModel(
       riskScore: 90,
       id: DateTime.now().millisecondsSinceEpoch.toString(),
-      imagePath: widget.capturedImagePath, // ✅ إضافة الـ imagePath
+      imagePath: widget.capturedImagePath,
     );
   }
 

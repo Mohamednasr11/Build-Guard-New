@@ -52,6 +52,7 @@ class BookAppointmentCubit extends Cubit<BookAppointmentState> {
   }
 
 
+
   void setLocation({
     required double latitude,
     required double longitude,

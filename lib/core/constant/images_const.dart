@@ -45,4 +45,6 @@ class AppIcons {
   static const String indicator="assets/icon/Indicator.svg";
   static const String docAttach="assets/icon/doc_attach.svg";
   static const String editDots="assets/icon/menu-dots.svg";
+  static const String unSelectedReport="assets/icon/select_the_report_checkbox.svg";
+  static const String selectedReport="assets/icon/selected_report.svg";
 }

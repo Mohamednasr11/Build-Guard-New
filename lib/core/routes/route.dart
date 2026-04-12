@@ -1,5 +1,5 @@
 class AppRoute {
-  static const String SplashScreen = 'SplashScreen';
+  static const String splashScreen = 'SplashScreen';
   static const String onboarding = 'OnboardingScreen';
   static const String signUp = 'SignUpScreen';
   static const String logInScreen = 'LogInScreen';
@@ -7,7 +7,7 @@ class AppRoute {
   static const String providerHomeScreen = 'ProviderHomeScreen';
   static const String profileProviderHome = 'ProfileProviderScreen';
   static const String governmentHome = 'GovernmentHomeScreen';
-  static const String MyRequestsScreen = "MyRequestsScreen";
+  static const String myRequestsScreen = "MyRequestsScreen";
   static const String aiAnalysis = "AiAnalysisScreen";
   static const String bookProvider = "BookProviderScreen";
   static const String profilePageCitizen = "ProfilePageCitizen";

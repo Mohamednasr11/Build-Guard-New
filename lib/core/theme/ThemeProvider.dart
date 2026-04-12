@@ -9,13 +9,14 @@ class ThemeProvider with ChangeNotifier {
     _loadTheme();
   }
 
-  toggleTheme(bool value) async {
+  Future<void> toggleTheme(bool value) async {
     _isDarkMode = value;
     final prefs = await SharedPreferences.getInstance();
-    prefs.setBool('isDarkMode', value);
+    await prefs.setBool('isDarkMode', value);
     notifyListeners();
   }
-  _loadTheme() async {
+
+  Future<void> _loadTheme() async {
     final prefs = await SharedPreferences.getInstance();
     _isDarkMode = prefs.getBool('isDarkMode') ?? false;
     notifyListeners();

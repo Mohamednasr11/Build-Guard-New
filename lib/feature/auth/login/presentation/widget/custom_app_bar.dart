@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 
 class LogInCustomAppBar extends StatelessWidget {
   const LogInCustomAppBar({super.key, required this.title});

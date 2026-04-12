@@ -20,22 +20,16 @@ class AnalysisResultModel {
     DateTime? createdAt,
   }) : createdAt = createdAt ?? DateTime.now();
 
-  // ==========================================
-  // 👇 الكود الجديد اللي لازم تضيفه للحفظ والاسترجاع 👇
-  // ==========================================
-
-  // تحويل الموديل لـ Map عشان نقدر نحفظه في الـ Local Storage
   Map<String, dynamic> toJson() {
     return {
       'id': id,
-      'createdAt': createdAt.toIso8601String(), // حفظ التاريخ كنص
+      'createdAt': createdAt.toIso8601String(),
       'riskScore': riskScore,
       'imagePath': imagePath,
       'name': name,
     };
   }
 
-  // استرجاع الموديل من الـ Local Storage
   factory AnalysisResultModel.fromJson(Map<String, dynamic> json) {
     return AnalysisResultModel(
       id: json['id'],
@@ -45,7 +39,6 @@ class AnalysisResultModel {
       name: json['name'],
     );
   }
-  // ==========================================
 
   RiskLevel get level {
     if (riskScore >= 84) return RiskLevel.critical;

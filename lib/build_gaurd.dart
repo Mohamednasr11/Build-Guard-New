@@ -2,13 +2,14 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
 
 import 'core/routes/generat.dart';
 import 'core/routes/route.dart';
-import 'core/theme/ThemeProvider.dart';
+import 'core/theme/theme_provider.dart';
 import 'feature/booking_role/presentation/cubit/booking_role_cubit.dart';
 import 'feature/service_provider_Home/bloc/search_bloc.dart';
-import 'feature/service_provider_Home/models/service.dart';
+
 class BuildGuard extends StatelessWidget {
   const BuildGuard({super.key});
 
@@ -30,7 +31,6 @@ class BuildGuard extends StatelessWidget {
             localizationsDelegates: context.localizationDelegates,
             supportedLocales: context.supportedLocales,
             locale: context.locale,
-
             debugShowCheckedModeBanner: false,
 
             themeMode: themeProvider.isDarkMode
@@ -53,13 +53,11 @@ class BuildGuard extends StatelessWidget {
               useMaterial3: true,
               brightness: Brightness.dark,
               colorSchemeSeed: const Color(0xFF003D5B),
-              scaffoldBackgroundColor: const Color(
-                0xFF121212,
-              ), // لون خلفية داكن مريح
+              scaffoldBackgroundColor: const Color(0xFF121212),
             ),
 
             onGenerateRoute: generatedRoute,
-            initialRoute: AppRoute.SplashScreen,
+            initialRoute: AppRoute.splashScreen,
           );
         },
       ),
