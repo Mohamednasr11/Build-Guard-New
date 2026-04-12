@@ -1,8 +1,6 @@
-import 'package:build_guard/core/constant/images_const.dart';
 import 'package:build_guard/feature/AiAnalysis/data/model/AnalysisResultModel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
 
 class StatusReportWidget extends StatelessWidget {
   final AnalysisResultModel report;

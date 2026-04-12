@@ -1,8 +1,6 @@
-import 'dart:ui';
 import 'package:build_guard/core/constant/color_const.dart';
 import 'package:flutter/material.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
-import 'package:build_guard/core/routes/generat.dart';
 
 class RepairGuideScreen extends StatefulWidget {
   const RepairGuideScreen({super.key});

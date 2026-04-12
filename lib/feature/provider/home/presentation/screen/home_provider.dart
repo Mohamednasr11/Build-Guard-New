@@ -9,7 +9,6 @@ import 'package:build_guard/feature/service_provider_profile/presentation/screen
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:image_picker/image_picker.dart';
 
 class HomeProvider extends StatefulWidget {
   const HomeProvider({super.key});

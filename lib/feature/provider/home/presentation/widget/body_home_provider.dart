@@ -1,8 +1,6 @@
-import 'package:build_guard/feature/citizen_home/presentation/widget/custom_uP_page.dart';
 import 'package:build_guard/feature/citizen_home/presentation/widget/welcome_Bar.dart';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 
 class BodyHomeProvider extends StatelessWidget {
   const BodyHomeProvider({super.key});

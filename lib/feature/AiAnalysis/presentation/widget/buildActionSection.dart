@@ -56,7 +56,7 @@ class _BuildactionsectionState extends State<Buildactionsection> {
             setState(() => selectedIndex = 1);
             if (widget.onReportPressed != null) widget.onReportPressed!();
 
-            Navigator.pushNamed(context, AppRoute.viewfullreportSolution,arguments: widget.imagePath);
+            Navigator.pushNamed(context, AppRoute.viewFullReportSolution,arguments: widget.imagePath);
           },
         ),
 

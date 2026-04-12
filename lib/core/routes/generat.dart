@@ -26,6 +26,9 @@ import 'package:build_guard/feature/splash/presentation/screens/onbording_screen
 import 'package:build_guard/feature/splash/presentation/screens/splash.dart';
 import 'package:flutter/material.dart';
 
+import '../../feature/BookProvider/presentation/view/screen/bookin_provider.dart';
+
+
 _createRoute(Widget page) {
   return MaterialPageRoute(builder: (context) => page);
 }
@@ -67,7 +70,7 @@ Route generatedRoute(RouteSettings settings) {
       return _createRoute(
         ProgressImageProcessing(capturedImagePath: capturedPath),
       );
-    case AppRoute.viewfullreportSolution:
+    case AppRoute.viewFullReportSolution:
       final imagePath = settings.arguments as String?;
       return _createRoute(ViewfullreportSolution(
         capturedImagePath: imagePath,
@@ -87,12 +90,10 @@ Route generatedRoute(RouteSettings settings) {
     case AppRoute.personalDetails:
       return _createRoute(const PersonalDetails());
 
-    case AppRoute.MyBooKingProvider:
+    case AppRoute.myBooKingProvider:
       return _createRoute(const MyBooKingProvider());
-    case AppRoute.HomeProvider:
+    case AppRoute.homeProvider:
       return _createRoute(const HomeProvider());
-    case AppRoute.myRequestsScreen:
-      return _createRoute(const MyBooKingProvider());
 
     default:
       return _createRoute(
