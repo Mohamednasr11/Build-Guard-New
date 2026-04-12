@@ -85,7 +85,7 @@ Route generatedRoute(RouteSettings settings) {
       return _createRoute(SettingsScreen());
     case AppRoute.personalDetails:
       return _createRoute(const PersonalDetails());
-    case AppRoute.myBooKingProvider: // ✅ تأكد إن الاسم ده موجود في route.dart
+    case AppRoute.myBooKingProvider:
       return _createRoute(const MyBooKingProvider());
     case AppRoute.homeProvider:
       return _createRoute(const HomeProvider());
