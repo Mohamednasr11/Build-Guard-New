@@ -60,8 +60,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 },
               ),
             ),
-
-            // منطقة الأزرار (Skip & Next)
             Padding(
               padding: const EdgeInsets.fromLTRB(25, 0, 25, 30),
               child: Row(
@@ -69,8 +67,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 children: [
                   TextButton(
                     onPressed: () {
-                      Navigator.pushNamed(context, AppRoute.homeProvider);
-                    }, // Navigate to Login/Signup
+                      Navigator.pushNamed(context, AppRoute.citizenHome);
+                    },
                     child: const Text(
                       "Skip",
                       style: TextStyle(
