@@ -6,27 +6,29 @@ import 'package:flutter_svg/svg.dart';
 import '../../../../core/storage/secure_storage_service.dart';
 
 class WelcomeBar extends StatefulWidget {
-  const WelcomeBar({super.key});
-
+  const WelcomeBar({super.key, required this.color});
+  final Color color;
   @override
   State<WelcomeBar> createState() => _WelcomeBarState();
 }
 
 class _WelcomeBarState extends State<WelcomeBar> {
-  String fullName='...';
+  String fullName = '...';
   @override
   void initState() {
     super.initState();
     _loadUsername();
   }
- Future <void> _loadUsername() async {
-    final savedName=await SecureStorageService.getFullName();
-    if(mounted){
+
+  Future<void> _loadUsername() async {
+    final savedName = await SecureStorageService.getFullName();
+    if (mounted) {
       setState(() {
-        fullName=savedName??'Guest';
+        fullName = savedName ?? 'Guest';
       });
     }
   }
+
   @override
   Widget build(BuildContext context) {
     double screenWidth = MediaQuery.of(context).size.width;
@@ -39,7 +41,7 @@ class _WelcomeBarState extends State<WelcomeBar> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-             Flexible(
+            Flexible(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -48,7 +50,7 @@ class _WelcomeBarState extends State<WelcomeBar> {
                     'Welcome back,',
                     style: TextStyle(
                       fontSize: 16,
-                      color: Colors.white,
+                      color: widget.color,
                       fontFamily: 'Poppins',
 
                       fontWeight: FontWeight.w400,
@@ -60,7 +62,7 @@ class _WelcomeBarState extends State<WelcomeBar> {
                     style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w700,
-                      color: Colors.white,
+                      color: widget.color,
                       fontFamily: 'Poppins',
                     ),
                     maxLines: 1,

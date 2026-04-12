@@ -11,8 +11,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'booking_detail_screen.dart';
 
-class MyRequestsScreen extends StatelessWidget {
-  const MyRequestsScreen({super.key});
+class MyBooKingProvider extends StatelessWidget {
+  const MyBooKingProvider({super.key});
 
   @override
   Widget build(BuildContext context) {

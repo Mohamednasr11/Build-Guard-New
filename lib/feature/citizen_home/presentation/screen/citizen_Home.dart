@@ -30,8 +30,9 @@ class _CitizenHomeState extends State<CitizenHome> {
       const ProviderHomeScreen(), // 1
       AiAnalysis(
         key: ValueKey(_capturedImagePath),
-          imagePath: _capturedImagePath ?? ""), // 2 (حجزناه للكاميرا)
-      MyRequestsScreen(), // 3,
+        imagePath: _capturedImagePath ?? "",
+      ), // 2 (حجزناه للكاميرا)
+      const MyBooKingProvider(), // 3,
       const ProfilePageCitizen(), // 4
     ];
   }

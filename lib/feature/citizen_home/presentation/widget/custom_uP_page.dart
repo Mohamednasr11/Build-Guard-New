@@ -34,7 +34,7 @@ class CustomUPBage extends StatelessWidget {
 
             const Padding(
               padding: EdgeInsets.only(bottom: 0, top: 10, left: 16, right: 16),
-              child: WelcomeBar(),
+              child: WelcomeBar(color: Colors.white),
             ),
 
             Transform.translate(

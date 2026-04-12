@@ -7,6 +7,7 @@ import 'package:build_guard/feature/ChatProvider/models/chat_arguments.dart';
 import 'package:build_guard/feature/ChatProvider/presentation/screens/chat_screen.dart';
 import 'package:build_guard/feature/ChatProvider/presentation/screens/location_picker_screen.dart';
 import 'package:build_guard/feature/ChatProvider/presentation/widgets/camera_widget_setup.dart';
+import 'package:build_guard/feature/provider/home/presentation/screen/home_provider.dart';
 import 'package:build_guard/feature/service_provider_profile/presentation/screen/profile_service_screen.dart';
 import 'package:build_guard/feature/BookProvider/presentation/view/screen/bookin_provider.dart';
 import 'package:build_guard/feature/auth/SignUp/presentation/view/screen/sign_up_screen.dart';
@@ -74,14 +75,14 @@ Route generatedRoute(settings) {
         ProgressImageProcessing(capturedImagePath: capturedPath),
       );
     case AppRoute.viewfullreportSolution:
-      final imagePath=settings.arguments as String?;
-      return _createRoute(ViewfullreportSolution(
-        capturedImagePath: imagePath,
-      ));
+      final imagePath = settings.arguments as String?;
+      return _createRoute(ViewfullreportSolution(capturedImagePath: imagePath));
     case AppRoute.locationPickerScreen:
       final googleMapsApiKey = settings.arguments as String?;
       const String apiKey = "AIzaSyByCpjcEQ7hxgWJZ7QFRO_2XPqkfEyVNk4";
-      return _createRoute(ReusableLocationPicker(googleMapsApiKey: googleMapsApiKey??apiKey));
+      return _createRoute(
+        ReusableLocationPicker(googleMapsApiKey: googleMapsApiKey ?? apiKey),
+      );
 
     case AppRoute.repairGuideScreen:
       return _createRoute(RepairGuideScreen());
@@ -93,7 +94,9 @@ Route generatedRoute(settings) {
     case AppRoute.personalDetails:
       return _createRoute(PersonalDetails());
     case AppRoute.MyRequestsScreen:
-      return _createRoute(MyRequestsScreen());
+      return _createRoute(MyBooKingProvider());
+    case AppRoute.HomeProvider:
+      return _createRoute(HomeProvider());
 
     default:
       return _createRoute(

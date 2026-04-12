@@ -69,7 +69,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 children: [
                   TextButton(
                     onPressed: () {
-                      Navigator.pushNamed(context, AppRoute.citizenHome);
+                      Navigator.pushNamed(context, AppRoute.HomeProvider);
                     }, // Navigate to Login/Signup
                     child: const Text(
                       "Skip",
