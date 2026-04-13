@@ -33,6 +33,18 @@ class _CustomBodySingUpState extends State<CustomBodySingUp> {
     super.dispose();
   }
 
+  UserRole _mapStringToUserRole(String? role) {
+    switch (role) {
+      case 'Service Provider':
+        return UserRole.provider;
+      case 'Government Entity':
+        return UserRole.government;
+      case 'Citizen':
+      default:
+        return UserRole.user;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
@@ -40,15 +52,15 @@ class _CustomBodySingUpState extends State<CustomBodySingUp> {
       child: BlocConsumer<SignUpCubit, SignUpState>(
         listener: (context, state) {
           if (state is SignUpSuccess) {
-            _navigateByRole(context, selectedRole);
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Account created successfully!')),
+              const SnackBar(content: Text('Account created successfully! Please log in.')),
             );
-            Navigator.pushNamed(context, AppRoute.logInScreen);
+            // Navigate to Login screen as per user's flow
+            Navigator.pushReplacementNamed(context, AppRoute.logInScreen);
           } else if (state is SignUpFailure) {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(SnackBar(content: Text(state.errorMessage)));
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(state.errorMessage)),
+            );
           }
         },
         builder: (context, state) {
@@ -61,21 +73,20 @@ class _CustomBodySingUpState extends State<CustomBodySingUp> {
                   passwordController: _passwordController,
                   fullNameController: _fullNameController,
                 ),
-                SizedBox(height: 24),
+                const SizedBox(height: 24),
                 CustomTitleTextFiledLogin(
                   imagePath: "assets/images/selectRole.png",
                   title: "Select your role",
                 ),
-                SizedBox(height: 5),
-
+                const SizedBox(height: 5),
                 CustomInputRoleSelection(
                   onSaved: (value) {
                     selectedRole = value;
                   },
                 ),
-                SizedBox(height: 24),
-                CustomTextSingUp(),
-                SizedBox(height: 16),
+                const SizedBox(height: 24),
+                const CustomTextSingUp(),
+                const SizedBox(height: 16),
                 if (state is SignUpLoading)
                   const CircularProgressIndicator()
                 else
@@ -84,50 +95,31 @@ class _CustomBodySingUpState extends State<CustomBodySingUp> {
                     onTap: () {
                       if (_formKey.currentState!.validate()) {
                         _formKey.currentState!.save();
+                        final mappedRole = _mapStringToUserRole(selectedRole);
+                        debugPrint('--- [CustomBodySingUp] selectedRole string: $selectedRole, mappedRole enum: $mappedRole ---');
                         SignUpCubit.get(context).signUp(
                           fullName: _fullNameController.text.trim(),
                           email: _emailController.text.trim(),
                           password: _passwordController.text.trim(),
+                          selectedRole: mappedRole,
                         );
                       }
                     },
                   ),
-                SizedBox(height: 80),
+                const SizedBox(height: 80),
                 CustomTextLogin(
                   title: "You have an account? ",
                   title2: "Log in",
-
                   onTap: () {
                     Navigator.pushNamed(context, AppRoute.logInScreen);
                   },
                 ),
-                SizedBox(height: 24),
+                const SizedBox(height: 24),
               ],
             ),
           );
         },
       ),
     );
-  }
-}
-
-void _navigateByRole(BuildContext context, String? selectedRole) {
-  if (selectedRole == null) return;
-
-  switch (selectedRole) {
-    case 'Citizen':
-      Navigator.pushReplacementNamed(context, AppRoute.citizenHome);
-      break;
-
-    case 'Service Provider':
-      Navigator.pushReplacementNamed(context, AppRoute.providerHomeScreen);
-      break;
-
-    case 'Government Entity':
-      Navigator.pushReplacementNamed(context, AppRoute.governmentHome);
-      break;
-
-    default:
-      return;
   }
 }

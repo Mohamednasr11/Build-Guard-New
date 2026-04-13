@@ -36,7 +36,15 @@ class _CustomBodyLogInState extends State<CustomBodyLogIn> {
       child: BlocConsumer<LoginCubit, LoginState>(
         listener: (context, state) {
           if (state is LoginSuccess) {
-            Navigator.pushReplacementNamed(context, AppRoute.citizenHome);
+            final role = state.authResponse.role;
+            debugPrint('--- [CustomBodyLogIn] Navigating with role: $role ---');
+            if (role == 1) {
+              Navigator.pushReplacementNamed(context, AppRoute.providerHomeScreen);
+            } else if (role == 2) {
+              Navigator.pushReplacementNamed(context, AppRoute.governmentHome);
+            } else {
+              Navigator.pushReplacementNamed(context, AppRoute.citizenHome);
+            }
           } else if (state is LoginFailure) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(content: Text(state.message)),

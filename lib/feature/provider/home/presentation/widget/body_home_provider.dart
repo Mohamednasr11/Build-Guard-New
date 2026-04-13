@@ -11,7 +11,7 @@ class BodyHomeProvider extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 24),
       child: Column(
         children: [
-          WelcomeBar(color: Colors.black), // استخدم اللون الأسود هنا
+          WelcomeBar(color: Colors.black),
 
           SizedBox(height: MediaQuery.of(context).padding.bottom + 30),
         ],
