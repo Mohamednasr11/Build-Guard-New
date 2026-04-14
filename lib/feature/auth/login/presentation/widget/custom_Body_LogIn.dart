@@ -39,7 +39,7 @@ class _CustomBodyLogInState extends State<CustomBodyLogIn> {
             final role = state.authResponse.role;
             debugPrint('--- [CustomBodyLogIn] Navigating with role: $role ---');
             if (role == 1) {
-              Navigator.pushReplacementNamed(context, AppRoute.providerHomeScreen);
+              Navigator.pushReplacementNamed(context, AppRoute.HomeProvider);
             } else if (role == 2) {
               Navigator.pushReplacementNamed(context, AppRoute.governmentHome);
             } else {
