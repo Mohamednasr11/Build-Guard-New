@@ -1,10 +1,16 @@
+import 'package:build_guard/core/constant/color_const.dart';
 import 'package:flutter/material.dart';
 
-class ProjectProvider extends StatelessWidget {
-  const ProjectProvider({super.key});
+class Project extends StatelessWidget {
+  const Project({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(body: Center(child: Text("Project")));
+    return Scaffold(
+      backgroundColor: AppColors.backgroundColor,
+      body: SafeArea(
+        child: Column(children: const [SizedBox(), Text("Request")]),
+      ),
+    );
   }
 }

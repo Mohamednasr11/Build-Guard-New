@@ -9,7 +9,12 @@ import 'package:build_guard/feature/ChatProvider/presentation/screens/chat_scree
 import 'package:build_guard/feature/ChatProvider/presentation/screens/location_picker_screen.dart';
 import 'package:build_guard/feature/ChatProvider/presentation/widgets/camera_widget_setup.dart';
 import 'package:build_guard/feature/government/presentation/screen/government_Home.dart';
+import 'package:build_guard/feature/provider/Schedule/presentation/screen/schedule.dart';
+import 'package:build_guard/feature/provider/SubscriptionStatus/presentation/screen/CheckoutScreen.dart';
+import 'package:build_guard/feature/provider/SubscriptionStatus/presentation/screen/SubscriptionPlansScreen.dart';
+import 'package:build_guard/feature/provider/SubscriptionStatus/presentation/screen/SuccessScreen.dart';
 import 'package:build_guard/feature/provider/home/presentation/screen/home_provider.dart';
+import 'package:build_guard/feature/provider/home/presentation/widget/body_home_provider.dart';
 import 'package:build_guard/feature/service_provider_profile/presentation/screen/profile_service_screen.dart';
 import 'package:build_guard/feature/BookProvider/presentation/view/screen/bookin_provider.dart';
 import 'package:build_guard/feature/auth/SignUp/presentation/view/screen/sign_up_screen.dart';
@@ -99,7 +104,16 @@ Route generatedRoute(settings) {
       return _createRoute(MyBooKingProvider());
     case AppRoute.HomeProvider:
       return _createRoute(HomeProvider());
-
+    case AppRoute.SubscriptionStatus:
+      return _createRoute(SubscriptionPlansScreen());
+    case AppRoute.CheckoutScreen:
+      return _createRoute(CheckoutScreen());
+    case AppRoute.SuccessScreen:
+      return _createRoute(SuccessScreen());
+    case AppRoute.Schedule:
+      return _createRoute(Schedule());
+    case AppRoute.BodyHomeProvider:
+      return _createRoute(BodyHomeProvider());
     default:
       return _createRoute(
         const Scaffold(body: Center(child: Text('No Route Found'))),

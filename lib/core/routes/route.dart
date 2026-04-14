@@ -26,4 +26,9 @@ class AppRoute {
   static const String personalDetails = "PersonalDetails";
   static const String HomeProvider = "HomeProvider";
   static const String MyBooKingProvider = "MyBooKingProvider";
+  static const String SubscriptionStatus = "SubscriptionStatus";
+  static const String CheckoutScreen = "CheckoutScreen";
+  static const String SuccessScreen = "SuccessScreen";
+  static const String Schedule = "Schedule";
+  static const String BodyHomeProvider = " BodyHomeProvider";
 }

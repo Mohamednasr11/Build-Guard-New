@@ -1,6 +1,7 @@
 import 'package:build_guard/core/constant/color_const.dart';
 import 'package:build_guard/feature/provider/home/presentation/widget/body_home_provider.dart';
 import 'package:build_guard/feature/provider/home/presentation/widget/provider_bottom_navBar.dart';
+import 'package:build_guard/feature/provider/Schedule/presentation/screen/schedule.dart';
 import 'package:build_guard/feature/provider/project/presentation/screen/project.dart';
 import 'package:build_guard/feature/provider/request/presentation/screen/request.dart';
 
@@ -19,18 +20,17 @@ class HomeProvider extends StatefulWidget {
 }
 
 class _HomeProviderState extends State<HomeProvider> {
-  int _selectedIndex = 0;
+  int _selectedIndex = 2;
   String? _capturedImagePath;
   bool _isPickerActive = false;
 
   List<Widget> _getPages() {
     return [
-      // 0),
+      // 1
       Request(),
-      const ProviderHomeScreen(), // 1
+      const Schedule(),
       SingleChildScrollView(child: const BodyHomeProvider()),
-
-      const ProjectProvider(),
+      Project(),
       const ProfileProvider(),
 
       // 5

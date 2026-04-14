@@ -6,8 +6,9 @@ import 'package:flutter_svg/svg.dart';
 import '../../../../core/storage/secure_storage_service.dart';
 
 class WelcomeBar extends StatefulWidget {
-  const WelcomeBar({super.key, required this.color});
+  const WelcomeBar({super.key, required this.color, this.eng});
   final Color color;
+  final String? eng;
   @override
   State<WelcomeBar> createState() => _WelcomeBarState();
 }
@@ -58,7 +59,7 @@ class _WelcomeBarState extends State<WelcomeBar> {
                   ),
                   SizedBox(height: 2),
                   Text(
-                    fullName,
+                    "${widget.eng != null ? '${widget.eng}. ' : ''}$fullName",
                     style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w700,

@@ -7,7 +7,14 @@ class AppColors {
   static const Color primaryColor = Color(0xff013958);
   static const Color backgroundColor = Color(0xFFE0E0E0);
   static const Color accentColor = Color(0xFFF9C846);
+  static const Color accentGold = Color(0xFFD4AF37);
+  static const Color primaryNavy = Color(
+    0xFF003D5B,
+  ); // اللون الكحلي في Professional
+  // اللون الذهبي للـ Buttons
 
+  static const Color lightGrey = Color(0xFFF5F5F5);
+  static const Color successGreen = Color(0xFF2E7D32);
   // Text Colors
   static const Color textColorTitle = Color(0xFF000000);
   static const Color textPrimary = Color(0xFF1A1A1A);
