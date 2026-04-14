@@ -40,7 +40,7 @@ class _BookAppointmentView extends StatelessWidget {
   final Provider? provider;
   final Function(String documentPath, String documentName)? onDocumentSelected;
 
-  _BookAppointmentView({this.onDocumentSelected, this.provider});
+  const _BookAppointmentView({this.onDocumentSelected, this.provider});
 
   @override
   Widget build(BuildContext context) {
@@ -109,7 +109,7 @@ class _BookAppointmentView extends StatelessWidget {
                               await Navigator.push(
                                     context,
                                     MaterialPageRoute(
-                                      builder: (_) => ReportLibraryScreen(),
+                                      builder: (_) => ReportLibraryScreen(mode: ReportLibraryMode.selection,),
                                     ),
                                   )
                                   as Map<String, dynamic>?;
@@ -128,15 +128,6 @@ class _BookAppointmentView extends StatelessWidget {
                                   name: reportName,
                                   size: fileSize,
                                 );
-
-                            context
-                                .read<BookAppointmentCubit>()
-                                .updateReportPath(
-                                  path: reportPath,
-                                  name: reportName,
-                                  size: fileSize,
-                                );
-
                             if (onDocumentSelected != null) {
                               onDocumentSelected!(reportPath, reportName);
                             }

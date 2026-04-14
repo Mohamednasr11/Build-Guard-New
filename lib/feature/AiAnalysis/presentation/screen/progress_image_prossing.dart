@@ -161,10 +161,10 @@ class _ProgressImageProcessingState extends State<ProgressImageProcessing>
     height: 250,
     decoration: BoxDecoration(
       shape: BoxShape.circle,
-      color: Colors.blue.withOpacity(0.03),
+      color: Colors.blue.withValues(alpha: 0.03),
       boxShadow: [
         BoxShadow(
-          color: Colors.blue.withOpacity(0.05),
+          color: Colors.blue.withValues(alpha: 0.05),
           blurRadius: 60,
           spreadRadius: 20,
         ),
@@ -179,7 +179,7 @@ class _ProgressImageProcessingState extends State<ProgressImageProcessing>
       height: 230,
       decoration: BoxDecoration(
         color: Colors.grey[50],
-        border: Border.all(color: Colors.blue.withOpacity(0.1), width: 1),
+        border: Border.all(color: Colors.blue.withValues(alpha: 0.1), width: 1),
       ),
       child: Image.asset("assets/images/image_analysis.png", fit: BoxFit.cover),
     ),
@@ -196,7 +196,7 @@ class _ProgressImageProcessingState extends State<ProgressImageProcessing>
             color: Colors.blueAccent,
             boxShadow: [
               BoxShadow(
-                color: Colors.blueAccent.withOpacity(0.6),
+                color: Colors.blueAccent.withValues(alpha: 0.6),
                 blurRadius: 15,
                 spreadRadius: 1,
               ),
@@ -211,7 +211,7 @@ class _ProgressImageProcessingState extends State<ProgressImageProcessing>
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [Colors.blueAccent.withOpacity(0.2), Colors.transparent],
+              colors: [Colors.blueAccent.withValues(alpha: 0.2), Colors.transparent],
             ),
           ),
         ),
@@ -224,7 +224,7 @@ class _ProgressImageProcessingState extends State<ProgressImageProcessing>
     child: LinearProgressIndicator(
       minHeight: 3,
       borderRadius: BorderRadius.circular(10),
-      backgroundColor: Colors.blue.withOpacity(0.05),
+      backgroundColor: Colors.blue.withValues(alpha: 0.05),
       valueColor: const AlwaysStoppedAnimation<Color>(Colors.blueAccent),
     ),
   );

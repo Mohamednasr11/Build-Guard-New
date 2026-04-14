@@ -2,21 +2,24 @@ import 'package:build_guard/core/routes/route.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/screen/analysis_result_image.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/screen/home_ai_analysis.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/screen/progress_image_prossing.dart';
-import 'package:build_guard/feature/AiAnalysis/presentation/screen/view_Full_Report_Solution.dart';
+import 'package:build_guard/feature/AiAnalysis/presentation/screen/view_full_report_solution.dart';
 import 'package:build_guard/feature/BookProvider/presentation/view/screen/bookin_provider.dart';
 import 'package:build_guard/feature/ChatProvider/models/chat_arguments.dart';
 import 'package:build_guard/feature/ChatProvider/presentation/screens/chat_screen.dart';
 import 'package:build_guard/feature/ChatProvider/presentation/screens/location_picker_screen.dart';
 import 'package:build_guard/feature/ChatProvider/presentation/widgets/camera_widget_setup.dart';
+
 import 'package:build_guard/feature/government/presentation/screen/government_Home.dart';
 import 'package:build_guard/feature/provider/Schedule/presentation/screen/schedule.dart';
 import 'package:build_guard/feature/provider/SubscriptionStatus/presentation/screen/CheckoutScreen.dart';
 import 'package:build_guard/feature/provider/SubscriptionStatus/presentation/screen/SubscriptionPlansScreen.dart';
 import 'package:build_guard/feature/provider/SubscriptionStatus/presentation/screen/SuccessScreen.dart';
+
+import 'package:build_guard/feature/government/presentation/screen/government_Home.dart'; // ✅ keep
+
 import 'package:build_guard/feature/provider/home/presentation/screen/home_provider.dart';
 import 'package:build_guard/feature/provider/home/presentation/widget/body_home_provider.dart';
 import 'package:build_guard/feature/service_provider_profile/presentation/screen/profile_service_screen.dart';
-import 'package:build_guard/feature/BookProvider/presentation/view/screen/bookin_provider.dart';
 import 'package:build_guard/feature/auth/SignUp/presentation/view/screen/sign_up_screen.dart';
 import 'package:build_guard/feature/auth/login/presentation/screen/log_In_screen.dart';
 import 'package:build_guard/feature/book_appointement/presentation/pages/book_appointment_page.dart';
@@ -36,42 +39,35 @@ _createRoute(Widget page) {
   return MaterialPageRoute(builder: (context) => page);
 }
 
-Route generatedRoute(settings) {
+Route generatedRoute(RouteSettings settings) {
   switch (settings.name) {
-    case AppRoute.SplashScreen:
+    case AppRoute.splashScreen:
       return _createRoute(const SplashScreen());
     case AppRoute.onboarding:
       return _createRoute(const OnboardingScreen());
     case AppRoute.signUp:
       return _createRoute(const SignUpScreen());
     case AppRoute.logInScreen:
-      // Assuming you have a LoginScreen defined somewhere
       return _createRoute(const LogInScreen());
     case AppRoute.citizenHome:
-      // Assuming you have a CitizenHomeScreen defined somewhere
       return _createRoute(CitizenHome());
     case AppRoute.providerHomeScreen:
-      // Assuming you have a ProviderHomeScreen defined somewhere
       return _createRoute(ProviderHomeScreen());
     case AppRoute.profileProviderHome:
-      // Assuming you have a ProfileProviderScreen defined somewhere
       return _createRoute(ProfileProviderScreen.fromHome());
     case AppRoute.governmentHome:
-      // Assuming you have a GovernmentHomeScreen defined somewhere
       return _createRoute(GovernmentHome());
     case AppRoute.chatScreen:
-      // Assuming you have a ChatScreen defined somewhere
       final args = settings.arguments as ChatScreenArguments;
       return _createRoute(ChatScreen(provider: args.provider));
     case AppRoute.maintenanceTips:
-      // Assuming you have a GovernmentHomeScreen defined somewhere
       return _createRoute(MaintenanceTips());
     case AppRoute.aiAnalysis:
-      return _createRoute(AiAnalysis(imagePath: "imagePath"));
+      return _createRoute(const AiAnalysis(imagePath: "imagePath"));
     case AppRoute.cameraWidgetSetUp:
       return _createRoute(CameraWidgetSetUp());
     case AppRoute.reportLibrary:
-      return _createRoute(ReportLibraryScreen());
+      return _createRoute(const ReportLibraryScreen());
     case AppRoute.analysisResultImage:
       final imagePath = settings.arguments as String?;
       return _createRoute(AnalysisResultImage(capturedImagePath: imagePath));
@@ -80,7 +76,7 @@ Route generatedRoute(settings) {
       return _createRoute(
         ProgressImageProcessing(capturedImagePath: capturedPath),
       );
-    case AppRoute.viewfullreportSolution:
+    case AppRoute.viewFullReportSolution:
       final imagePath = settings.arguments as String?;
       return _createRoute(ViewfullreportSolution(capturedImagePath: imagePath));
     case AppRoute.locationPickerScreen:
@@ -89,7 +85,6 @@ Route generatedRoute(settings) {
       return _createRoute(
         ReusableLocationPicker(googleMapsApiKey: googleMapsApiKey ?? apiKey),
       );
-
     case AppRoute.repairGuideScreen:
       return _createRoute(RepairGuideScreen());
     case AppRoute.bookProvider:
@@ -114,6 +109,13 @@ Route generatedRoute(settings) {
       return _createRoute(Schedule());
     case AppRoute.BodyHomeProvider:
       return _createRoute(BodyHomeProvider());
+
+      return _createRoute(const PersonalDetails());
+    case AppRoute.myBooKingProvider:
+      return _createRoute(const MyBooKingProvider());
+    case AppRoute.homeProvider:
+      return _createRoute(const HomeProvider());
+
     default:
       return _createRoute(
         const Scaffold(body: Center(child: Text('No Route Found'))),

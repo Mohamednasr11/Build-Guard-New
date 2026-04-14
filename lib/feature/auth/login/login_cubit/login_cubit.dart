@@ -24,16 +24,18 @@ class LoginCubit extends Cubit<LoginState> {
       LoginRequestBody(email: email, password: password),
     );
     result.when(
-      success: (response) async{
-     if(response.token!=null&&response.userId!=null){
-       await SecureStorageService.saveAutData(
-         token: response.token!,
-         userId: response.userId!,
-         fullName: response.fullName??'',
-         email: response.email??'',
-       );
-       emit(LoginSuccess(response));
-     }
+      success: (response) async {
+        debugPrint('--- [LoginCubit] Success response role: ${response.role} ---');
+        if (response.token != null && response.userId != null) {
+          await SecureStorageService.saveAutData(
+            token: response.token!,
+            userId: response.userId!,
+            fullName: response.fullName ?? '',
+            email: response.email ?? '',
+            role: response.role ?? 0,
+          );
+          emit(LoginSuccess(response));
+        }
       },
       failure: (errorHandler) {
         emit(LoginFailure(errorHandler.apiErrorModel.message?? 'Unknown error'));

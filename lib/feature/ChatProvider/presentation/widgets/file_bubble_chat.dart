@@ -3,7 +3,7 @@ import 'package:build_guard/feature/ChatProvider/viewmodel/message_view_model.da
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:open_file/open_file.dart';
+import 'package:open_filex/open_filex.dart';
 
 class FileBubbleChat extends StatelessWidget {
   final MessageViewModel viewModel;
@@ -34,7 +34,7 @@ class FileBubbleChat extends StatelessWidget {
   void _openFile(BuildContext context) {
     final filePath = viewModel.displayFileUrl;
     if (filePath != null && filePath.isNotEmpty) {
-      OpenFile.open(filePath);
+      OpenFilex.open(filePath);
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(

@@ -8,6 +8,9 @@ part 'report_library_state.dart';
 
 class ReportLibraryCubit extends Cubit<ReportLibraryState> {
   final ReportRepo _repo;
+  AnalysisResultModel? _selectedReport;
+
+  AnalysisResultModel? get selectedReport => _selectedReport;
 
   static ReportLibraryCubit get(context) => BlocProvider.of(context);
 
@@ -32,8 +35,11 @@ class ReportLibraryCubit extends Cubit<ReportLibraryState> {
   Future<void> deleteReport(String id) async {
     await _repo.deleteReport(id);
     _allReports.removeWhere((r) => r.id == id);
+    if (_selectedReport?.id == id) _selectedReport = null;
     _emitFiltered();
   }
+
+  // ── Rename ────────────────────────────────────────────────────────────────
   Future<void> renameReport(String id, String newName) async {
     try {
       await _repo.renameReport(id, newName);
@@ -56,6 +62,16 @@ class ReportLibraryCubit extends Cubit<ReportLibraryState> {
     _emitFiltered();
   }
 
+  // ── Toggle Selection ──────────────────────────────────────────────────────
+  void toggleSelection(AnalysisResultModel report) {
+    if (_selectedReport?.id == report.id) {
+      _selectedReport = null;
+    } else {
+      _selectedReport = report;
+    }
+    _emitFiltered();
+  }
+
   // ── Private ───────────────────────────────────────────────────────────────
   void _emitFiltered() {
     final filtered = _applyFilter(_allReports);
@@ -69,8 +85,17 @@ class ReportLibraryCubit extends Cubit<ReportLibraryState> {
           reports: sorted,
           activeFilter: _activeFilter,
           activeSort: _activeSort,
+          selectedReportId: _selectedReport?.id,
         ),
       );
+    }
+  }
+
+  AnalysisResultModel? getReportById(String id) {
+    try {
+      return _allReports.firstWhere((r) => r.id == id);
+    } catch (e) {
+      return null;
     }
   }
 

@@ -5,7 +5,7 @@ class ApiEndpoints {
   static const String logout = '/api/User/logout';
   static const String verify = '/api/User/verify';
   static const String resetPassword = '/api/User/reset-password';
-
+  static const String createProviderAccount = '$baseUrl/api/ProviderProfile';
 }
 
 class ApiErrors {

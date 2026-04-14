@@ -1,5 +1,5 @@
 class AppRoute {
-  static const String SplashScreen = 'SplashScreen';
+  static const String splashScreen = 'SplashScreen';
   static const String onboarding = 'OnboardingScreen';
   static const String signUp = 'SignUpScreen';
   static const String logInScreen = 'LogInScreen';
@@ -7,7 +7,7 @@ class AppRoute {
   static const String providerHomeScreen = 'ProviderHomeScreen';
   static const String profileProviderHome = 'ProfileProviderScreen';
   static const String governmentHome = 'GovernmentHomeScreen';
-  static const String MyRequestsScreen = "MyRequestsScreen";
+  static const String myRequestsScreen = "MyRequestsScreen";
   static const String aiAnalysis = "AiAnalysisScreen";
   static const String bookProvider = "BookProviderScreen";
   static const String profilePageCitizen = "ProfilePageCitizen";
@@ -15,7 +15,7 @@ class AppRoute {
   static const String progressImageProssing = "ProgressImageProssing";
   static const String reportLibrary = "ReportLibraryScreen";
   static const String analysisResultImage = "AnalysisResultImage";
-  static const String viewfullreportSolution = "ViewfullreportSolution";
+  static const String viewFullReportSolution = "ViewfullreportSolution";
   static const String chatScreen = "ChatScreen";
   static const String locationPickerScreen = "LocationPickerScreen";
 
@@ -24,6 +24,7 @@ class AppRoute {
   static const String cameraWidgetSetUp = "CameraWidgetSetUp";
   static const String settingsScreen = "SettingsScreen";
   static const String personalDetails = "PersonalDetails";
+
   static const String HomeProvider = "HomeProvider";
   static const String MyBooKingProvider = "MyBooKingProvider";
   static const String SubscriptionStatus = "SubscriptionStatus";
@@ -31,4 +32,7 @@ class AppRoute {
   static const String SuccessScreen = "SuccessScreen";
   static const String Schedule = "Schedule";
   static const String BodyHomeProvider = " BodyHomeProvider";
+
+  static const String homeProvider = "HomeProvider";
+  static const String myBooKingProvider = "MyBooKingProvider";
 }

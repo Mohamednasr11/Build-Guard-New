@@ -10,29 +10,36 @@ import 'package:intl/intl.dart';
 class ReportCard extends StatelessWidget {
   final AnalysisResultModel report;
   final VoidCallback onDelete;
+  final VoidCallback onDownload;
   final Function(String newName) onRename;
+  final bool isSelected;
+  final VoidCallback onSelect;
+  final bool isSelectionEnabled;
 
   const ReportCard({
     super.key,
     required this.report,
     required this.onDelete,
+    required this.onSelect,
     required this.onRename,
+    required this.onDownload,
+    this.isSelected = false,
+    this.isSelectionEnabled = false,
   });
 
   @override
   Widget build(BuildContext context) {
     final dateStr = DateFormat('MMM d, yyyy').format(report.createdAt);
+
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
-      constraints: BoxConstraints(
-        minHeight: 75.h,
-      ),
+      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+      constraints: BoxConstraints(minHeight: 70.h),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(8.r),
         boxShadow: [
           BoxShadow(
-            color: Color(0xff000000).withValues(alpha: .25),
+            color: const Color(0xff000000).withValues(alpha: .25),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -50,7 +57,7 @@ class ReportCard extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  report.name ?? 'Ai Analysis ',
+                  report.name ?? 'Ai Analysis',
                   style: TextStyle(
                     fontSize: 15.sp,
                     fontWeight: FontWeight.bold,
@@ -62,20 +69,34 @@ class ReportCard extends StatelessWidget {
                 SizedBox(height: 4.h),
                 Text(
                   dateStr,
-                  style: TextStyle(fontSize: 12.sp,fontWeight: FontWeight.w600,color: Color(0xff797979)),
+                  style: TextStyle(
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w600,
+                    color: const Color(0xff797979),
+                  ),
                 ),
               ],
             ),
           ),
           StatusReportWidget(report: report),
           SizedBox(width: 8.w),
-          IconButton(
-            onPressed: () => _showOptions(context),
-            icon: SvgPicture.asset(
-              AppIcons.editDots,
-              color: const Color(0xFF013958),
+          if (!isSelectionEnabled)
+            IconButton(
+              onPressed: () => _showOptions(context),
+              icon: SvgPicture.asset(
+                AppIcons.editDots,
+                color: const Color(0xFF013958),
+              ),
             ),
-          ),
+          if (isSelectionEnabled)
+            GestureDetector(
+              onTap: onSelect,
+              child: SvgPicture.asset(
+                isSelected
+                    ? AppIcons.selectedReport
+                    : AppIcons.unSelectedReport,
+              ),
+            ),
         ],
       ),
     );
@@ -91,6 +112,14 @@ class ReportCard extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            ListTile(
+              leading: const Icon(Icons.download_outlined,color: Color(0xFF013958),),
+              title: const Text('Download PDF'),
+              onTap: () {
+                Navigator.pop(context);
+                onDownload();
+              },
+            ),
             ListTile(
               leading: const Icon(Icons.edit_outlined),
               title: const Text('Rename'),

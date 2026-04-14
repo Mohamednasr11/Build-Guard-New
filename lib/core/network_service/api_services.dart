@@ -1,3 +1,4 @@
+import 'package:build_guard/feature/provider/home/data/model/provider_request_body.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/error_logger.dart';
 import 'package:retrofit/http.dart';
@@ -28,4 +29,6 @@ abstract class ApiServices {
 
   @POST(ApiEndpoints.resetPassword)
   Future<MessageResponse> resetPassword();
+  @POST(ApiEndpoints.createProviderAccount)
+  Future<ProviderRequestBody>createProviderAccount(@Body() ProviderRequestBody providerRequestBody);
 }

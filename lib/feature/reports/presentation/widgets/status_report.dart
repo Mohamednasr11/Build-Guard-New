@@ -5,24 +5,30 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class StatusReportWidget extends StatelessWidget {
   final AnalysisResultModel report;
 
-  const StatusReportWidget({super.key,required this.report});
+  const StatusReportWidget({super.key, required this.report});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 4.h),
-      decoration: BoxDecoration(
-        color: report.color.withValues(alpha:0.4),
-        borderRadius: BorderRadius.circular(21.r),
-      ),
-      child: Text(
-        report.label,
-        style: TextStyle(
-          fontSize: 14.sp,
-          fontWeight: FontWeight.bold,
-          color: Colors.black,
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Container(
+          padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 4.h),
+          decoration: BoxDecoration(
+            color: report.color.withValues(alpha: 0.4),
+            borderRadius: BorderRadius.circular(21.r),
+          ),
+          child: Text(
+            report.label,
+            style: TextStyle(
+              fontSize: 14.sp,
+              fontWeight: FontWeight.bold,
+              color: Colors.black,
+            ),
+          ),
         ),
-      ),
+      ],
     );
   }
 }
