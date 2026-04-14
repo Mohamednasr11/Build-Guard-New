@@ -33,6 +33,5 @@ class AppRoute {
   static const String Schedule = "Schedule";
   static const String BodyHomeProvider = " BodyHomeProvider";
 
-  static const String homeProvider = "HomeProvider";
   static const String myBooKingProvider = "MyBooKingProvider";
 }

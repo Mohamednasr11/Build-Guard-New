@@ -16,6 +16,7 @@ import 'package:build_guard/feature/provider/SubscriptionStatus/presentation/scr
 import 'package:build_guard/feature/provider/SubscriptionStatus/presentation/screen/SuccessScreen.dart';
 
 import 'package:build_guard/feature/government/presentation/screen/government_Home.dart'; // ✅ keep
+// ✅ keep
 
 import 'package:build_guard/feature/provider/home/presentation/screen/home_provider.dart';
 import 'package:build_guard/feature/provider/home/presentation/widget/body_home_provider.dart';
@@ -113,7 +114,7 @@ Route generatedRoute(RouteSettings settings) {
       return _createRoute(const PersonalDetails());
     case AppRoute.myBooKingProvider:
       return _createRoute(const MyBooKingProvider());
-    case AppRoute.homeProvider:
+    case AppRoute.HomeProvider:
       return _createRoute(const HomeProvider());
 
     default:
