@@ -9,6 +9,7 @@ class AnalysisResultModel {
   final String? imagePath;
   final String? name;
 
+
   bool get isDiySuitable => riskScore < 50;
   String get image => imagePath ?? '';
 
