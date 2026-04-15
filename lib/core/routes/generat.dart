@@ -15,11 +15,9 @@ import 'package:build_guard/feature/provider/SubscriptionStatus/presentation/scr
 import 'package:build_guard/feature/provider/SubscriptionStatus/presentation/screen/SubscriptionPlansScreen.dart';
 import 'package:build_guard/feature/provider/SubscriptionStatus/presentation/screen/SuccessScreen.dart';
 
-import 'package:build_guard/feature/government/presentation/screen/government_Home.dart'; // ✅ keep
-// ✅ keep
-
 import 'package:build_guard/feature/provider/home/presentation/screen/home_provider.dart';
 import 'package:build_guard/feature/provider/home/presentation/widget/body_home_provider.dart';
+import 'package:build_guard/feature/provider/request/presentation/screen/request.dart';
 import 'package:build_guard/feature/service_provider_profile/presentation/screen/profile_service_screen.dart';
 import 'package:build_guard/feature/auth/SignUp/presentation/view/screen/sign_up_screen.dart';
 import 'package:build_guard/feature/auth/login/presentation/screen/log_In_screen.dart';
@@ -110,13 +108,14 @@ Route generatedRoute(RouteSettings settings) {
       return _createRoute(Schedule());
     case AppRoute.BodyHomeProvider:
       return _createRoute(BodyHomeProvider());
-
+    case AppRoute.personalDetails:
       return _createRoute(const PersonalDetails());
     case AppRoute.myBooKingProvider:
       return _createRoute(const MyBooKingProvider());
     case AppRoute.HomeProvider:
       return _createRoute(const HomeProvider());
-
+    case AppRoute.MyRequestsScreen:
+      return _createRoute(const MyRequestsScreen());
     default:
       return _createRoute(
         const Scaffold(body: Center(child: Text('No Route Found'))),

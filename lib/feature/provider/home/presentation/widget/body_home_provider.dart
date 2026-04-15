@@ -1,5 +1,6 @@
 import 'package:build_guard/feature/citizen_home/presentation/widget/welcome_Bar.dart';
 import 'package:build_guard/feature/provider/SubscriptionStatus/presentation/screen/Subscription%20Status.dart';
+import 'package:build_guard/feature/provider/request/presentation/widget/RequestCard.dart';
 
 import 'package:flutter/material.dart';
 
@@ -16,11 +17,9 @@ class BodyHomeProvider extends StatelessWidget {
           SizedBox(height: 20),
           // استخدم اللون الأسود هنا
           SubscriptionStatus(),
+          SizedBox(height: 20),
 
-          WelcomeBar(color: Colors.black),
-
-          WelcomeBar(color: Colors.black),
-
+          AreaRequestCard(),
           SizedBox(height: MediaQuery.of(context).padding.bottom + 30),
         ],
       ),

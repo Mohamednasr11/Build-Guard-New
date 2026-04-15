@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 
 class AppColors {
@@ -35,4 +36,44 @@ class AppColors {
   // Note/Warning Colors
   static const Color noteBackground = Color(0xFFFFF8E1);
   static const Color noteBorder = Color(0xFFFFE082);
+
+  static const Color primary = Color(0xFF0F3D5C);
+  static const Color primaryLight = Color(0xFF185F8A);
+
+  // Badge
+  static const Color badgeBackground = Color(0xFFE87E1B);
+  static const Color badgeText = Colors.white;
+
+  // Accept button
+  static const Color acceptGreen = Color(0xFF27A06E);
+  static const Color acceptGreenHover = Color(0xFF1D8A5C);
+
+  // Decline button
+  static const Color declineRed = Color(0xFFE24B4A);
+  static const Color declineRedBackground = Color(0xFFFCEBEB);
+
+  // Avatar backgrounds
+  static const Color avatarBlueBackground = Color(0xFFE6F1FB);
+  static const Color avatarBlueText = Color(0xFF185FA5);
+
+  static const Color avatarTealBackground = Color(0xFFE1F5EE);
+  static const Color avatarTealText = Color(0xFF0F6E56);
+
+  static const Color avatarAmberBackground = Color(0xFFFAEEDA);
+  static const Color avatarAmberText = Color(0xFF854F0B);
+
+  // Open badge
+  static const Color openBadgeBackground = Color(0xFFE6F1FB);
+  static const Color openBadgeText = Color(0xFF185FA5);
+
+  // Surface / background
+  static const Color surface = Colors.white;
+  static const Color pageBackground = Color(0xFFF3F4F6);
+  static const Color reportRowBackground = Color(0xFFF8F9FA);
+
+  // Text
+
+  static const Color textTertiary = Color(0xFF9CA3AF);
+
+  // Border
 }

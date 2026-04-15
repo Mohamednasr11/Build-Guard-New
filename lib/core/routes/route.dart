@@ -34,4 +34,5 @@ class AppRoute {
   static const String BodyHomeProvider = " BodyHomeProvider";
 
   static const String myBooKingProvider = "MyBooKingProvider";
+  static const String MyRequestsScreen = "MyRequestsScreen";
 }
