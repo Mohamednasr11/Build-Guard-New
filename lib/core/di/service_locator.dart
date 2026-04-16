@@ -1,5 +1,6 @@
 import 'package:build_guard/core/network_service/api_services.dart';
 import 'package:build_guard/core/network_service/dio_factory.dart';
+import 'package:build_guard/core/theme/ThemeProvider.dart';
 import 'package:build_guard/feature/auth/SignUp/data/repo/sign_up_repo.dart';
 import 'package:build_guard/feature/auth/SignUp/presentation/sign_up_cubit/sign_up_cubit.dart';
 import 'package:dio/dio.dart';
@@ -39,9 +40,8 @@ class ServiceLocator {
     );
 
     /// Cubits
-    getIt.registerFactory<SignUpCubit>(
-      () => SignUpCubit(getIt<SignUpRepo>()),
-    );
+    getIt.registerFactory<SignUpCubit>(() => SignUpCubit(getIt<SignUpRepo>()));
+    getIt.registerFactory<ThemeCubit>(() => ThemeCubit());
     getIt.registerFactory<LoginCubit>(() => LoginCubit(getIt<LoginRepo>()));
     getIt.registerFactory<LogoutCubit>(() => LogoutCubit(getIt<LogoutRepo>()));
     getIt.registerFactory<ReportLibraryCubit>(

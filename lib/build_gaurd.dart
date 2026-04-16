@@ -1,12 +1,11 @@
+import 'package:build_guard/core/theme/ThemeProvider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:provider/provider.dart';
 
 import 'core/routes/generat.dart';
 import 'core/routes/route.dart';
-import 'core/theme/theme_provider.dart';
 import 'feature/booking_role/presentation/cubit/booking_role_cubit.dart';
 import 'feature/service_provider_Home/bloc/search_bloc.dart';
 
@@ -15,7 +14,7 @@ class BuildGuard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final themeProvider = Provider.of<ThemeProvider>(context);
+    final themeMode = context.watch<ThemeCubit>().state;
 
     return MultiBlocProvider(
       providers: [
@@ -33,9 +32,7 @@ class BuildGuard extends StatelessWidget {
             locale: context.locale,
             debugShowCheckedModeBanner: false,
 
-            themeMode: themeProvider.isDarkMode
-                ? ThemeMode.dark
-                : ThemeMode.light,
+            themeMode: themeMode,
 
             theme: ThemeData(
               useMaterial3: true,

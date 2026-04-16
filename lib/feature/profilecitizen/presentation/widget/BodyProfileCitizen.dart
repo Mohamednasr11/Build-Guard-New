@@ -1,13 +1,10 @@
 import 'package:build_guard/core/routes/route.dart';
-import 'package:build_guard/core/theme/theme_provider.dart';
 import 'package:build_guard/feature/auth/logout/cubit/logout_cubit.dart';
-import 'package:build_guard/feature/citizen_profile/presentation/screen/SettingsScreen.dart';
 import 'package:build_guard/feature/citizen_profile/presentation/widget/ProfileMenuTile.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
-import 'package:provider/provider.dart';
 import '../../../../core/storage/secure_storage_service.dart';
 
 class BodyProfileCitizen extends StatefulWidget {

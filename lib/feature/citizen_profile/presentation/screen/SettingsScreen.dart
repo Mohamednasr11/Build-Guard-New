@@ -1,21 +1,22 @@
-import 'package:build_guard/core/theme/ThemeProvider.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
 
+import '../../../../core/theme/ThemeProvider.dart';
+
 class SettingsScreen extends StatelessWidget {
+  const SettingsScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
-    final themeProvider = Provider.of<ThemeProvider>(context);
-    // تعريف متغير للوصول لألوان الثيم بسهولة
+    final themeMode = context.watch<ThemeCubit>().state;// تقدر تعملها access علي اي فايل عشان تجيب ال themeMode
     final theme = Theme.of(context);
 
     return Scaffold(
-      // استخدام لون الخلفية من الثيم مباشرة
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
         title: Text(
-          "settings".tr(), // ترجمة العنوان
+          "settings".tr(),
           style: TextStyle(
             color: theme.textTheme.titleLarge?.color,
             fontWeight: FontWeight.bold,
@@ -33,7 +34,7 @@ class SettingsScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.only(bottom: 20, left: 16, right: 16),
         children: [
-          _buildSectionTitle("general".tr()), // ترجمة العناوين الفرعية
+          _buildSectionTitle("general".tr()),
           _buildSettingsGroup(context, [
             _buildListTile(
               context,
@@ -44,9 +45,9 @@ class SettingsScreen extends StatelessWidget {
               ),
               onTap: () {
                 if (context.locale == Locale('en')) {
-                  context.setLocale(Locale('ar'));
+                  context.setLocale(const Locale('ar'));
                 } else {
-                  context.setLocale(Locale('en'));
+                  context.setLocale(const Locale('en'));
                 }
               },
             ),
@@ -59,8 +60,10 @@ class SettingsScreen extends StatelessWidget {
             _buildSwitchTile(
               context,
               title: "dark_mode".tr(),
-              value: themeProvider.isDarkMode,
-              onChanged: (v) => themeProvider.toggleTheme(v),
+              value: themeMode == ThemeMode.dark,
+              onChanged: (v) {
+                context.read<ThemeCubit>().toggleTheme();
+              },
             ),
           ]),
 
@@ -138,12 +141,11 @@ class SettingsScreen extends StatelessWidget {
   Widget _buildSettingsGroup(BuildContext context, List<Widget> children) {
     return Container(
       decoration: BoxDecoration(
-        // استخدام cardColor ليتغير تلقائياً مع الثيم
         color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(8),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -167,9 +169,7 @@ class SettingsScreen extends StatelessWidget {
         style: TextStyle(
           fontWeight: FontWeight.bold,
           fontSize: 15,
-          color: Theme.of(
-            context,
-          ).textTheme.bodyLarge?.color, // تتبع لون النص في الثيم
+          color: Theme.of(context).textTheme.bodyLarge?.color,
         ),
       ),
       trailing:
@@ -201,7 +201,7 @@ class SettingsScreen extends StatelessWidget {
         ),
       ),
       value: value,
-      activeColor: activeColor ?? Colors.blue,
+      activeThumbColor: activeColor ?? Colors.blue,
       onChanged: onChanged,
     );
   }
