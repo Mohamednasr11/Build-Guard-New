@@ -2,11 +2,10 @@ import 'package:build_guard/core/constant/color_const.dart';
 import 'package:build_guard/feature/provider/home/presentation/widget/body_home_provider.dart';
 import 'package:build_guard/feature/provider/home/presentation/widget/provider_bottom_navBar.dart';
 import 'package:build_guard/feature/provider/Schedule/presentation/screen/schedule.dart';
-import 'package:build_guard/feature/provider/project/presentation/screen/project.dart';
-import 'package:build_guard/feature/provider/request/presentation/screen/request.dart';
 
-import 'package:build_guard/feature/service_provider_Home/views/screens/service_home_screen.dart';
-import 'package:build_guard/feature/service_provider_profile/presentation/screen/profile_screen.dart';
+import 'package:build_guard/feature/provider/project/presentation/screen/project.dart';
+import 'package:build_guard/feature/provider/provider_profile/presentation/screen/profile_screen.dart';
+import 'package:build_guard/feature/provider/request/presentation/screen/request.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -29,7 +28,7 @@ class _HomeProviderState extends State<HomeProvider> {
       MyRequestsScreen(),
       const Schedule(),
       SingleChildScrollView(child: const BodyHomeProvider()),
-      Project(),
+      ProjectsScreen(),
       const ProfileProvider(),
 
       // 5

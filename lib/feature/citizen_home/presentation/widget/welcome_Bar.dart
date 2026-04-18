@@ -48,10 +48,10 @@ class _WelcomeBarState extends State<WelcomeBar> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Welcome back,',
+                    'Welcome',
                     style: TextStyle(
                       fontSize: 16,
-                      color: widget.color,
+                      color: Color(0xff1A202C),
                       fontFamily: 'Poppins',
 
                       fontWeight: FontWeight.w400,

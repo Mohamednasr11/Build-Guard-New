@@ -1,5 +1,6 @@
 import 'package:build_guard/feature/citizen_home/presentation/widget/welcome_Bar.dart';
 import 'package:build_guard/feature/provider/SubscriptionStatus/presentation/screen/Subscription%20Status.dart';
+import 'package:build_guard/feature/provider/project/presentation/widget/task_card.dart';
 import 'package:build_guard/feature/provider/request/presentation/widget/RequestCard.dart';
 
 import 'package:flutter/material.dart';
@@ -20,7 +21,9 @@ class BodyHomeProvider extends StatelessWidget {
           SizedBox(height: 20),
 
           AreaRequestCard(),
-          SizedBox(height: MediaQuery.of(context).padding.bottom + 30),
+          SizedBox(height: 20),
+
+          ResponsiveTaskCard(),
         ],
       ),
     );

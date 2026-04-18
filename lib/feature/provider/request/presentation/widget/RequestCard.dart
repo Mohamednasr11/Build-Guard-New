@@ -62,7 +62,7 @@ class AreaRequestCard extends StatelessWidget {
           const SizedBox(height: 20),
           // زر View All
           SizedBox(
-            width: 100, // عرض محدد للزر زي التصميم
+            width: 110, // عرض محدد للزر زي التصميم
             height: 44,
             child: ElevatedButton(
               onPressed: () {
@@ -78,6 +78,8 @@ class AreaRequestCard extends StatelessWidget {
               ),
               child: const Text(
                 'View All',
+                softWrap: false,
+                overflow: TextOverflow.ellipsis,
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
               ),
             ),
