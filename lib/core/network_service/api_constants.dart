@@ -2,6 +2,7 @@ class ApiEndpoints {
   static const String baseUrl = 'https://bonyankop.runasp.net';
   static const String signUp = '$baseUrl/api/User/signup';
   static const String logIn = '$baseUrl/api/User/login';
+  static const String socialLoginWithGoogle = '$baseUrl/api/User/social-login';
   static const String logout = '/api/User/logout';
   static const String verify = '/api/User/verify';
   static const String resetPassword = '/api/User/reset-password';

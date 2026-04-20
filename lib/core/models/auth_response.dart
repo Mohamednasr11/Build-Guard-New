@@ -3,7 +3,8 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'auth_response.g.dart';
 
 @JsonSerializable()
-class AuthResponse {
+class
+AuthResponse {
   final String? token;
   final String? userId;
   final String? userName;

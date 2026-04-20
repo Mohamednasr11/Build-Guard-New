@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:build_guard/feature/auth/login/login_cubit/login_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 class CustomBodyLogIn extends StatefulWidget {
   const CustomBodyLogIn({super.key});
@@ -46,9 +47,9 @@ class _CustomBodyLogInState extends State<CustomBodyLogIn> {
               Navigator.pushReplacementNamed(context, AppRoute.citizenHome);
             }
           } else if (state is LoginFailure) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(state.message)),
-            );
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(SnackBar(content: Text(state.message)));
           }
         },
         builder: (context, state) {
@@ -62,42 +63,47 @@ class _CustomBodyLogInState extends State<CustomBodyLogIn> {
                     passwordController: _passwordController,
                   ),
                   const SizedBox(height: 12),
-                  CustomRowLogin(
-                    onRememberMeChanged: () {
-                    },
-                  ),
+                  CustomRowLogin(onRememberMeChanged: () {}),
                   const SizedBox(height: 24),
 
                   state is LoginLoading
                       ? const CircularProgressIndicator()
                       : CustomBottom(
-                    title: "Log In",
-                    onTap: () {
-                      if (_formKey.currentState!.validate()) {
-                        LoginCubit.get(context).logIn(
-                          email: _emailController.text.trim(),
-                          password: _passwordController.text.trim(),
-                        );
-                      }
-                    },
-                  ),
+                          title: "Log In",
+                          onTap: () {
+                            if (_formKey.currentState!.validate()) {
+                              LoginCubit.get(context).logIn(
+                                email: _emailController.text.trim(),
+                                password: _passwordController.text.trim(),
+                              );
+                            }
+                          },
+                        ),
 
                   const SizedBox(height: 24),
                   Row(
                     children: [
                       const Expanded(
-                        child: Divider(color: AppColors.greyColor, thickness: 1),
+                        child: Divider(
+                          color: AppColors.greyColor,
+                          thickness: 1,
+                        ),
                       ),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 8.0),
                         child: Text(
                           "Or",
                           style: TextStyle(
-                              color: AppColors.greyColor, fontSize: 16),
+                            color: AppColors.greyColor,
+                            fontSize: 16,
+                          ),
                         ),
                       ),
                       const Expanded(
-                        child: Divider(color: AppColors.greyColor, thickness: 1),
+                        child: Divider(
+                          color: AppColors.greyColor,
+                          thickness: 1,
+                        ),
                       ),
                     ],
                   ),
@@ -105,17 +111,13 @@ class _CustomBodyLogInState extends State<CustomBodyLogIn> {
                   CustomBottomLoginMedia(
                     title: "Continue with Google",
                     imagePath: "assets/images/Google.png",
-                    onTap: () {
-                      // Handle Google login action
-                    },
+                    onTap: () => _signInWithGoogle(),
                   ),
                   const SizedBox(height: 16),
                   CustomBottomLoginMedia(
                     title: "Continue with Facebook",
                     imagePath: "assets/images/facebook.png",
-                    onTap: () {
-                      // Handle Facebook login action
-                    },
+                    onTap: () {},
                   ),
                   const SizedBox(height: 16),
                   CustomBottomLoginMedia(
@@ -139,6 +141,43 @@ class _CustomBodyLogInState extends State<CustomBodyLogIn> {
             ),
           );
         },
+      ),
+    );
+  }
+
+  Future<void> _signInWithGoogle() async {
+    try {
+      final GoogleSignInAccount googleUser = await GoogleSignIn.instance
+          .authenticate();
+
+      final String? idToken = googleUser.authentication.idToken;
+      debugPrint('--- [CustomBodyLogIn] ID Token: $idToken ---');
+
+      if (idToken == null) {
+        throw Exception("No ID Token");
+      }
+
+      if (!mounted) return;
+      LoginCubit.get(context).loginWithGoogle(idToken);
+    } on GoogleSignInException catch (e) {
+      if (!mounted) return;
+      context.showSnackBar('Failed to sign in with Google: $e');
+    } catch (e) {
+      if (!mounted) return;
+      context.showSnackBar('Failed to sign in with Google: $e');
+    }
+  }
+}
+
+extension ContextExtensions on BuildContext {
+  void showSnackBar(String message) {
+    ScaffoldMessenger.of(this).showSnackBar(
+      SnackBar(
+        backgroundColor: Colors.red,
+        duration: const Duration(seconds: 2),
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        content: Text(message),
       ),
     );
   }

@@ -8,7 +8,7 @@ class SecureStorageService {
   static const _emailKey = 'email';
   static const _roleKey = 'role';
 
-  static Future<void> saveAutData({
+  static Future<void> saveAuthData({
     required String token,
     required String userId,
     required String fullName,
