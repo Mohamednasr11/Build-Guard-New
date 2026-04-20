@@ -10,7 +10,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await EasyLocalization.ensureInitialized();
   final String serverClientId =
-      "812597215858-0hj40dnapg1tlhadd82j3eqh4vkas6ni.apps.googleusercontent.com";
+      "812597215858-9umd86vuf2kqjlrselfrjs1uurkgh526.apps.googleusercontent.com";
   await GoogleSignIn.instance.initialize(serverClientId: serverClientId);
   ServiceLocator.init();
   runApp(
