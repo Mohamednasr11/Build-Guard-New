@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.build.app" // تم توحيده مع الـ Application ID
+    namespace = "com.example.build.app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -20,7 +20,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.build.app" // مطابق لملف google-services.json
+        applicationId = "com.example.build.app"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

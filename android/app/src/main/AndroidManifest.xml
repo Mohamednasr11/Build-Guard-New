@@ -45,7 +45,7 @@
             android:value="AIzaSyByCpjcEQ7hxgWJZ7QFRO_2XPqkfEyVNk4" />
 
         <activity
-            android:name=".MainActivity"
+            android:name="com.example.build.app.MainActivity"
             android:exported="true"
             android:launchMode="singleTop"
             android:taskAffinity=""

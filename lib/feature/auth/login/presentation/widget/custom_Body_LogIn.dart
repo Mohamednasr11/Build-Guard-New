@@ -147,6 +147,9 @@ class _CustomBodyLogInState extends State<CustomBodyLogIn> {
 
   Future<void> _signInWithGoogle() async {
     try {
+      final String serverClientId =
+          "413623608993-u09m5gjoo1vn9mahsmh7bhc7rs6c7onm.apps.googleusercontent.com";
+      await GoogleSignIn.instance.initialize(serverClientId: serverClientId);
       final GoogleSignInAccount googleUser = await GoogleSignIn.instance
           .authenticate();
 
@@ -160,11 +163,13 @@ class _CustomBodyLogInState extends State<CustomBodyLogIn> {
       if (!mounted) return;
       LoginCubit.get(context).loginWithGoogle(idToken);
     } on GoogleSignInException catch (e) {
+      if(e.code==GoogleSignInExceptionCode.canceled) {
+        return context.showSnackBar('Google Sign In Error: $e');
+      }
       if (!mounted) return;
-      context.showSnackBar('Failed to sign in with Google: $e');
     } catch (e) {
       if (!mounted) return;
-      context.showSnackBar('Failed to sign in with Google: $e');
+      context.showSnackBar('Cancelled by the user or unknown error: $e');
     }
   }
 }
