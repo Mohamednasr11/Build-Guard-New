@@ -1,5 +1,7 @@
+import 'package:build_guard/core/routes/route.dart';
 import 'package:build_guard/feature/provider/project/data/model/project_modle.dart';
 import 'package:flutter/material.dart';
+import 'package:path/path.dart';
 
 class ProjectCard extends StatelessWidget {
   final ProjectModel project;
@@ -11,11 +13,10 @@ class ProjectCard extends StatelessWidget {
     double width = MediaQuery.of(context).size.width;
 
     return Container(
-      margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(8),
         boxShadow: const [
           BoxShadow(color: Colors.black12, blurRadius: 8, offset: Offset(0, 2)),
         ],
@@ -28,8 +29,9 @@ class ProjectCard extends StatelessWidget {
           _buildLocationInfo(),
           const SizedBox(height: 16),
           // التحكم في ظهور الأقسام بناءً على حالة الموديل
+          // لـ كده
           if (project.status == ProjectStatus.ongoing)
-            _buildOngoingSection(width),
+            _buildOngoingSection(width, context),
           if (project.status == ProjectStatus.completed)
             _buildCompletedSection(),
           if (project.status == ProjectStatus.cancelled)
@@ -107,7 +109,8 @@ class ProjectCard extends StatelessWidget {
     );
   }
 
-  Widget _buildOngoingSection(double width) {
+  // لـ كده
+  Widget _buildOngoingSection(double width, BuildContext context) {
     return Column(
       children: [
         ClipRRect(
@@ -128,7 +131,9 @@ class ProjectCard extends StatelessWidget {
             const SizedBox(width: 8),
             Expanded(
               child: ElevatedButton(
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.pushNamed(context, AppRoute.VillaInspectionScreen);
+                },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF0D3B66),
                   shape: RoundedRectangleBorder(

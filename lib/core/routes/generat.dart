@@ -17,6 +17,7 @@ import 'package:build_guard/feature/provider/SubscriptionStatus/presentation/scr
 
 import 'package:build_guard/feature/provider/home/presentation/screen/home_provider.dart';
 import 'package:build_guard/feature/provider/home/presentation/widget/body_home_provider.dart';
+import 'package:build_guard/feature/provider/project/presentation/screen/inspaction.dart';
 import 'package:build_guard/feature/provider/project/presentation/screen/project.dart';
 import 'package:build_guard/feature/provider/request/presentation/screen/request.dart';
 import 'package:build_guard/feature/service_provider_profile/presentation/screen/profile_service_screen.dart';
@@ -113,6 +114,8 @@ Route generatedRoute(RouteSettings settings) {
       return _createRoute(const MyRequestsScreen());
     case AppRoute.ProjectScreen:
       return _createRoute(const ProjectsScreen());
+    case AppRoute.VillaInspectionScreen:
+      return _createRoute(const VillaInspectionScreen());
     default:
       return _createRoute(
         const Scaffold(body: Center(child: Text('No Route Found'))),

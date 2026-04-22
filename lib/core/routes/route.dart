@@ -36,4 +36,5 @@ class AppRoute {
   static const String myBooKingProvider = "MyBooKingProvider";
   static const String MyRequestsScreen = "MyRequestsScreen";
   static const String ProjectScreen = "ProjectScreen";
+  static const String VillaInspectionScreen = "VillaInspectionScreen";
 }

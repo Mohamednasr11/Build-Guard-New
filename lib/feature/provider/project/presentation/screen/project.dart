@@ -1,3 +1,4 @@
+import 'package:build_guard/core/constant/color_const.dart';
 import 'package:build_guard/feature/provider/project/data/model/project_modle.dart';
 import 'package:build_guard/feature/provider/project/presentation/widget/project_card.dart';
 import 'package:flutter/material.dart';
@@ -45,54 +46,59 @@ class _ProjectsScreenState extends State<ProjectsScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFFF5F5F5),
-      appBar: AppBar(
-        title: const Text(
-          "Projects",
-          style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
-        ),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        centerTitle: true,
-      ),
-      body: Column(
-        children: [
-          // الـ Custom TabBar
-          Container(
-            margin: const EdgeInsets.all(16),
-            padding: const EdgeInsets.all(4),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: TabBar(
-              controller: _tabController,
-              indicator: BoxDecoration(
-                color: const Color(0xFF0D3B66),
-                borderRadius: BorderRadius.circular(10),
+    return SafeArea(
+      child: Scaffold(
+        backgroundColor: AppColors.backgroundColor,
+        body: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 24),
+          child: Column(
+            children: [
+              Text(
+                "My Projects",
+                style: TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.w700,
+                  color: Colors.black87,
+                ),
               ),
-              labelColor: Colors.white,
-              unselectedLabelColor: Colors.grey,
-              indicatorSize: TabBarIndicatorSize.tab,
-              tabs: const [
-                Tab(text: "Ongoing"),
-                Tab(text: "Completed"),
-                Tab(text: "Cancelled"),
-              ],
-            ),
+              SizedBox(height: 32),
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: TabBar(
+                  dividerColor: Colors.transparent,
+                  controller: _tabController,
+                  indicator: BoxDecoration(
+                    color: const Color(0xFF0D3B66),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  labelColor: Colors.white,
+                  unselectedLabelColor: Colors.grey,
+                  indicatorSize: TabBarIndicatorSize.tab,
+                  tabs: const [
+                    Tab(text: "Ongoing"),
+                    Tab(text: "Completed"),
+                    Tab(text: "Cancelled"),
+                  ],
+                ),
+              ),
+              SizedBox(height: 32),
+              Expanded(
+                child: TabBarView(
+                  controller: _tabController,
+                  children: [
+                    _buildProjectList(ProjectStatus.ongoing),
+                    _buildProjectList(ProjectStatus.completed),
+                    _buildProjectList(ProjectStatus.cancelled),
+                  ],
+                ),
+              ),
+            ],
           ),
-          Expanded(
-            child: TabBarView(
-              controller: _tabController,
-              children: [
-                _buildProjectList(ProjectStatus.ongoing),
-                _buildProjectList(ProjectStatus.completed),
-                _buildProjectList(ProjectStatus.cancelled),
-              ],
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
