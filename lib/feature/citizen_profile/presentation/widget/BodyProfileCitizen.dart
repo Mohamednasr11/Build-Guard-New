@@ -1,12 +1,11 @@
 import 'package:build_guard/core/routes/route.dart';
 import 'package:build_guard/feature/auth/logout/cubit/logout_cubit.dart';
-
 import 'package:build_guard/feature/citizen_profile/presentation/widget/ProfileMenuTile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
-
-import '../../../../core/storage/secure_storage_service.dart';
+import 'package:skeletonizer/skeletonizer.dart';
+import '../cubit/profile_cubit.dart';
 
 class BodyProfileCitizen extends StatefulWidget {
   const BodyProfileCitizen({super.key});
@@ -16,92 +15,87 @@ class BodyProfileCitizen extends StatefulWidget {
 }
 
 class _BodyProfileCitizenState extends State<BodyProfileCitizen> {
-  String fullName = "Guest";
-  String email = "Guest123@gmail.com";
-
   @override
   void initState() {
     super.initState();
-    _loadPersonalData();
-  }
-
-  Future<void> _loadPersonalData() async {
-    final savedFullName = await SecureStorageService.getFullName();
-    final savedEmail = await SecureStorageService.getEmail();
-    if (mounted) {
-      setState(() {
-        fullName = savedFullName ?? fullName;
-        email = savedEmail ?? email;
-      });
-    }
+    context.read<ProfileCubit>().getProfile();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      child: Column(
-        children: [
-          // صورة البروفايل
-          Center(
-            child: Stack(
+    return BlocBuilder<ProfileCubit, ProfileState>(
+      builder: (context, state) {
+        final bool isLoading = state is ProfileLoading;
+        final profile = (state is ProfileSuccess) ? state.profileData : null;
+
+        return Skeletonizer(
+          enabled: isLoading,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            child: Column(
               children: [
-                CircleAvatar(
-                  radius: 50,
-                  backgroundImage: AssetImage("assets/images/person.png"),
-                ),
-                Positioned(
-                  bottom: 0,
-                  right: 0,
-                  child: Container(
-                    padding: EdgeInsets.all(4),
-                    decoration: BoxDecoration(
-                      color: Colors.grey[400],
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(Icons.edit, size: 18, color: Colors.white),
+                Center(
+                  child: Stack(
+                    children: [
+                      const CircleAvatar(
+                        radius: 50,
+                        backgroundImage: AssetImage("assets/images/person.png"),
+                      ),
+                      Positioned(
+                        bottom: 0,
+                        right: 0,
+                        child: Container(
+                          padding: const EdgeInsets.all(4),
+                          decoration: BoxDecoration(
+                            color: Colors.grey[400],
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Icon(Icons.edit, size: 18, color: Colors.white),
+                        ),
+                      ),
+                    ],
                   ),
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  profile?.fullName ?? "User Full Name",
+                  style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                ),
+                Text(
+                  profile?.email ?? "user.email@example.com",
+                  style: const TextStyle(color: Colors.grey),
+                ),
+                const SizedBox(height: 30),
+
+                ProfileMenuTile(
+                  icon: "assets/icon/personal.svg",
+                  title: "Personal Details",
+                  onTap: () {
+                    Navigator.pushNamed(context, AppRoute.personalDetails);
+                  },
+                ),
+                ProfileMenuTile(
+                  icon: "assets/icon/setting.svg",
+                  title: "Settings",
+                  onTap: () {
+                    Navigator.pushNamed(context, AppRoute.settingsScreen);
+                  },
+                ),
+                ProfileMenuTile(
+                  icon: "assets/icon/logout.svg",
+                  title: "Log Out",
+                  iconColor: Colors.red,
+                  textColor: Colors.red,
+                  onTap: () => _showLogoutDialog(context),
                 ),
               ],
             ),
           ),
-          SizedBox(height: 12),
-          Text(
-            fullName,
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-          ),
-          Text(email, style: TextStyle(color: Colors.grey)),
-          SizedBox(height: 30),
-
-          // القائمة
-          ProfileMenuTile(
-            icon: "assets/icon/personal.svg",
-            title: "Personal Details",
-            onTap: () {
-              Navigator.pushNamed(context, AppRoute.personalDetails);
-            },
-          ),
-          ProfileMenuTile(
-            icon: "assets/icon/setting.svg",
-
-            title: "Settings",
-            onTap: () {
-              Navigator.pushNamed(context, AppRoute.settingsScreen);
-            },
-          ),
-          ProfileMenuTile(
-            icon: "assets/icon/logout.svg",
-            title: "Log Out",
-            iconColor: Colors.red,
-            textColor: Colors.red,
-            onTap: () => _showLogoutDialog(context),
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 
-  // // حقل الإدخال المخصص
   void _showLogoutDialog(BuildContext context) {
     showDialog(
       context: context,
@@ -117,9 +111,9 @@ class _BodyProfileCitizenState extends State<BodyProfileCitizen> {
               );
             } else if (state is LogoutFailure) {
               Navigator.pop(context);
-              ScaffoldMessenger.of(
-                context,
-              ).showSnackBar(SnackBar(content: Text(state.errorMessage)));
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(state.errorMessage)),
+              );
             }
           },
           builder: (context, state) {

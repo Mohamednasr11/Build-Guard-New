@@ -6,6 +6,7 @@ class CustomTextFiled extends StatefulWidget {
   final TextEditingController? controller;
   final IconData? suffixIcon;
   final TextInputType keyboardType;
+  final bool readOnlyType;
 
   final bool isPassword;
   final String? Function(String?)? validator;
@@ -15,6 +16,7 @@ class CustomTextFiled extends StatefulWidget {
     required this.hintText,
     this.suffixIcon,
     required this.keyboardType,
+    this.readOnlyType=false,
 
     this.isPassword = false,
     this.validator,
@@ -50,6 +52,7 @@ class _CustomTextFiledState extends State<CustomTextFiled> {
             },
 
             //controller: controller,
+            readOnly: widget.readOnlyType,
             keyboardType: widget.keyboardType,
             obscureText: widget.isPassword ? _isHidden : false,
             decoration: InputDecoration(

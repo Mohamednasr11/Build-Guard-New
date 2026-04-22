@@ -109,12 +109,6 @@ Route generatedRoute(RouteSettings settings) {
       return _createRoute(Schedule());
     case AppRoute.BodyHomeProvider:
       return _createRoute(BodyHomeProvider());
-    case AppRoute.personalDetails:
-      return _createRoute(const PersonalDetails());
-    case AppRoute.myBooKingProvider:
-      return _createRoute(const MyBooKingProvider());
-    case AppRoute.HomeProvider:
-      return _createRoute(const HomeProvider());
     case AppRoute.MyRequestsScreen:
       return _createRoute(const MyRequestsScreen());
     case AppRoute.ProjectScreen:

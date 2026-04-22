@@ -1,3 +1,4 @@
+import 'package:build_guard/core/models/provider_response.dart';
 import 'package:build_guard/core/network_service/api_result.dart';
 import 'package:build_guard/core/network_service/api_services.dart';
 import 'package:build_guard/feature/provider/home/data/model/provider_request_body.dart';
@@ -9,7 +10,7 @@ class ProviderRepo {
 
   ProviderRepo(this._apiServices);
 
-  Future<ApiResult<ProviderRequestBody>> createProviderAccount(
+  Future<ApiResult<ProviderResponse>> createProviderAccount(
     ProviderRequestBody providerRequestBody,
   ) async {
     try {

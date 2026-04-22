@@ -41,47 +41,51 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyAL-oal2073aIg9SE86hk1oXOjT_T7PG0k',
-    appId: '1:876929214358:web:cb85ceb12fd05119159fb7',
-    messagingSenderId: '876929214358',
-    projectId: 'build-me-c563b',
-    authDomain: 'build-me-c563b.firebaseapp.com',
-    storageBucket: 'build-me-c563b.firebasestorage.app',
+    apiKey: 'AIzaSyBQqcPP03If3eS9T8u2qkqjRUIM-OzRMB0',
+    appId: '1:413623608993:web:fa8acc91ed65e80fee32e0',
+    messagingSenderId: '413623608993',
+    projectId: 'buuld-gaurd',
+    authDomain: 'buuld-gaurd.firebaseapp.com',
+    storageBucket: 'buuld-gaurd.firebasestorage.app',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyAots4BPxOJDAInjGo9zzLEdPc9jaA03C4',
-    appId: '1:876929214358:android:0cb609f902e44d1f159fb7',
-    messagingSenderId: '876929214358',
-    projectId: 'build-me-c563b',
-    storageBucket: 'build-me-c563b.firebasestorage.app',
+    apiKey: 'AIzaSyB8gj4Ccw0QY8P4AmCRroYJkc6OU9-FmpY',
+    appId: '1:413623608993:android:5ef5f0226f22f3f1ee32e0',
+    messagingSenderId: '413623608993',
+    projectId: 'buuld-gaurd',
+    storageBucket: 'buuld-gaurd.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyBpyasNm8BD6vPE-bXkhCbTwtsFe8auhuE',
-    appId: '1:876929214358:ios:b708880135d27fee159fb7',
-    messagingSenderId: '876929214358',
-    projectId: 'build-me-c563b',
-    storageBucket: 'build-me-c563b.firebasestorage.app',
+    apiKey: 'AIzaSyDFYVmJBp5wX93eFHtwMo8KLImX6XR__ns',
+    appId: '1:413623608993:ios:3af92afcac8ac2c7ee32e0',
+    messagingSenderId: '413623608993',
+    projectId: 'buuld-gaurd',
+    storageBucket: 'buuld-gaurd.firebasestorage.app',
+    androidClientId: '413623608993-u09m5gjoo1vn9mahsmh7bhc7rs6c7onm.apps.googleusercontent.com',
+    iosClientId: '413623608993-ibmgopumoama6k59p4c5j8ls3qtkjsb4.apps.googleusercontent.com',
     iosBundleId: 'com.example.buildGuard',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyBpyasNm8BD6vPE-bXkhCbTwtsFe8auhuE',
-    appId: '1:876929214358:ios:b708880135d27fee159fb7',
-    messagingSenderId: '876929214358',
-    projectId: 'build-me-c563b',
-    storageBucket: 'build-me-c563b.firebasestorage.app',
+    apiKey: 'AIzaSyDFYVmJBp5wX93eFHtwMo8KLImX6XR__ns',
+    appId: '1:413623608993:ios:3af92afcac8ac2c7ee32e0',
+    messagingSenderId: '413623608993',
+    projectId: 'buuld-gaurd',
+    storageBucket: 'buuld-gaurd.firebasestorage.app',
+    androidClientId: '413623608993-u09m5gjoo1vn9mahsmh7bhc7rs6c7onm.apps.googleusercontent.com',
+    iosClientId: '413623608993-ibmgopumoama6k59p4c5j8ls3qtkjsb4.apps.googleusercontent.com',
     iosBundleId: 'com.example.buildGuard',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyAL-oal2073aIg9SE86hk1oXOjT_T7PG0k',
-    appId: '1:876929214358:web:0b9498fd8c33963a159fb7',
-    messagingSenderId: '876929214358',
-    projectId: 'build-me-c563b',
-    authDomain: 'build-me-c563b.firebaseapp.com',
-    storageBucket: 'build-me-c563b.firebasestorage.app',
+    apiKey: 'AIzaSyBQqcPP03If3eS9T8u2qkqjRUIM-OzRMB0',
+    appId: '1:413623608993:web:168cfe20f5bbae93ee32e0',
+    messagingSenderId: '413623608993',
+    projectId: 'buuld-gaurd',
+    authDomain: 'buuld-gaurd.firebaseapp.com',
+    storageBucket: 'buuld-gaurd.firebasestorage.app',
   );
 
 }

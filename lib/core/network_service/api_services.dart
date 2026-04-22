@@ -1,4 +1,4 @@
-import 'package:build_guard/feature/provider/home/data/model/provider_request_body.dart';
+import 'package:build_guard/feature/auth/verify/data/model/verify_request_body.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/error_logger.dart';
 import 'package:retrofit/http.dart';
@@ -6,9 +6,13 @@ import 'package:retrofit/http.dart';
 import '../../feature/auth/SignUp/data/model/sign_up_request_body.dart';
 import '../../feature/auth/login/data/model/login_request_body.dart';
 import '../../feature/auth/login/data/model/login_with_google_request_body.dart';
+import '../../feature/auth/reset_password/data/model/reset_password_request_body.dart';
+import '../../feature/citizen_profile/data/model/profile_request_body.dart';
+import '../../feature/provider/home/data/model/provider_request_body.dart';
 import '../models/auth_response.dart';
 import '../models/message_response.dart';
-import 'api_constants.dart';
+import '../models/provider_response.dart';
+import 'api_endpoints.dart';
 
 part 'api_services.g.dart';
 
@@ -16,6 +20,7 @@ part 'api_services.g.dart';
 abstract class ApiServices {
   factory ApiServices(Dio dio, {String baseUrl}) = _ApiServices;
 
+  /// ─── Auth ───────────────────────────────────────────
   @POST(ApiEndpoints.signUp)
   Future<AuthResponse> signUp(@Body() SignUpRequestBody body);
 
@@ -28,16 +33,30 @@ abstract class ApiServices {
   );
 
   @POST(ApiEndpoints.verify)
-  Future<MessageResponse> verify();
+  Future<MessageResponse> verify(@Body() VerifyRequestBody body);
+
+  @POST(ApiEndpoints.resetPassword)
+  Future<MessageResponse> resetPassword(@Body() ResetPasswordRequestBody body);
 
   @POST(ApiEndpoints.logout)
   Future<MessageResponse> logout();
 
-  @POST(ApiEndpoints.resetPassword)
-  Future<MessageResponse> resetPassword();
+  /// Profile (User)
+  @GET(ApiEndpoints.getProfile)
+  Future<AuthResponse> getProfile();
 
+  @PUT(ApiEndpoints.updateProfile)
+  Future<AuthResponse> updateProfile(@Body() ProfileRequestBody body);
+
+  @POST(ApiEndpoints.updatePassword)
+  Future<AuthResponse> updatePassword(@Body() ProfileRequestBody body);
+
+  @POST(ApiEndpoints.deactivateProfile)
+  Future<AuthResponse> deactivateProfile(@Body() ProfileRequestBody body);
+
+  /// ─── Provider ───────────────────────────────────────
   @POST(ApiEndpoints.createProviderAccount)
-  Future<ProviderRequestBody> createProviderAccount(
-    @Body() ProviderRequestBody providerRequestBody,
+  Future<ProviderResponse> createProviderAccount(
+    @Body() ProviderRequestBody body,
   );
 }

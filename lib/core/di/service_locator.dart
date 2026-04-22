@@ -10,6 +10,8 @@ import '../../feature/auth/login/data/repo/login_repo.dart';
 import '../../feature/auth/login/login_cubit/login_cubit.dart';
 import '../../feature/auth/logout/cubit/logout_cubit.dart';
 import '../../feature/auth/logout/data/repo.dart';
+import '../../feature/citizen_profile/data/repos/profile_repo.dart';
+import '../../feature/citizen_profile/presentation/cubit/profile_cubit.dart';
 import '../../feature/provider/home/data/repo/provider_repo.dart';
 import '../../feature/reports/data/repo/report_repo.dart';
 import '../../feature/reports/presentation/cubit/report_library_cubit.dart';
@@ -38,11 +40,16 @@ class ServiceLocator {
     getIt.registerLazySingleton<LogoutRepo>(
       () => LogoutRepo(getIt<ApiServices>()),
     );
+    getIt.registerLazySingleton<ProfileRepo>(
+      () => ProfileRepo(getIt<ApiServices>()),
+    );
+
 
     /// Cubits
     getIt.registerFactory<SignUpCubit>(() => SignUpCubit(getIt<SignUpRepo>()));
     getIt.registerFactory<ThemeCubit>(() => ThemeCubit());
     getIt.registerFactory<LoginCubit>(() => LoginCubit(getIt<LoginRepo>()));
+    getIt.registerFactory<ProfileCubit>(() => ProfileCubit(getIt<ProfileRepo>()));
     getIt.registerFactory<LogoutCubit>(() => LogoutCubit(getIt<LogoutRepo>()));
     getIt.registerFactory<ReportLibraryCubit>(
       () => ReportLibraryCubit(getIt<ReportRepo>()),

@@ -1,8 +1,8 @@
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
-import 'package:build_guard/core/network_service/api_constants.dart';
 import 'package:dio/dio.dart';
 
 import '../storage/secure_storage_service.dart';
+import 'api_endpoints.dart';
 
 class DioFactory {
   DioFactory._();
@@ -27,8 +27,9 @@ class DioFactory {
       InterceptorsWrapper(
         onRequest: (options, handler) async {
           final token = await SecureStorageService.getToken();
-          if (token != null) {
+          if (token != null&&token.isNotEmpty) {
             options.headers['Authorization'] = 'Bearer $token';
+            print("--- Current Token in Interceptor: $token ---");
           }
           handler.next(options);
         },

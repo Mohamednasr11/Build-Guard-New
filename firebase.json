@@ -1,1 +1,25 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"build-me-c563b","appId":"1:876929214358:android:0cb609f902e44d1f159fb7","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"build-me-c563b","configurations":{"android":"1:876929214358:android:0cb609f902e44d1f159fb7","ios":"1:876929214358:ios:b708880135d27fee159fb7","macos":"1:876929214358:ios:b708880135d27fee159fb7","web":"1:876929214358:web:cb85ceb12fd05119159fb7","windows":"1:876929214358:web:0b9498fd8c33963a159fb7"}}}}}}
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "buuld-gaurd",
+          "appId": "1:413623608993:android:5ef5f0226f22f3f1ee32e0",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "buuld-gaurd",
+          "configurations": {
+            "android": "1:413623608993:android:5ef5f0226f22f3f1ee32e0",
+            "ios": "1:413623608993:ios:3af92afcac8ac2c7ee32e0",
+            "macos": "1:413623608993:ios:3af92afcac8ac2c7ee32e0",
+            "web": "1:413623608993:web:fa8acc91ed65e80fee32e0",
+            "windows": "1:413623608993:web:168cfe20f5bbae93ee32e0"
+          }
+        }
+      }
+    }
+  }
+}

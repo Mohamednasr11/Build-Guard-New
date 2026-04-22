@@ -1,5 +1,4 @@
 import 'package:build_guard/core/constant/color_const.dart';
-import 'package:build_guard/core/routes/route.dart';
 import 'package:flutter/material.dart';
 
 class SuccessScreen extends StatelessWidget {
@@ -13,7 +12,6 @@ class SuccessScreen extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              // الـ Icon الأصفر المميز في الديزاين
               Container(
                 width: 100,
                 height: 100,
