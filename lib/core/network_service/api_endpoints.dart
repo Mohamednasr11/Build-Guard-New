@@ -3,7 +3,7 @@ class ApiEndpoints {
 
   static const String baseUrl = 'https://bonyankop.runasp.net';
 
-  /// User (Auth) — relative paths فقط
+  /// User (Auth)
   static const String signUp = '/api/User/signup';
   static const String logIn = '/api/User/login';
   static const String socialLoginWithGoogle = '/api/User/social-login';

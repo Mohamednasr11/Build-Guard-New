@@ -11,14 +11,14 @@ ProviderRequestBody _$ProviderRequestBodyFromJson(Map<String, dynamic> json) =>
       providerType: (json['providerType'] as num?)?.toInt(),
       businessName: json['businessName'] as String?,
       description: json['description'] as String?,
-      servicesOffered: (json['servicesOffered'] as List<dynamic>)
-          .map((e) => e as String?)
+      servicesOffered: (json['servicesOffered'] as List<dynamic>?)
+          ?.map((e) => e as String)
           .toList(),
-      certifications: (json['certifications'] as List<dynamic>)
-          .map((e) => e as String?)
+      certifications: (json['certifications'] as List<dynamic>?)
+          ?.map((e) => e as String)
           .toList(),
-      coverageAreas: (json['coverageAreas'] as List<dynamic>)
-          .map((e) => e as String?)
+      coverageAreas: (json['coverageAreas'] as List<dynamic>?)
+          ?.map((e) => e as String)
           .toList(),
       licenseNumber: json['licenseNumber'] as String?,
       yearsOfExperience: (json['yearsOfExperience'] as num?)?.toInt(),

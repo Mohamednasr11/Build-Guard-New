@@ -55,7 +55,6 @@ class _CustomBodySingUpState extends State<CustomBodySingUp> {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(content: Text('Account created successfully! Please log in.')),
             );
-            // Navigate to Login screen as per user's flow
             Navigator.pushReplacementNamed(context, AppRoute.logInScreen);
           } else if (state is SignUpFailure) {
             ScaffoldMessenger.of(context).showSnackBar(
