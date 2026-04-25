@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/widget/CustomInfoRow.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/widget/GaugePainter.dart';
-import 'package:build_guard/feature/AiAnalysis/data/model/AnalysisResultModel.dart';
+import 'package:build_guard/feature/AiAnalysis/data/model/analysis_result_model.dart';
 
 class BuildResultCard extends StatefulWidget {
   final AnalysisResultModel dataModel;
@@ -20,9 +20,8 @@ class _BuildResultCardState extends State<BuildResultCard>
   @override
   void initState() {
     super.initState();
-    // إعداد الأنميشن ليتم تنفيذه داخل الكارت بشكل مستقل
     _controller = AnimationController(
-      duration: const Duration(seconds: 2),
+      duration: const Duration(seconds: 1),
       vsync: this,
     );
 
@@ -76,7 +75,6 @@ class _BuildResultCardState extends State<BuildResultCard>
                         animation: _scoreAnimation,
                         builder: (context, child) {
                           return CustomPaint(
-                            // استخدام constraints لضمان التجاوب إذا تغير الحجم الأب
                             size: Size(
                               constraints.maxWidth,
                               constraints.maxHeight,
@@ -109,14 +107,13 @@ class _BuildResultCardState extends State<BuildResultCard>
 
                 const SizedBox(height: 25),
 
-                // 3. تفاصيل التحليل (Custom Info Rows)
                 CustomInfoRow(
                   svgPath: "assets/icon/Risk.svg",
                   title: "Risk Score",
                   value: "${_scoreAnimation.value.toInt()}",
                   iconColor: widget.dataModel.color,
-                  titleColor: widget.dataModel.color, // لون العنوان
-                  valueColor: widget.dataModel.color, // لون القيمة (الرقم)
+                  titleColor: widget.dataModel.color,
+                  valueColor: widget.dataModel.color,
                 ),
 
                 const Divider(height: 24, thickness: 0.8),

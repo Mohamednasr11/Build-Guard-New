@@ -2,7 +2,7 @@ import 'package:build_guard/core/constant/color_const.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
-import '../../data/model/AnalysisResultModel.dart';
+import '../../data/model/analysis_result_model.dart';
 
 class CustomHeaderSectionFullReport extends StatelessWidget {
   final String title;

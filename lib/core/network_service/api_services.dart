@@ -1,8 +1,10 @@
+import 'package:build_guard/feature/AiAnalysis/data/model/image_request_body.dart';
 import 'package:build_guard/feature/auth/verify/data/model/verify_request_body.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/error_logger.dart';
 import 'package:retrofit/http.dart';
 
+import '../../feature/AiAnalysis/data/model/analysis_result_model.dart';
 import '../../feature/auth/SignUp/data/model/sign_up_request_body.dart';
 import '../../feature/auth/login/data/model/login_request_body.dart';
 import '../../feature/auth/login/data/model/login_with_google_request_body.dart';
@@ -41,7 +43,7 @@ abstract class ApiServices {
   @POST(ApiEndpoints.logout)
   Future<MessageResponse> logout();
 
-  /// Profile (User)
+  /// ─── Profile ────────────────────────────────────────
   @GET(ApiEndpoints.getProfile)
   Future<AuthResponse> getProfile();
 
@@ -53,6 +55,19 @@ abstract class ApiServices {
 
   @POST(ApiEndpoints.deactivateProfile)
   Future<AuthResponse> deactivateProfile(@Body() ProfileRequestBody body);
+
+  /// ─── Diagnostic ─────────────────────────────────────
+  @POST(ApiEndpoints.analyzeImage)
+  Future<AnalysisResultModel> analysisImage(@Body() AnalysisImageRequestBody body);
+
+  @GET(ApiEndpoints.getRecentDiagnostic)
+  Future<List<AnalysisResultModel>> getRecentDiagnostic();
+
+  @GET(ApiEndpoints.diagnosticById)
+  Future<AnalysisResultModel> getDiagnosticById(@Path("id") String id);
+
+  @GET(ApiEndpoints.getMyDiagnostic)
+  Future<List<AnalysisResultModel>> getMyDiagnostic();
 
   /// ─── Provider ───────────────────────────────────────
   @POST(ApiEndpoints.createProviderAccount)

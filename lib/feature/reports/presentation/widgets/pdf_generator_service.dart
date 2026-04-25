@@ -6,7 +6,7 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:open_filex/open_filex.dart';
 
-import '../../../AiAnalysis/data/model/AnalysisResultModel.dart';
+import '../../../AiAnalysis/data/model/analysis_result_model.dart';
 
 class PdfGeneratorService {
   Future<File> generateAndSave(AnalysisResultModel report) async {
@@ -14,6 +14,14 @@ class PdfGeneratorService {
 
     final font = await rootBundle.load("assets/fonts/Roboto-Regular.ttf");
     final ttf = pw.Font.ttf(font);
+    pw.MemoryImage? reportImage;
+    if (report.imagePath != null && report.imagePath!.isNotEmpty) {
+      final imageFile = File(report.imagePath!);
+      if (await imageFile.exists()) {
+        final bytes = await imageFile.readAsBytes();
+        reportImage = pw.MemoryImage(bytes);
+      }
+    }
 
     pdf.addPage(
       pw.Page(
@@ -29,7 +37,7 @@ class PdfGeneratorService {
               _buildRiskSection(report, ttf),
               pw.SizedBox(height: 24),
               _buildRecommendation(report, ttf),
-              pw.Spacer(),
+              if (reportImage != null) _buildImageSection(reportImage, ttf),              pw.Spacer(),
               _buildFooter(ttf),
             ],
           );
@@ -40,7 +48,6 @@ class PdfGeneratorService {
     return await _saveAndOpenFile(pdf, report.id);
   }
 
-  // ─── UI Sections ─────────────────────────────
 
   pw.Widget _buildHeader(pw.Font ttf) {
     return pw.Container(
@@ -179,8 +186,8 @@ class PdfGeneratorService {
           ),
           child: pw.Text(
             isDiy
-                ? '✓ This issue is suitable for DIY repair.'
-                : '⚠ Professional inspection required.',
+                ? ' This issue is suitable for DIY repair.'
+                : ' Professional inspection required.',
             style: pw.TextStyle(font: ttf, fontSize: 12),
           ),
         ),
@@ -266,5 +273,30 @@ class PdfGeneratorService {
     await OpenFilex.open(file.path);
 
     return file;
+  }
+
+  pw.Widget _buildImageSection(pw.MemoryImage image, pw.Font ttf) {
+    return pw.Column(
+      crossAxisAlignment: pw.CrossAxisAlignment.start,
+      children: [
+        _sectionTitle('Captured Analysis Image', ttf),
+        pw.SizedBox(height: 10),
+        pw.Center(
+          child: pw.Container(
+            height: 220,
+            width: double.infinity,
+            decoration: pw.BoxDecoration(
+              border: pw.Border.all(color: PdfColors.grey300, width: 1),
+              borderRadius: pw.BorderRadius.circular(8),
+            ),
+            child: pw.ClipRRect(
+              horizontalRadius: 8,
+              verticalRadius: 8,
+              child: pw.Image(image, fit: pw.BoxFit.cover),
+            ),
+          ),
+        ),
+      ],
+    );
   }
 }

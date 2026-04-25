@@ -1,5 +1,5 @@
 import 'package:build_guard/core/constant/color_const.dart';
-import 'package:build_guard/feature/AiAnalysis/data/model/AnalysisResultModel.dart';
+import 'package:build_guard/feature/AiAnalysis/data/model/analysis_result_model.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/widget/UPBageAnalysisResult.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/widget/body_result_analysis.dart';
 import 'package:flutter/material.dart';

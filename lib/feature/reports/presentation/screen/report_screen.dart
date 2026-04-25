@@ -181,6 +181,7 @@ class _ReportLibraryView extends StatelessWidget {
                             }
                           }
 
+                          if(!context.mounted)return;
                           Navigator.pop(context, {
                             'path': report.imagePath ?? '',
                             'name': report.name ?? 'AI Analysis',

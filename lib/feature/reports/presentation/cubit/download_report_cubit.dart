@@ -1,5 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../AiAnalysis/data/model/AnalysisResultModel.dart';
+import '../../../AiAnalysis/data/model/analysis_result_model.dart';
 import '../widgets/pdf_generator_service.dart';
 import 'download_report_state.dart';
 

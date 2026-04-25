@@ -1,5 +1,5 @@
 import 'package:build_guard/core/constant/images_const.dart';
-import 'package:build_guard/feature/AiAnalysis/data/model/AnalysisResultModel.dart';
+import 'package:build_guard/feature/AiAnalysis/data/model/analysis_result_model.dart';
 import 'package:build_guard/feature/reports/presentation/widgets/status_report.dart';
 import 'package:build_guard/feature/reports/presentation/widgets/thumbnail_image_widget.dart';
 import 'package:flutter/material.dart';
@@ -144,7 +144,7 @@ class ReportCard extends StatelessWidget {
 
   void _showRenameDialog(BuildContext context) {
     final controller = TextEditingController(
-      text: report.name ?? 'Ai Building Analysis',
+      text: report.name ?? 'Ai Analysis',
     );
     showDialog(
       context: context,

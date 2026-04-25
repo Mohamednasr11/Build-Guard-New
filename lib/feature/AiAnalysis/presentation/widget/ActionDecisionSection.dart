@@ -1,4 +1,4 @@
-import 'package:build_guard/feature/AiAnalysis/data/model/AnalysisResultModel.dart';
+import 'package:build_guard/feature/AiAnalysis/data/model/analysis_result_model.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/widget/StatusActionCard.dart';
 import 'package:flutter/material.dart';
 

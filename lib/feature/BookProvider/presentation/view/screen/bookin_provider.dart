@@ -43,7 +43,7 @@ class MyBooKingProvider extends StatelessWidget {
 }
 
 class _MyRequestsView extends StatelessWidget {
-  const _MyRequestsView({super.key});
+  const _MyRequestsView();
 
   @override
   Widget build(BuildContext context) {

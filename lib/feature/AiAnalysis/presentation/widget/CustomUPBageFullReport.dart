@@ -3,7 +3,7 @@ import 'package:build_guard/feature/AiAnalysis/presentation/widget/CustomHeaderS
 import 'package:build_guard/feature/reports/data/repo/report_repo.dart';
 import 'package:flutter/material.dart';
 
-import '../../data/model/AnalysisResultModel.dart';
+import '../../data/model/analysis_result_model.dart';
 
 class CustomUPBageFullReport extends StatelessWidget {
   final AnalysisResultModel reportsData;

@@ -23,9 +23,10 @@ class ApiEndpoints {
   static const String getRecentDiagnostic = '/api/Diagnostic/recent';
   static const String getStatistics = '/api/Diagnostic/statistics';
 
-  static String getDiagnosticById(String id) => '/api/Diagnostic/$id';
-  static String getByRiskLevel(String level) => '/api/Diagnostic/risk-level/$level';
-  static String getByCategory(String category) => '/api/Diagnostic/by-category/$category';
+  // Constants for Path parameters
+  static const String diagnosticById = '/api/Diagnostic/{id}';
+  static const String diagnosticByRiskLevel = '/api/Diagnostic/risk-level/{level}';
+  static const String diagnosticByCategory = '/api/Diagnostic/by-category/{category}';
 
   /// Provider
   static const String createProviderAccount = '/api/ProviderProfile';

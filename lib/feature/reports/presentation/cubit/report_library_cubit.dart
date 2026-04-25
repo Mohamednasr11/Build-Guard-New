@@ -1,4 +1,4 @@
-import 'package:build_guard/feature/AiAnalysis/data/model/AnalysisResultModel.dart';
+import 'package:build_guard/feature/AiAnalysis/data/model/analysis_result_model.dart';
 import 'package:build_guard/feature/reports/data/repo/report_repo.dart';
 import 'package:build_guard/feature/reports/domain/filter_sort_enums.dart';
 import 'package:equatable/equatable.dart';

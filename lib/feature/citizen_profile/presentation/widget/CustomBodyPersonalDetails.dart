@@ -21,8 +21,9 @@ class _CustomBodyPersonalDetailsState extends State<CustomBodyPersonalDetails> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
 
-  final String _defaultName = "medo";
-  final String _defaultEmail = "medonasr324@gmail.com";
+  final String _defaultName = "guest";
+  final String _defaultEmail = "guest123@gmail.com";
+  final String _defaultPassword = "guest123";
 
   @override
   void initState() {
@@ -33,9 +34,11 @@ class _CustomBodyPersonalDetailsState extends State<CustomBodyPersonalDetails> {
     if (currentState is ProfileSuccess) {
       _nameController.text = currentState.profileData.fullName ?? _defaultName;
       _emailController.text = currentState.profileData.email ?? _defaultEmail;
+      _passwordController.text = currentState.profileData.password ?? _defaultPassword;
     } else {
       _nameController.text = _defaultName;
       _emailController.text = _defaultEmail;
+      _passwordController.text = _defaultPassword;
       cubit.getProfile();
     }
   }
@@ -55,11 +58,13 @@ class _CustomBodyPersonalDetailsState extends State<CustomBodyPersonalDetails> {
         if (state is ProfileSuccess) {
           _nameController.text = state.profileData.fullName ?? _defaultName;
           _emailController.text = state.profileData.email ?? _defaultEmail;
+          _passwordController.text = state.profileData.password ?? _defaultPassword;
         }
 
         if (state is ProfileFailure) {
           _nameController.text = _defaultName;
           _emailController.text = _defaultEmail;
+          _passwordController.text = _defaultPassword;
           
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
@@ -150,9 +155,9 @@ class _CustomBodyPersonalDetailsState extends State<CustomBodyPersonalDetails> {
                 const CustomTitleTextFiledLogin(title: "Password"),
                 const SizedBox(height: 12),
                 CustomTextFiled(
-                  readOnlyType: true,
+                  readOnlyType: false,
                   controller: _passwordController,
-                  hintText: "Enter new password",
+                  hintText: "Enter Password",
                   keyboardType: TextInputType.visiblePassword,
                   isPassword: true,
                   myColor: AppColors.primaryColor,

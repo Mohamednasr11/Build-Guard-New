@@ -58,11 +58,11 @@ class _BodyProfileCitizenState extends State<BodyProfileCitizen> {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  profile?.fullName ?? "User Full Name",
+                  profile?.fullName ?? "Guest",
                   style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                 ),
                 Text(
-                  profile?.email ?? "user.email@example.com",
+                  profile?.email ?? "guest123@gmail.com",
                   style: const TextStyle(color: Colors.grey),
                 ),
                 const SizedBox(height: 30),
