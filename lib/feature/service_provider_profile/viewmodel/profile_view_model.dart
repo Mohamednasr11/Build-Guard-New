@@ -25,10 +25,11 @@ class ProfileViewModel {
   });
 
   factory ProfileViewModel.fromProvider(
-      Provider provider, {
-        String? customAbout,
-        List<String>? customSkills,
-      }) {
+    Provider provider, {
+    String? customAbout,
+    List<String>? customSkills,
+    List<String>? customPreviousWorkImages,
+  }) {
     return ProfileViewModel(
       provider: provider,
       aboutProfileProvider: AboutProfileProvider(
@@ -37,26 +38,39 @@ class ProfileViewModel {
         skills: customSkills ?? _generateSkills(provider.profession),
       ),
       reviewsProfileProvider: _generateReviews(provider.id),
-      previousWorkProfileProvider: _generatePreviousWork(provider.id),
+      previousWorkProfileProvider: customPreviousWorkImages != null
+          ? PreviousWorkProfileProvider(
+              id: provider.id,
+              images: customPreviousWorkImages,
+            )
+          : _generatePreviousWork(provider.id),
     );
   }
 
   // Computed Properties
   String get displayName => provider.name;
+
   String get displayProfession => provider.profession;
+
   String get displayLocation => provider.location ?? '';
+
   String get displayImage => provider.imageUrl;
+
   bool get hasRating => provider.rating != null;
+
   bool get isVerified => provider.isVerified;
 
   String get ratingText => ' ${provider.rating?.toStringAsFixed(1) ?? '0.0'}';
-  String get displayReviewCount => ' (${provider.reviewCount} Review${provider.reviewCount! > 1 ? 's' : ''})';
+
+  String get displayReviewCount =>
+      ' (${provider.reviewCount} Review${provider.reviewCount! > 1 ? 's' : ''})';
 
   Color get availabilityColor => provider.isAvailable
       ? AppColors.statusTextAvailableColor
       : AppColors.statusTextUnavailableColor;
 
-  String get availabilityText => provider.isAvailable ? 'Available' : 'Unavailable';
+  String get availabilityText =>
+      provider.isAvailable ? 'Available' : 'Unavailable';
 
   ProfileTab get currentTab => _currentTab;
 
@@ -70,7 +84,9 @@ class ProfileViewModel {
   }
 
   String get aboutText => aboutProfileProvider.bio;
+
   List<String> get skills => aboutProfileProvider.skills;
+
   bool get isAvailable => provider.isAvailable;
 
   static String _generateAboutText(Provider provider) {
@@ -102,18 +118,19 @@ class ProfileViewModel {
       ],
     };
 
-    return skillsByProfession[profession] ?? [
-      'Professional Work',
-      'Quality Service',
-      'Time Management',
-      'Client Satisfaction',
-    ];
+    return skillsByProfession[profession] ??
+        [
+          'Professional Work',
+          'Quality Service',
+          'Time Management',
+          'Client Satisfaction',
+        ];
   }
 
   static List<ReviewsProfileProvider> _generateReviews(String providerId) {
     return List.generate(
       5,
-          (index) => ReviewsProfileProvider(
+      (index) => ReviewsProfileProvider(
         id: 'r$index',
         userName: 'User ${index + 1}',
         rating: 4.0 + (index * 0.1),
@@ -157,19 +174,12 @@ class ProfileViewModel {
   }
 
   void bookNow(BuildContext context) {
-    Navigator.pushNamed(
-      context,
-      AppRoute.bookProvider,
-      arguments: provider,
-    );
+    Navigator.pushNamed(context, AppRoute.bookProvider, arguments: provider);
   }
 
   void startChat(BuildContext context, {bool hasActiveBooking = false}) {
     if (!hasActiveBooking) {
-      BookFirstDialog.show(
-        context,
-        onBookNow: () => bookNow(context),
-      );
+      BookFirstDialog.show(context, onBookNow: () => bookNow(context));
       return;
     }
 
@@ -179,8 +189,6 @@ class ProfileViewModel {
       arguments: ChatScreenArguments(provider: provider),
     );
   }
-
-
 }
 
 // Tab Management

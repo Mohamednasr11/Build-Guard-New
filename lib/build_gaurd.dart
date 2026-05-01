@@ -57,7 +57,7 @@ class BuildGuard extends StatelessWidget {
             ),
 
             onGenerateRoute: generatedRoute,
-            initialRoute: AppRoute.splashScreen,
+            initialRoute: AppRoute.profileProviderHome,
           );
         },
       ),

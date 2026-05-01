@@ -47,4 +47,7 @@ class AppIcons {
   static const String editDots="assets/icon/menu-dots.svg";
   static const String unSelectedReport="assets/icon/select_the_report_checkbox.svg";
   static const String selectedReport="assets/icon/selected_report.svg";
+  static const String settingProfilePro="assets/icon/settings_provider.svg";
+  static const String editProfilePro="assets/icon/edit_profile_provider.svg";
+  static const String editProfileProSuccess="assets/images/edit_profile_provider_succes.svg";
 }

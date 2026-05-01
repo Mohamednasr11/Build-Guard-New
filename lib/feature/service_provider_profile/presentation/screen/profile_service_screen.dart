@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:build_guard/feature/service_provider_profile/viewmodel/profile_view_model.dart'
     hide PreviousWorkTab, ReviewsTab, AboutTab;
 import 'package:build_guard/feature/service_provider_profile/presentation/widgets/sliver_app_bar_delegate.dart';
@@ -8,6 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/constant/images_const.dart';
+import '../../../provider/provider_profile/database/provider_database.dart';
 import '../widgets/header_section.dart';
 import '../widgets/tab_bar_section.dart';
 import '../widgets/about_tab.dart';
@@ -30,19 +33,14 @@ class ProfileProviderScreen extends StatefulWidget {
 
 class _ProfileProviderScreenState extends State<ProfileProviderScreen>
     with SingleTickerProviderStateMixin {
-  late final ProfileViewModel _viewModel;
+  ProfileViewModel? _viewModel;
   late final TabController _tabController;
+
+  bool _isLoading = true;
 
   @override
   void initState() {
     super.initState();
-
-    if (widget.provider != null) {
-      _viewModel = ProfileViewModel.fromProvider(widget.provider!);
-    } else {
-      _viewModel = ProfileViewModel.mock();
-    }
-
     _tabController = TabController(length: 3, vsync: this);
 
     SystemChrome.setSystemUIOverlayStyle(
@@ -51,6 +49,60 @@ class _ProfileProviderScreenState extends State<ProfileProviderScreen>
         statusBarIconBrightness: Brightness.dark,
       ),
     );
+    _loadData();
+  }
+
+  Future<void> _loadData() async {
+    if (widget.provider != null) {
+      setState(() {
+        _viewModel = ProfileViewModel.fromProvider(widget.provider!);
+        _isLoading = false;
+      });
+      return;
+    }
+
+    final dbData = await DatabaseHelper.instance.getProviderById(1);
+
+    if (dbData != null) {
+      List<String> userSkills = [];
+      if (dbData['skills'] != null) {
+        userSkills = List<String>.from(jsonDecode(dbData['skills']));
+      }
+
+      List<String> previousWork = [];
+      if (dbData['previous_work'] != null) {
+        previousWork = List<String>.from(jsonDecode(dbData['previous_work']));
+      }
+
+      Provider dbProvider = Provider.fromProfileModel(
+        id: dbData['id'].toString(),
+        name: dbData['name'],
+        profession: "Structural Integrity",
+        rating: 4.5,
+        location: 'Giza',
+        countReview: 120,
+        imageUrl: dbData['image'] ?? AppImages.providerImage,
+        isAvailable: true,
+        isVerified: true,
+      );
+
+      setState(() {
+        _viewModel = ProfileViewModel.fromProvider(
+          dbProvider,
+          customAbout: dbData['bio'],
+          customSkills: userSkills.isNotEmpty ? userSkills : null,
+          customPreviousWorkImages: previousWork.isNotEmpty
+              ? previousWork
+              : null,
+        );
+        _isLoading = false;
+      });
+    } else {
+      setState(() {
+        _viewModel = ProfileViewModel.mock();
+        _isLoading = false;
+      });
+    }
   }
 
   @override
@@ -61,18 +113,28 @@ class _ProfileProviderScreenState extends State<ProfileProviderScreen>
 
   @override
   Widget build(BuildContext context) {
+    if (_isLoading || _viewModel == null) {
+      return const Scaffold(
+        backgroundColor: Color(0xFFe0e0e0),
+        body: Center(
+          child: CircularProgressIndicator(color: Color(0xFF003F6B)),
+        ),
+      );
+    }
+
     return Scaffold(
       backgroundColor: const Color(0xFFe0e0e0),
       bottomNavigationBar: BlocBuilder<BookingRoleCubit, BookingRoleState>(
         builder: (context, bookingState) {
-          final hasBooking = _viewModel.provider.id.isNotEmpty &&
-              bookingState.hasActiveBookingWith(_viewModel.provider.id);
+          final hasBooking =
+              _viewModel!.provider.id.isNotEmpty &&
+              bookingState.hasActiveBookingWith(_viewModel!.provider.id);
 
           return ActionButtons(
-            onBookNow: () => _viewModel.bookNow(context),
+            onBookNow: () => _viewModel!.bookNow(context),
             onChat: () =>
-                _viewModel.startChat(context, hasActiveBooking: hasBooking),
-            isProviderAvailable: _viewModel.isAvailable,
+                _viewModel!.startChat(context, hasActiveBooking: hasBooking),
+            isProviderAvailable: _viewModel!.isAvailable,
             hasActiveBooking: hasBooking,
           );
         },
@@ -80,7 +142,17 @@ class _ProfileProviderScreenState extends State<ProfileProviderScreen>
       body: NestedScrollView(
         physics: const ClampingScrollPhysics(),
         headerSliverBuilder: (context, innerBoxIsScrolled) => [
-          SliverToBoxAdapter(child: HeaderSection(viewModel: _viewModel)),
+          SliverToBoxAdapter(
+            child: HeaderSection(
+              viewModel: _viewModel!,
+              onEditReturn: () {
+                setState(() {
+                  _isLoading = true;
+                });
+                _loadData();
+              },
+            ),
+          ),
           SliverPersistentHeader(
             pinned: true,
             delegate: SliverAppBarDelegate(
@@ -92,13 +164,15 @@ class _ProfileProviderScreenState extends State<ProfileProviderScreen>
           controller: _tabController,
           children: [
             AboutTab(
-              aboutText: _viewModel.aboutText,
-              skills: _viewModel.skills,
+              aboutText: _viewModel!.aboutText,
+              skills: _viewModel!.skills,
             ),
             PreviousWorkTab(
-              previousWork: _viewModel.previousWorkProfileProvider,
+              onSaved: ()=>_loadData(),
+              providerId: _viewModel!.provider.id,
+              previousWork: _viewModel!.previousWorkProfileProvider,
             ),
-            ReviewsTab(reviews: _viewModel.reviewsProfileProvider),
+            ReviewsTab(reviews: _viewModel!.reviewsProfileProvider),
           ],
         ),
       ),

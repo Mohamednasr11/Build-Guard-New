@@ -19,6 +19,7 @@ import 'package:build_guard/feature/provider/home/presentation/screen/home_provi
 import 'package:build_guard/feature/provider/home/presentation/widget/body_home_provider.dart';
 import 'package:build_guard/feature/provider/project/presentation/screen/inspaction.dart';
 import 'package:build_guard/feature/provider/project/presentation/screen/project.dart';
+import 'package:build_guard/feature/provider/provider_profile/presentation/screen/edit_screen.dart';
 import 'package:build_guard/feature/provider/request/presentation/screen/request.dart';
 import 'package:build_guard/feature/service_provider_profile/presentation/screen/profile_service_screen.dart';
 import 'package:build_guard/feature/auth/SignUp/presentation/view/screen/sign_up_screen.dart';
@@ -44,6 +45,8 @@ Route generatedRoute(RouteSettings settings) {
   switch (settings.name) {
     case AppRoute.splashScreen:
       return _createRoute(const SplashScreen());
+    case AppRoute.editProviderProfile:
+      return _createRoute(const EditProviderScreen());
     case AppRoute.onboarding:
       return _createRoute(const OnboardingScreen());
     case AppRoute.signUp:

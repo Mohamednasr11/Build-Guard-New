@@ -32,6 +32,7 @@ class AppRoute {
   static const String SuccessScreen = "SuccessScreen";
   static const String Schedule = "Schedule";
   static const String BodyHomeProvider = " BodyHomeProvider";
+  static const String editProviderProfile = " EditProviderScreen";
 
   static const String myBooKingProvider = "MyBooKingProvider";
   static const String MyRequestsScreen = "MyRequestsScreen";
