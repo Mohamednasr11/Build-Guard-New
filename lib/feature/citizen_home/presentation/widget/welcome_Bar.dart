@@ -1,4 +1,5 @@
 import 'package:build_guard/core/constant/color_const.dart';
+import 'package:build_guard/core/routes/route.dart';
 import 'package:flutter/material.dart';
 
 import 'package:flutter_svg/svg.dart';
@@ -89,7 +90,9 @@ class _WelcomeBarState extends State<WelcomeBar> {
                 shape: BoxShape.circle,
               ),
               child: IconButton(
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.pushNamed(context, AppRoute.notifications);
+                },
                 padding: EdgeInsets.zero,
                 icon: SvgPicture.asset(
                   'assets/icon/notification.svg',

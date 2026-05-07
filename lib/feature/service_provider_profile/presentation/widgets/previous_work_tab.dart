@@ -11,12 +11,14 @@ class PreviousWorkTab extends StatefulWidget {
   final PreviousWorkProfileProvider previousWork;
   final String providerId;
   final VoidCallback? onSaved;
+  final int? userRole;
 
   const PreviousWorkTab({
     super.key,
     required this.previousWork,
     required this.providerId,
     this.onSaved,
+    this.userRole,
   });
 
   @override
@@ -112,9 +114,7 @@ class _PreviousWorkTabState extends State<PreviousWorkTab> {
           children: [
             _buildHeader(),
             SizedBox(height: 16.h),
-            _images.isEmpty && !_isEditMode
-                ? _emptyState()
-                : _buildGrid(),
+            _images.isEmpty && !_isEditMode ? _emptyState() : _buildGrid(),
           ],
         ),
       ),
@@ -165,7 +165,7 @@ class _PreviousWorkTabState extends State<PreviousWorkTab> {
               ),
             ],
           )
-        else
+        else if (widget.userRole == 1)
           GestureDetector(
             onTap: () => setState(() => _isEditMode = true),
             child: Text(
@@ -177,7 +177,9 @@ class _PreviousWorkTabState extends State<PreviousWorkTab> {
                 fontWeight: FontWeight.w600,
               ),
             ),
-          ),
+          )
+        else
+          const SizedBox.shrink(),
       ],
     );
   }
@@ -185,11 +187,7 @@ class _PreviousWorkTabState extends State<PreviousWorkTab> {
   // ─── Grid ────────────────────────────────────────────────────
 
   Widget _buildGrid() {
-    // In edit mode: first cell = Add New, then images
-    // In view mode: just images
-    final int itemCount =
-    _isEditMode ? _images.length + 1 : _images.length;
-
+    final int itemCount = _isEditMode ? _images.length + 1 : _images.length;
     return GridView.builder(
       padding: EdgeInsets.zero,
       shrinkWrap: true,
@@ -224,19 +222,12 @@ class _PreviousWorkTabState extends State<PreviousWorkTab> {
         decoration: BoxDecoration(
           color: const Color(0xffF5F5F5),
           borderRadius: BorderRadius.circular(8.r),
-          border: Border.all(
-            color: const Color(0xffCCCCCC),
-            width: 1.5,
-          ),
+          border: Border.all(color: const Color(0xffCCCCCC), width: 1.5),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              Icons.add,
-              color: const Color(0xff013958),
-              size: 28.r,
-            ),
+            Icon(Icons.add, color: const Color(0xff013958), size: 28.r),
             SizedBox(height: 4.h),
             Text(
               'Add New',
@@ -285,17 +276,17 @@ class _PreviousWorkTabState extends State<PreviousWorkTab> {
       borderRadius: BorderRadius.circular(8.r),
       child: isFile
           ? Image.file(
-        File(imagePath),
-        fit: BoxFit.cover,
-        width: double.infinity,
-        height: double.infinity,
-      )
+              File(imagePath),
+              fit: BoxFit.cover,
+              width: double.infinity,
+              height: double.infinity,
+            )
           : Image.asset(
-        imagePath,
-        fit: BoxFit.cover,
-        width: double.infinity,
-        height: double.infinity,
-      ),
+              imagePath,
+              fit: BoxFit.cover,
+              width: double.infinity,
+              height: double.infinity,
+            ),
     );
   }
 
@@ -325,9 +316,7 @@ class _PreviousWorkTabState extends State<PreviousWorkTab> {
         backgroundColor: Colors.transparent,
         child: ClipRRect(
           borderRadius: BorderRadius.circular(20.r),
-          child: isFile
-              ? Image.file(File(imagePath))
-              : Image.asset(imagePath),
+          child: isFile ? Image.file(File(imagePath)) : Image.asset(imagePath),
         ),
       ),
     );

@@ -10,11 +10,12 @@ class BookingModel extends BookingEntity {
     required super.timeSlot,
     required super.totalFee,
     required super.bookedAt,
-    super.status,
+    super.status, required bool isActive,
   });
 
   factory BookingModel.fromJson(Map<String, dynamic> json) {
     return BookingModel(
+      isActive: json['isActive'] as bool,
       id: json['id'] as String,
       providerId: json['providerId'] as String,
       providerName: json['providerName'] as String,
@@ -33,6 +34,7 @@ class BookingModel extends BookingEntity {
   Map<String, dynamic> toJson() {
     return {
       'id': id,
+      'isActive': isActive,
       'providerId': providerId,
       'providerName': providerName,
       'serviceType': serviceType,
@@ -55,6 +57,8 @@ class BookingModel extends BookingEntity {
       totalFee: entity.totalFee,
       bookedAt: entity.bookedAt,
       status: entity.status,
+      isActive: entity.isActive,
+
     );
   }
 }

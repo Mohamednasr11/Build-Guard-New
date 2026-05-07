@@ -29,6 +29,7 @@ import 'package:build_guard/feature/citizen_home/presentation/screen/Maintenance
 import 'package:build_guard/feature/citizen_home/presentation/screen/citizen_Home.dart';
 import 'package:build_guard/feature/citizen_profile/presentation/screen/Personal_details.dart';
 import 'package:build_guard/feature/citizen_profile/presentation/screen/SettingsScreen.dart';
+import 'package:build_guard/feature/citizen_profile/presentation/screen/notifications_screen.dart';
 import 'package:build_guard/feature/service_provider_Home/models/service.dart';
 import 'package:build_guard/feature/service_provider_Home/views/screens/service_home_screen.dart';
 import 'package:build_guard/feature/reports/presentation/screen/report_screen.dart';
@@ -98,6 +99,8 @@ Route generatedRoute(RouteSettings settings) {
       return _createRoute(SettingsScreen());
     case AppRoute.personalDetails:
       return _createRoute(PersonalDetails());
+    case AppRoute.notifications:
+      return _createRoute(const NotificationsScreen());
 
     case AppRoute.MyBooKingProvider:
       return _createRoute(MyBooKingProvider());

@@ -4,7 +4,9 @@ import 'package:build_guard/feature/service_provider_profile/viewmodel/profile_v
 import 'package:build_guard/feature/service_provider_profile/presentation/widgets/sliver_app_bar_delegate.dart';
 import 'package:build_guard/feature/booking_role/presentation/cubit/booking_role_cubit.dart';
 import 'package:build_guard/feature/booking_role/presentation/cubit/booking_role_state.dart';
+import 'package:build_guard/core/storage/secure_storage_service.dart';
 import 'package:build_guard/feature/service_provider_Home/models/service.dart';
+import 'package:build_guard/feature/auth/login/login_cubit/login_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -37,6 +39,7 @@ class _ProfileProviderScreenState extends State<ProfileProviderScreen>
   late final TabController _tabController;
 
   bool _isLoading = true;
+  int? _storedRole;
 
   @override
   void initState() {
@@ -49,7 +52,17 @@ class _ProfileProviderScreenState extends State<ProfileProviderScreen>
         statusBarIconBrightness: Brightness.dark,
       ),
     );
+    _loadRole();
     _loadData();
+  }
+
+  Future<void> _loadRole() async {
+    final role = await SecureStorageService.getRole();
+    if (mounted) {
+      setState(() {
+        _storedRole = role;
+      });
+    }
   }
 
   Future<void> _loadData() async {
@@ -122,60 +135,69 @@ class _ProfileProviderScreenState extends State<ProfileProviderScreen>
       );
     }
 
-    return Scaffold(
-      backgroundColor: const Color(0xFFe0e0e0),
-      bottomNavigationBar: BlocBuilder<BookingRoleCubit, BookingRoleState>(
-        builder: (context, bookingState) {
-          final hasBooking =
-              _viewModel!.provider.id.isNotEmpty &&
-              bookingState.hasActiveBookingWith(_viewModel!.provider.id);
+    return BlocBuilder<LoginCubit, LoginState>(
+      builder: (context, loginState) {
+        final int? userRole = loginState is LoginSuccess
+            ? loginState.authResponse.role
+            : _storedRole;
 
-          return ActionButtons(
-            onBookNow: () => _viewModel!.bookNow(context),
-            onChat: () =>
-                _viewModel!.startChat(context, hasActiveBooking: hasBooking),
-            isProviderAvailable: _viewModel!.isAvailable,
-            hasActiveBooking: hasBooking,
-          );
-        },
-      ),
-      body: NestedScrollView(
-        physics: const ClampingScrollPhysics(),
-        headerSliverBuilder: (context, innerBoxIsScrolled) => [
-          SliverToBoxAdapter(
-            child: HeaderSection(
-              viewModel: _viewModel!,
-              onEditReturn: () {
-                setState(() {
-                  _isLoading = true;
-                });
-                _loadData();
-              },
+        return Scaffold(
+          backgroundColor: const Color(0xFFe0e0e0),
+          bottomNavigationBar: BlocBuilder<BookingRoleCubit, BookingRoleState>(
+            builder: (context, bookingState) {
+              final hasBooking = _viewModel!.provider.id.isNotEmpty &&
+                  bookingState.hasActiveBookingWith(_viewModel!.provider.id);
+
+              return ActionButtons(
+                onBookNow: () => _viewModel!.bookNow(context),
+                onChat: () => _viewModel!
+                    .startChat(context, hasActiveBooking: hasBooking),
+                isProviderAvailable: _viewModel!.isAvailable,
+                hasActiveBooking: hasBooking,
+              );
+            },
+          ),
+          body: NestedScrollView(
+            physics: const ClampingScrollPhysics(),
+            headerSliverBuilder: (context, innerBoxIsScrolled) => [
+              SliverToBoxAdapter(
+                child: HeaderSection(
+                  userRole: userRole,
+                  viewModel: _viewModel!,
+                  onEditReturn: () {
+                    setState(() {
+                      _isLoading = true;
+                    });
+                    _loadData();
+                  },
+                ),
+              ),
+              SliverPersistentHeader(
+                pinned: true,
+                delegate: SliverAppBarDelegate(
+                  tabBar: TabBarSection(tabController: _tabController),
+                ),
+              ),
+            ],
+            body: TabBarView(
+              controller: _tabController,
+              children: [
+                AboutTab(
+                  aboutText: _viewModel!.aboutText,
+                  skills: _viewModel!.skills,
+                ),
+                PreviousWorkTab(
+                  userRole: userRole,
+                  onSaved: () => _loadData(),
+                  providerId: _viewModel!.provider.id,
+                  previousWork: _viewModel!.previousWorkProfileProvider,
+                ),
+                ReviewsTab(reviews: _viewModel!.reviewsProfileProvider),
+              ],
             ),
           ),
-          SliverPersistentHeader(
-            pinned: true,
-            delegate: SliverAppBarDelegate(
-              tabBar: TabBarSection(tabController: _tabController),
-            ),
-          ),
-        ],
-        body: TabBarView(
-          controller: _tabController,
-          children: [
-            AboutTab(
-              aboutText: _viewModel!.aboutText,
-              skills: _viewModel!.skills,
-            ),
-            PreviousWorkTab(
-              onSaved: ()=>_loadData(),
-              providerId: _viewModel!.provider.id,
-              previousWork: _viewModel!.previousWorkProfileProvider,
-            ),
-            ReviewsTab(reviews: _viewModel!.reviewsProfileProvider),
-          ],
-        ),
-      ),
+        );
+      },
     );
   }
 }

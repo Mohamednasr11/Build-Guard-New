@@ -9,8 +9,14 @@ import '../../../../core/routes/route.dart';
 class HeaderSection extends StatelessWidget {
   final ProfileViewModel viewModel;
   final VoidCallback? onEditReturn;
+  final int? userRole;
 
-  const HeaderSection({super.key, required this.viewModel, this.onEditReturn});
+  const HeaderSection({
+    super.key,
+    required this.viewModel,
+    this.onEditReturn,
+    this.userRole,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -24,45 +30,61 @@ class HeaderSection extends StatelessWidget {
       child: SafeArea(
         bottom: false,
         child: Padding(
-          padding: const EdgeInsets.only(left: 24, right: 24, top: 24),
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
           child: Column(
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  InkWell(
-                    onTap: () {
-                      // TODO: أضف مسار شاشة الإعدادات
-                    },
-                    child: SvgPicture.asset(
-                      AppIcons.settingProfilePro,
-                      width: 20.w,
-                      height: 20.h,
+              // ─── زر الإعدادات والتعديل (يظهر فقط لمزودي الخدمة role == 1) ───
+              if (userRole != 1)
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: IconButton(
+                    icon: const Icon(
+                      Icons.arrow_back_outlined,
+                      size: 30,
                     ),
-                  ),
-                  InkWell(
-                    onTap: () {
-                      Navigator.pushNamed(
-                        context,
-                        AppRoute.editProviderProfile,
-                        arguments: viewModel,
-                      ).then((value){
-                        if(value==true&&onEditReturn!=null){
-                          onEditReturn!();
-                        }
-                      });
+                    onPressed: () {
+                      Navigator.pop(context);
                     },
-                    child: SvgPicture.asset(
-                      AppIcons.editProfilePro,
-                      width: 18.w,
-                      height: 18.h,
-                    ),
                   ),
-                ],
-              ),
+                )
+              else
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    InkWell(
+                      onTap: () {
+                        // منطق فتح الإعدادات هنا
+                      },
+                      child: SvgPicture.asset(
+                        AppIcons.settingProfilePro,
+                        width: 20.w,
+                        height: 20.h,
+                      ),
+                    ),
+                    InkWell(
+                      onTap: () {
+                        Navigator.pushNamed(
+                          context,
+                          AppRoute.editProviderProfile,
+                          arguments: viewModel,
+                        ).then((value) {
+                          if (value == true && onEditReturn != null) {
+                            onEditReturn!();
+                          }
+                        });
+                      },
+                      child: SvgPicture.asset(
+                        AppIcons.editProfilePro,
+                        width: 18.w,
+                        height: 18.h,
+                      ),
+                    ),
+                  ],
+                ),
 
               SizedBox(height: 12.h),
 
+              // ─── الصورة الشخصية وشارة التحقق ───
               Stack(
                 clipBehavior: Clip.none,
                 children: [
@@ -110,11 +132,11 @@ class HeaderSection extends StatelessWidget {
 
               SizedBox(height: 16.h),
 
+              // ─── الاسم والتخصص ───
               Text(
                 viewModel.displayName,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontFamily: 'Poppins',
                   fontSize: nameFontSize,
                   fontWeight: FontWeight.w700,
                   color: const Color(0xFF1B2228),
@@ -127,7 +149,6 @@ class HeaderSection extends StatelessWidget {
                 viewModel.displayProfession,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontFamily: 'Poppins',
                   fontSize: professionFontSize,
                   fontWeight: FontWeight.w400,
                   color: Colors.grey[600],
@@ -136,6 +157,7 @@ class HeaderSection extends StatelessWidget {
 
               SizedBox(height: 12.h),
 
+              // ─── التقييم (يظهر فقط إذا وجد) ───
               if (viewModel.hasRating)
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -145,7 +167,6 @@ class HeaderSection extends StatelessWidget {
                     Text(
                       viewModel.ratingText,
                       style: TextStyle(
-                        fontFamily: 'Poppins',
                         fontSize: 15.sp,
                         fontWeight: FontWeight.w600,
                         color: const Color(0xFF1B2228),
@@ -155,7 +176,6 @@ class HeaderSection extends StatelessWidget {
                     Text(
                       viewModel.displayReviewCount,
                       style: TextStyle(
-                        fontFamily: 'Poppins',
                         fontSize: 15.sp,
                         fontWeight: FontWeight.w400,
                         color: Colors.grey[600],

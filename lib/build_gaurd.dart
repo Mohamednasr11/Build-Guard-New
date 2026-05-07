@@ -1,4 +1,5 @@
 import 'package:build_guard/core/theme/ThemeProvider.dart';
+import 'package:build_guard/feature/auth/login/login_cubit/login_cubit.dart';
 import 'package:build_guard/feature/citizen_profile/presentation/cubit/profile_cubit.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -8,6 +9,7 @@ import 'package:get_it/get_it.dart';
 
 import 'core/routes/generat.dart';
 import 'core/routes/route.dart';
+import 'feature/auth/login/data/repo/login_repo.dart';
 import 'feature/booking_role/presentation/cubit/booking_role_cubit.dart';
 import 'feature/service_provider_Home/bloc/search_bloc.dart';
 
@@ -21,6 +23,8 @@ class BuildGuard extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (context) => SearchBloc()),
+        BlocProvider(create: (context) =>  ThemeCubit()),
+        BlocProvider(create: (context)=>LoginCubit(GetIt.instance<LoginRepo>())),
         BlocProvider(create: (context) => GetIt.instance<ProfileCubit>()),
         BlocProvider(create: (context) => BookingRoleCubit()..loadBookings()),
       ],
