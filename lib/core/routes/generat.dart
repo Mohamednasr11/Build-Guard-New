@@ -110,7 +110,7 @@ Route generatedRoute(RouteSettings settings) {
     case AppRoute.SuccessScreen:
       return _createRoute(SuccessScreen());
     case AppRoute.Schedule:
-      return _createRoute(Schedule());
+      return _createRoute(MyScheduleScreen());
     case AppRoute.BodyHomeProvider:
       return _createRoute(BodyHomeProvider());
     case AppRoute.MyRequestsScreen:

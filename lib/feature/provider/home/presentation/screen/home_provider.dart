@@ -26,7 +26,7 @@ class _HomeProviderState extends State<HomeProvider> {
     return [
       // 1
       MyRequestsScreen(),
-      const Schedule(),
+      MyScheduleScreen(),
       SingleChildScrollView(child: const BodyHomeProvider()),
       ProjectsScreen(),
       const ProfileProvider(),
