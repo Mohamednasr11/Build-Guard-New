@@ -47,19 +47,45 @@ class LoginCubit extends Cubit<LoginState> {
   }
 
   Future<void> _handleAuthSuccess(AuthResponse response) async {
-    debugPrint('--- [LoginCubit] Success response role: ${response.role} ---');
+    try {
+      final user = response.user;
 
-    if (response.token != null && response.userId != null) {
-      await SecureStorageService.saveAuthData(
-        token: response.token!,
-        userId: response.userId!,
-        fullName: response.fullName ?? '',
-        email: response.email ?? '',
-        role: response.role ?? 0,
+      if (user == null) {
+        emit(LoginFailure('لم يتم العثور على بيانات المستخدم من الخادم'));
+        return;
+      }
+
+      final timestamp = DateTime.now().toIso8601String();
+      debugPrint(
+        '--- [$timestamp] [LoginCubit] Success response role: ${user.role}, userId: ${user.userId} ---',
       );
-      emit(LoginSuccess(response));
-    } else {
-      emit(LoginFailure('بيانات الدخول غير مكتملة من الخادم'));
+
+      String roleStr = user.role ?? 'CITIZEN';
+      if (roleStr == '0') {
+        roleStr = 'CITIZEN';
+      } else if (roleStr == '1') {
+        roleStr = 'ENGINEER';
+      } else if (roleStr == '2') {
+        roleStr = 'GOVERNMENT';
+      }
+
+      if (response.token != null && user.userId != null) {
+        await SecureStorageService.saveAuthData(
+          token: response.token!,
+          userId: user.userId!,
+          fullName: user.fullName ?? '',
+          email: user.email ?? '',
+          role: roleStr,
+          phoneNumber: user.phoneNumber,
+          image: user.image,
+          isVerified: response.isVerified,
+        );
+        emit(LoginSuccess(response));
+      } else {
+        emit(LoginFailure('بيانات الدخول غير مكتملة (التوكن أو المعرف مفقود)'));
+      }
+    } catch (e) {
+      emit(LoginFailure('حدث خطأ غير متوقع أثناء حفظ البيانات: $e'));
     }
   }
 }

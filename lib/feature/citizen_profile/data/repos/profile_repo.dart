@@ -3,6 +3,7 @@ import 'package:build_guard/core/network_service/api_result.dart';
 import 'package:build_guard/core/network_service/api_services.dart';
 
 import '../../../../../core/network_service/api_error_handler.dart';
+import '../../../auth/login/data/model/change_password_request_body.dart';
 import '../model/profile_request_body.dart';
 
 class ProfileRepo {
@@ -33,11 +34,11 @@ class ProfileRepo {
   }
 
   // update password
-  Future<ApiResult<AuthResponse>> updatePassword(
-    ProfileRequestBody profileRequestBody,
+  Future<ApiResult<AuthResponse>> changePassword(
+    ChangePasswordRequestBody changePasswordRequestBody,
   ) async {
     try {
-      final response = await _apiServices.updatePassword(profileRequestBody);
+      final response = await _apiServices.updatePassword(changePasswordRequestBody);
       return ApiResult.success(response);
     } catch (e) {
       return ApiResult.failure(ErrorHandler.handle(e));
@@ -46,10 +47,9 @@ class ProfileRepo {
 
   // deactivate profile
   Future<ApiResult<AuthResponse>> deactivateProfile(
-    ProfileRequestBody profileRequestBody,
   ) async {
     try {
-      final response = await _apiServices.deactivateProfile(profileRequestBody);
+      final response = await _apiServices.deactivateProfile();
       return ApiResult.success(response);
     } catch (e) {
       return ApiResult.failure(ErrorHandler.handle(e));

@@ -27,11 +27,20 @@ class DioFactory {
       InterceptorsWrapper(
         onRequest: (options, handler) async {
           final token = await SecureStorageService.getToken();
-          if (token != null&&token.isNotEmpty) {
+          if (token != null && token.isNotEmpty) {
             options.headers['Authorization'] = 'Bearer $token';
             print("--- Current Token in Interceptor: $token ---");
           }
           handler.next(options);
+        },
+        onError: (DioException e, handler) async {
+          if (e.response?.statusCode == 401) {
+            print("--- [DioFactory] 401 Unauthorized detected ---");
+            // هنا يمكن إضافة منطق Refresh Token إذا كان متوفراً في الـ API
+            // حالياً سنقوم بتنبيه النظام بانتهاء صلاحية الجلسة
+            await SecureStorageService.clearData();
+          }
+          handler.next(e);
         },
       ),
       PrettyDioLogger(

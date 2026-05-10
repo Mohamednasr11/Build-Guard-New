@@ -38,6 +38,8 @@ import 'package:build_guard/feature/splash/presentation/screens/onbording_screen
 import 'package:build_guard/feature/splash/presentation/screens/splash.dart';
 import 'package:flutter/material.dart';
 
+import '../../feature/citizen_profile/presentation/cubit/profile_cubit.dart';
+
 _createRoute(Widget page) {
   return MaterialPageRoute(builder: (context) => page);
 }
@@ -98,7 +100,9 @@ Route generatedRoute(RouteSettings settings) {
     case AppRoute.settingsScreen:
       return _createRoute(SettingsScreen());
     case AppRoute.personalDetails:
-      return _createRoute(PersonalDetails());
+      return _createRoute(PersonalDetails(
+        profileCubit: settings.arguments as ProfileCubit?,
+      ));
     case AppRoute.notifications:
       return _createRoute(const NotificationsScreen());
 

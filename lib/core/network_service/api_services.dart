@@ -6,6 +6,7 @@ import 'package:retrofit/http.dart';
 
 import '../../feature/AiAnalysis/data/model/analysis_result_model.dart';
 import '../../feature/auth/SignUp/data/model/sign_up_request_body.dart';
+import '../../feature/auth/login/data/model/change_password_request_body.dart';
 import '../../feature/auth/login/data/model/login_request_body.dart';
 import '../../feature/auth/login/data/model/login_with_google_request_body.dart';
 import '../../feature/auth/reset_password/data/model/reset_password_request_body.dart';
@@ -51,10 +52,10 @@ abstract class ApiServices {
   Future<AuthResponse> updateProfile(@Body() ProfileRequestBody body);
 
   @POST(ApiEndpoints.updatePassword)
-  Future<AuthResponse> updatePassword(@Body() ProfileRequestBody body);
+  Future<AuthResponse> updatePassword(@Body() ChangePasswordRequestBody body);
 
   @POST(ApiEndpoints.deactivateProfile)
-  Future<AuthResponse> deactivateProfile(@Body() ProfileRequestBody body);
+  Future<AuthResponse> deactivateProfile();
 
   /// ─── Diagnostic ─────────────────────────────────────
   @POST(ApiEndpoints.analyzeImage)

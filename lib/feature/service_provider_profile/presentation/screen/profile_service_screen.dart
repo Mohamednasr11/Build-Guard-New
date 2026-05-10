@@ -39,7 +39,7 @@ class _ProfileProviderScreenState extends State<ProfileProviderScreen>
   late final TabController _tabController;
 
   bool _isLoading = true;
-  int? _storedRole;
+  String? _storedRole;
 
   @override
   void initState() {
@@ -137,8 +137,8 @@ class _ProfileProviderScreenState extends State<ProfileProviderScreen>
 
     return BlocBuilder<LoginCubit, LoginState>(
       builder: (context, loginState) {
-        final int? userRole = loginState is LoginSuccess
-            ? loginState.authResponse.role
+        final String? userRole = loginState is LoginSuccess
+            ? loginState.authResponse.user?.role
             : _storedRole;
 
         return Scaffold(
@@ -198,6 +198,5 @@ class _ProfileProviderScreenState extends State<ProfileProviderScreen>
           ),
         );
       },
-    );
-  }
+    );  }
 }

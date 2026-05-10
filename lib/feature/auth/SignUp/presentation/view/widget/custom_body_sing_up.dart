@@ -40,6 +40,7 @@ class _CustomBodySingUpState extends State<CustomBodySingUp> {
       case 'Government Entity':
         return UserRole.government;
       case 'Citizen':
+        return UserRole.user;
       default:
         return UserRole.user;
     }

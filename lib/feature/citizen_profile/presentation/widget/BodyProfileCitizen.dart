@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:build_guard/core/routes/route.dart';
 import 'package:build_guard/feature/auth/logout/cubit/logout_cubit.dart';
 import 'package:build_guard/feature/citizen_profile/presentation/widget/ProfileMenuTile.dart';
@@ -5,7 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:skeletonizer/skeletonizer.dart';
+
 import '../cubit/profile_cubit.dart';
+import '../../../../core/models/user_model.dart';
 
 class BodyProfileCitizen extends StatefulWidget {
   const BodyProfileCitizen({super.key});
@@ -18,7 +22,12 @@ class _BodyProfileCitizenState extends State<BodyProfileCitizen> {
   @override
   void initState() {
     super.initState();
-    context.read<ProfileCubit>().getProfile();
+
+    final cubit = context.read<ProfileCubit>();
+
+    if (cubit.state is! ProfileSuccess) {
+      cubit.getProfile();
+    }
   }
 
   @override
@@ -26,59 +35,71 @@ class _BodyProfileCitizenState extends State<BodyProfileCitizen> {
     return BlocBuilder<ProfileCubit, ProfileState>(
       builder: (context, state) {
         final bool isLoading = state is ProfileLoading;
-        final profile = (state is ProfileSuccess) ? state.profileData : null;
+
+        UserModel? profile;
+
+        if (state is ProfileSuccess) profile = state.user;
+        if (state is ProfileUpdating) profile = state.user;
+        if (state is ProfileUpdated) profile = state.user;
+
+        ImageProvider? displayImage;
+        if (profile?.image != null) {
+          displayImage = profile!.image!.startsWith('http')
+              ? NetworkImage(
+            "${profile.image!}?v=${DateTime.now().millisecondsSinceEpoch}",
+          )
+              : FileImage(File(profile.image!));
+        }
 
         return Skeletonizer(
           enabled: isLoading,
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 12,
+            ),
             child: Column(
               children: [
                 Center(
-                  child: Stack(
-                    children: [
-                      const CircleAvatar(
-                        radius: 50,
-                        backgroundImage: AssetImage("assets/images/person.png"),
-                      ),
-                      Positioned(
-                        bottom: 0,
-                        right: 0,
-                        child: Container(
-                          padding: const EdgeInsets.all(4),
-                          decoration: BoxDecoration(
-                            color: Colors.grey[400],
-                            shape: BoxShape.circle,
-                          ),
-                          child: const Icon(Icons.edit, size: 18, color: Colors.white),
-                        ),
-                      ),
-                    ],
+                  child: CircleAvatar(
+                    radius: 50,
+                    backgroundImage: displayImage ??
+                        const AssetImage("assets/images/person.png"),
                   ),
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  profile?.fullName ?? "Guest",
-                  style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                  profile?.fullName ?? "Loading...",
+                  style: const TextStyle(
+                    color: Color(0xFF003D5B),
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 Text(
-                  profile?.email ?? "guest123@gmail.com",
+                  profile?.email ?? "...",
                   style: const TextStyle(color: Colors.grey),
                 ),
                 const SizedBox(height: 30),
-
                 ProfileMenuTile(
                   icon: "assets/icon/personal.svg",
                   title: "Personal Details",
                   onTap: () {
-                    Navigator.pushNamed(context, AppRoute.personalDetails);
+                    Navigator.pushNamed(
+                      context,
+                      AppRoute.personalDetails,
+                      arguments: context.read<ProfileCubit>(),
+                    );
                   },
                 ),
                 ProfileMenuTile(
                   icon: "assets/icon/setting.svg",
                   title: "Settings",
                   onTap: () {
-                    Navigator.pushNamed(context, AppRoute.settingsScreen);
+                    Navigator.pushNamed(
+                      context,
+                      AppRoute.settingsScreen,
+                    );
                   },
                 ),
                 ProfileMenuTile(
@@ -107,7 +128,7 @@ class _BodyProfileCitizenState extends State<BodyProfileCitizen> {
               Navigator.pushNamedAndRemoveUntil(
                 context,
                 AppRoute.logInScreen,
-                (route) => false,
+                    (route) => false,
               );
             } else if (state is LogoutFailure) {
               Navigator.pop(context);
@@ -143,7 +164,10 @@ class _BodyProfileCitizenState extends State<BodyProfileCitizen> {
                     const Text(
                       "Are you sure you want to log out?",
                       textAlign: TextAlign.center,
-                      style: TextStyle(color: Color(0xFF757575), fontSize: 14),
+                      style: TextStyle(
+                        color: Color(0xFF757575),
+                        fontSize: 14,
+                      ),
                     ),
                     const SizedBox(height: 24),
                     Row(
@@ -161,24 +185,26 @@ class _BodyProfileCitizenState extends State<BodyProfileCitizen> {
                             ),
                             onPressed: state is LogoutLoading
                                 ? null
-                                : () => context.read<LogoutCubit>().logout(),
+                                : () {
+                              context.read<LogoutCubit>().logout();
+                            },
                             child: state is LogoutLoading
                                 ? const SizedBox(
-                                    width: 20,
-                                    height: 20,
-                                    child: CircularProgressIndicator(
-                                      color: Colors.white,
-                                      strokeWidth: 2,
-                                    ),
-                                  )
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(
+                                color: Colors.white,
+                                strokeWidth: 2,
+                              ),
+                            )
                                 : const Text(
-                                    "Yes",
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
+                              "Yes",
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
                           ),
                         ),
                         SizedBox(

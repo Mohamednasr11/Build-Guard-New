@@ -1,11 +1,15 @@
+import 'dart:io';
+
 import 'package:build_guard/core/constant/color_const.dart';
+import 'package:build_guard/feature/auth/SignUp/presentation/view/widget/custom_Bottom.dart';
 import 'package:build_guard/feature/auth/SignUp/presentation/view/widget/custom_text_filed%20.dart';
 import 'package:build_guard/feature/auth/SignUp/presentation/view/widget/custom_title_text_login.dart';
-import 'package:build_guard/feature/auth/SignUp/presentation/view/widget/custom_Bottom.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
+import '../../../../core/models/user_model.dart';
 import '../cubit/profile_cubit.dart';
 
 class CustomBodyPersonalDetails extends StatefulWidget {
@@ -16,14 +20,16 @@ class CustomBodyPersonalDetails extends StatefulWidget {
       _CustomBodyPersonalDetailsState();
 }
 
-class _CustomBodyPersonalDetailsState extends State<CustomBodyPersonalDetails> {
-  final TextEditingController _nameController = TextEditingController();
+class _CustomBodyPersonalDetailsState
+    extends State<CustomBodyPersonalDetails> {
+  final TextEditingController _fullNameController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
-  final String _defaultName = "guest";
-  final String _defaultEmail = "guest123@gmail.com";
-  final String _defaultPassword = "guest123";
+  bool _isEditing = false;
+
+  String? _selectedImagePath;
 
   @override
   void initState() {
@@ -32,20 +38,35 @@ class _CustomBodyPersonalDetailsState extends State<CustomBodyPersonalDetails> {
     final currentState = cubit.state;
 
     if (currentState is ProfileSuccess) {
-      _nameController.text = currentState.profileData.fullName ?? _defaultName;
-      _emailController.text = currentState.profileData.email ?? _defaultEmail;
-      _passwordController.text = currentState.profileData.password ?? _defaultPassword;
+      _populateFields(currentState.user);
     } else {
-      _nameController.text = _defaultName;
-      _emailController.text = _defaultEmail;
-      _passwordController.text = _defaultPassword;
       cubit.getProfile();
+    }
+  }
+
+  void _populateFields(UserModel user) {
+    _fullNameController.text = user.fullName ?? "";
+    _emailController.text = user.email ?? "";
+    _passwordController.text = "********";
+  }
+
+  Future<void> _pickImage() async {
+    final picker = ImagePicker();
+    final XFile? image = await picker.pickImage(
+      source: ImageSource.gallery,
+      imageQuality: 80,
+    );
+
+    if (image != null && mounted) {
+      setState(() {
+        _selectedImagePath = image.path;
+      });
     }
   }
 
   @override
   void dispose() {
-    _nameController.dispose();
+    _fullNameController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
@@ -56,125 +77,191 @@ class _CustomBodyPersonalDetailsState extends State<CustomBodyPersonalDetails> {
     return BlocConsumer<ProfileCubit, ProfileState>(
       listener: (context, state) {
         if (state is ProfileSuccess) {
-          _nameController.text = state.profileData.fullName ?? _defaultName;
-          _emailController.text = state.profileData.email ?? _defaultEmail;
-          _passwordController.text = state.profileData.password ?? _defaultPassword;
+          _populateFields(state.user);
+        }
+
+        if (state is ProfileUpdated) {
+          _populateFields(state.user);
+          setState(() {
+            _isEditing = false;
+            _selectedImagePath = null;
+          });
+
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text("تم تحديث البيانات بنجاح"),
+              backgroundColor: Colors.green,
+            ),
+          );
         }
 
         if (state is ProfileFailure) {
-          _nameController.text = _defaultName;
-          _emailController.text = _defaultEmail;
-          _passwordController.text = _defaultPassword;
-          
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text("${state.message}. Using default data."),
-              backgroundColor: Colors.orange,
+              content: Text(state.message),
+              backgroundColor: Colors.red,
             ),
           );
         }
       },
       builder: (context, state) {
         final bool isLoading = state is ProfileLoading;
-        final profile = (state is ProfileSuccess) ? state.profileData : null;
+        final bool isUpdating = state is ProfileUpdating;
+
+        UserModel? profile;
+        if (state is ProfileSuccess) profile = state.user;
+        if (state is ProfileUpdating) profile = state.user;
+        if (state is ProfileUpdated) profile = state.user;
+
+        ImageProvider? displayImage;
+        if (_selectedImagePath != null) {
+          displayImage = FileImage(File(_selectedImagePath!));
+        } else if (profile?.image != null) {
+          displayImage = profile!.image!.startsWith('http')
+              ? NetworkImage(
+            "${profile.image!}?v=${DateTime.now().millisecondsSinceEpoch}",
+          )
+              : FileImage(File(profile.image!));
+        }
 
         return Skeletonizer(
-          enabled: isLoading,
+          enabled: profile == null,
           child: SingleChildScrollView(
             padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Column(
-              children: [
-                const SizedBox(height: 32),
+            child: Form(
+              key: _formKey,
+              child: Column(
+                children: [
+                  const SizedBox(height: 32),
 
-                Center(
-                  child: Stack(
-                    children: [
-                      const CircleAvatar(
-                        radius: 50,
-                        backgroundImage: AssetImage("assets/images/person.png"),
-                      ),
-                      Positioned(
-                        bottom: 0,
-                        right: 0,
-                        child: Container(
-                          padding: const EdgeInsets.all(4),
-                          decoration: BoxDecoration(
-                            color: Colors.grey[400],
-                            shape: BoxShape.circle,
-                          ),
-                          child: const Icon(
-                            Icons.edit,
-                            size: 18,
-                            color: Colors.white,
-                          ),
+
+                  Center(
+                    child: Stack(
+                      children: [
+                        CircleAvatar(
+                          radius: 50,
+                          backgroundImage: displayImage ??
+                              const AssetImage("assets/images/person.png"),
                         ),
+                        if (_isEditing)
+                          Positioned(
+                            bottom: 0,
+                            right: 0,
+                            child: GestureDetector(
+                              onTap: isUpdating ? null : _pickImage,
+                              child: Container(
+                                padding: const EdgeInsets.all(4),
+                                decoration: const BoxDecoration(
+                                  color: AppColors.primaryColor,
+                                  shape: BoxShape.circle,
+                                ),
+                                child: const Icon(
+                                  Icons.camera_alt,
+                                  size: 18,
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+
+                  const SizedBox(height: 12),
+                  Text(
+                    profile?.fullName ?? "Loading...",
+                    style: const TextStyle(
+                      fontSize: 20,
+                      color: Color(0xFF003D5B),
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  Text(
+                    profile?.email ?? "...",
+                    style: const TextStyle(color: Colors.grey),
+                  ),
+                  const SizedBox(height: 32),
+
+                  // ── Full Name ──
+                  const CustomTitleTextFiledLogin(title: "Full Name"),
+                  const SizedBox(height: 12),
+                  CustomTextFiled(
+                    readOnlyType: !_isEditing,
+                    controller: _fullNameController,
+                    hintText: "Enter your full name",
+                    myColor: AppColors.primaryColor,
+                    keyboardType: TextInputType.name,
+                  ),
+                  const SizedBox(height: 16),
+
+                  // ── Email دايمًا read-only ──
+                  const CustomTitleTextFiledLogin(title: "Email Address"),
+                  const SizedBox(height: 12),
+                  CustomTextFiled(
+                    readOnlyType: true,
+                    controller: _emailController,
+                    hintText: "Your email",
+                    keyboardType: TextInputType.emailAddress,
+                    myColor: AppColors.primaryColor,
+                  ),
+                  const SizedBox(height: 16),
+
+                  // ── Password دايمًا read-only ──
+                  const CustomTitleTextFiledLogin(title: "Password"),
+                  const SizedBox(height: 12),
+                  CustomTextFiled(
+                    readOnlyType: true,
+                    controller: _passwordController,
+                    hintText: "Your password",
+                    isPassword: true,
+                    keyboardType: TextInputType.visiblePassword,
+                    myColor: AppColors.primaryColor,
+                  ),
+                  const SizedBox(height: 40),
+
+                  // ── الزرار بيتغير بين Edit و Update ──
+                  CustomBottom(
+                    title: _isEditing
+                        ? (isUpdating ? "Updating..." : "Update Profile")
+                        : "Edit Profile",
+                    onTap: isUpdating
+                        ? () {}
+                        : () {
+                      if (_isEditing) {
+                        // بنبعت الاسم والصورة مع بعض في request واحد
+                        context.read<ProfileCubit>().updateProfile(
+                          newFullName: _fullNameController.text,
+                          imagePath: _selectedImagePath,
+                        );
+                      } else {
+                        setState(() => _isEditing = true);
+                      }
+                    },
+                  ),
+
+                  if (_isEditing) ...[
+                    const SizedBox(height: 12),
+                    TextButton(
+                      onPressed: isUpdating
+                          ? null
+                          : () {
+                        final s = context.read<ProfileCubit>().state;
+                        if (s is ProfileSuccess) _populateFields(s.user);
+                        setState(() {
+                          _isEditing = false;
+                          _selectedImagePath = null;
+                        });
+                      },
+                      child: const Text(
+                        "Cancel",
+                        style: TextStyle(color: Colors.grey),
                       ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 12),
+                    ),
+                  ],
 
-                Text(
-                  profile?.fullName ?? _defaultName,
-                  style: const TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                Text(
-                  profile?.email ?? _defaultEmail,
-                  style: const TextStyle(color: Colors.grey),
-                ),
-
-                const SizedBox(height: 32),
-
-                const CustomTitleTextFiledLogin(title: "Full Name"),
-                const SizedBox(height: 12),
-                CustomTextFiled(
-                  readOnlyType: true,
-                  controller: _nameController,
-                  hintText: "Full Name",
-                  myColor: AppColors.primaryColor,
-                  keyboardType: TextInputType.name,
-                ),
-
-                const SizedBox(height: 16),
-
-                const CustomTitleTextFiledLogin(title: "Email Address"),
-                const SizedBox(height: 12),
-                CustomTextFiled(
-                  readOnlyType: true,
-                  controller: _emailController,
-                  hintText: "Email Address",
-                  keyboardType: TextInputType.emailAddress,
-                  myColor: AppColors.primaryColor,
-                ),
-
-                const SizedBox(height: 16),
-
-                const CustomTitleTextFiledLogin(title: "Password"),
-                const SizedBox(height: 12),
-                CustomTextFiled(
-                  readOnlyType: false,
-                  controller: _passwordController,
-                  hintText: "Enter Password",
-                  keyboardType: TextInputType.visiblePassword,
-                  isPassword: true,
-                  myColor: AppColors.primaryColor,
-                ),
-
-                const SizedBox(height: 40),
-
-                CustomBottom(
-                  title: "Update Profile",
-                  onTap: () => isLoading
-                      ? null
-                      : () {
-                        },
-                ),
-
-                const SizedBox(height: 32),
-              ],
+                  const SizedBox(height: 32),
+                ],
+              ),
             ),
           ),
         );
