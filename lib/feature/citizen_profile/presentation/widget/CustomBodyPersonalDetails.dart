@@ -10,6 +10,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../../core/models/user_model.dart';
+import '../../../../core/theme/AppTheme .dart';
 import '../cubit/profile_cubit.dart';
 
 class CustomBodyPersonalDetails extends StatefulWidget {
@@ -89,8 +90,12 @@ class _CustomBodyPersonalDetailsState
 
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
-              content: Text("تم تحديث البيانات بنجاح"),
-              backgroundColor: Colors.green,
+              backgroundColor: AppColors.primaryColor,
+              behavior: SnackBarBehavior.floating,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(16)),
+              ),
+              content: Text('تم تحديث البيانات بنجاح'),
             ),
           );
         }
