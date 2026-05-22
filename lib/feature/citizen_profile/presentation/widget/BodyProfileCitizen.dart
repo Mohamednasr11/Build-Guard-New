@@ -56,7 +56,7 @@ class _BodyProfileCitizenState extends State<BodyProfileCitizen> {
           child: Padding(
             padding: const EdgeInsets.symmetric(
               horizontal: 16,
-              vertical: 12,
+              vertical: 64,
             ),
             child: Column(
               children: [
