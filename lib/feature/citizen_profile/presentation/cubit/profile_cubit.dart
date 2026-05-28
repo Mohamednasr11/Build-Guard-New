@@ -1,4 +1,5 @@
 import 'package:build_guard/core/storage/secure_storage_service.dart';
+import 'package:build_guard/feature/provider/provider_profile/database/provider_database.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/models/user_model.dart';
@@ -22,9 +23,23 @@ class ProfileCubit extends Cubit<ProfileState> {
     final result = await _profileRepo.getProfile();
 
     result.when(
-      success: (authResponse) {
+      success: (authResponse) async {
         if (authResponse.user != null) {
-          emit(ProfileSuccess(authResponse.user!));
+          final user = authResponse.user!;
+          
+          // Save to local database
+          if (user.role == 'ENGINEER' || user.role == 'PROVIDER' || user.role == '1') {
+            await DatabaseHelper.instance.insertProviders({
+              'name': user.fullName ?? '',
+              'email': user.email ?? '',
+              'phone': user.phoneNumber ?? '',
+              'password': '',
+              'image': user.image,
+              'profession': user.role,
+            });
+          }
+
+          emit(ProfileSuccess(user));
         } else {
           emit(ProfileFailure('لم يتم العثور على بيانات المستخدم'));
         }
@@ -67,20 +82,32 @@ class ProfileCubit extends Cubit<ProfileState> {
     result.when(
       success: (authResponse) async {
         if (authResponse.user != null) {
+          final user = authResponse.user!;
 
           await SecureStorageService.saveFullName(
-            authResponse.user!.fullName ?? '',
+            user.fullName ?? '',
           );
 
-          if (authResponse.user!.image != null) {
+          if (user.image != null) {
             await SecureStorageService.saveProfileImage(
-              authResponse.user!.image!,
+              user.image!,
             );
           }
 
-          emit(ProfileUpdated(authResponse.user!));
+          // Update local database
+          if (user.role == 'ENGINEER' || user.role == 'PROVIDER' || user.role == '1') {
+            await DatabaseHelper.instance.insertProviders({
+              'name': user.fullName ?? '',
+              'email': user.email ?? '',
+              'phone': user.phoneNumber ?? '',
+              'password': '',
+              'image': user.image,
+              'profession': user.role,
+            });
+          }
 
-          emit(ProfileSuccess(authResponse.user!));
+          emit(ProfileUpdated(user));
+          emit(ProfileSuccess(user));
 
         } else {
           emit(ProfileFailure('فشل في تحديث البيانات'));

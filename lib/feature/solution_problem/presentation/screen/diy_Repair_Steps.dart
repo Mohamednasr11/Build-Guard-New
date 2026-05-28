@@ -2,6 +2,8 @@ import 'package:build_guard/core/constant/color_const.dart';
 import 'package:flutter/material.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
+import '../../../../core/routes/route.dart';
+
 class RepairGuideScreen extends StatefulWidget {
   const RepairGuideScreen({super.key});
 
@@ -315,11 +317,11 @@ class _RepairGuideScreenState extends State<RepairGuideScreen> {
             ),
             const SizedBox(height: 10),
             const Text(
-              "This repair has been documented in Build Guard history.",
+              "The issue has been marked as fixed and saved to your history.",
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.grey, fontSize: 13),
+              style: TextStyle(color: Colors.grey, fontSize: 14),
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 25),
             SizedBox(
               width: double.infinity,
               height: 48,
@@ -327,19 +329,19 @@ class _RepairGuideScreenState extends State<RepairGuideScreen> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primaryColor,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(10),
                   ),
                 ),
                 onPressed: () {
-                  Navigator.pop(context);
-                  Navigator.pop(context);
+                  Navigator.of(context).pop(); // Close dialog
+                  Navigator.of(context).pushNamedAndRemoveUntil(
+                    AppRoute.citizenHome,
+                    (route) => false,
+                  );
                 },
                 child: const Text(
                   "Back to Home",
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
                 ),
               ),
             ),

@@ -1,3 +1,4 @@
+import 'package:build_guard/core/extensions/color_ai.dart';
 import 'package:flutter/material.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/widget/CustomInfoRow.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/widget/GaugePainter.dart';
@@ -28,7 +29,7 @@ class _BuildResultCardState extends State<BuildResultCard>
     _scoreAnimation =
         Tween<double>(
           begin: 0,
-          end: widget.dataModel.riskScore.toDouble(),
+          end: widget.dataModel.overallScore.toDouble(),
         ).animate(
           CurvedAnimation(parent: _controller, curve: Curves.fastOutSlowIn),
         );
@@ -57,7 +58,7 @@ class _BuildResultCardState extends State<BuildResultCard>
               borderRadius: BorderRadius.circular(8),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.06),
+                  color: Colors.black.withValues(alpha: .06),
                   blurRadius: 20,
                   offset: const Offset(0, 10),
                 ),
@@ -67,8 +68,8 @@ class _BuildResultCardState extends State<BuildResultCard>
               mainAxisSize: MainAxisSize.min,
               children: [
                 SizedBox(
-                  width: 155, // العرض الثابت المطلوب
-                  height: 80.6, // الارتفاع الثابت المطلوب
+                  width: 155,
+                  height: 80.6,
                   child: LayoutBuilder(
                     builder: (context, constraints) {
                       return AnimatedBuilder(
@@ -81,7 +82,7 @@ class _BuildResultCardState extends State<BuildResultCard>
                             ),
                             painter: CustomGaugePainter(
                               score: _scoreAnimation.value,
-                              needleColor: widget.dataModel.color,
+                              needleColor: widget.dataModel.colorHex.toColor(),
                             ),
                           );
                         },
@@ -95,11 +96,11 @@ class _BuildResultCardState extends State<BuildResultCard>
                 Opacity(
                   opacity: _controller.value,
                   child: Text(
-                    widget.dataModel.label,
+                    widget.dataModel.overallLabel,
                     style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.w700,
-                      color: widget.dataModel.color,
+                      color: widget.dataModel.colorHex.toColor(),
                     
                     ),
                   ),
@@ -109,34 +110,27 @@ class _BuildResultCardState extends State<BuildResultCard>
 
                 CustomInfoRow(
                   svgPath: "assets/icon/Risk.svg",
-                  title: "Risk Score",
-                  value: "${_scoreAnimation.value.toInt()}",
-                  iconColor: widget.dataModel.color,
-                  titleColor: widget.dataModel.color,
-                  valueColor: widget.dataModel.color,
+                  title: "Risk Level",
+                  value: "${_scoreAnimation.value.toStringAsFixed(0)}/100",
+                  iconColor: widget.dataModel.colorHex.toColor(),
+                  titleColor: widget.dataModel.colorHex.toColor(),
+                  valueColor: widget.dataModel.colorHex.toColor(),
                 ),
 
                 const Divider(height: 24, thickness: 0.8),
 
-                const CustomInfoRow(
+                CustomInfoRow(
                   svgPath: "assets/icon/Defect.svg",
-                  title: "Total Defects",
-                  value: "3",
-                  iconColor: Color(0xff797979),
+                  title: "Issues Found",
+                  value: widget.dataModel.totalDefects.toString(),
+                  iconColor: const Color(0xff797979),
                 ),
 
-                const CustomInfoRow(
+                CustomInfoRow(
                   svgPath: "assets/icon/Covarge.svg",
-                  title: "Coverage",
-                  value: "89%",
-                  iconColor: Color(0xff797979),
-                ),
-
-                const CustomInfoRow(
-                  svgPath: "assets/icon/Convedence.svg",
-                  title: "Avg. Confidence",
-                  value: "89%",
-                  iconColor: Color(0xff797979),
+                  title: "Total Locations",
+                  value: widget.dataModel.defects.length.toString(),
+                  iconColor: const Color(0xff797979),
                 ),
               ],
             ),

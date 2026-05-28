@@ -6,9 +6,10 @@ import 'package:flutter/material.dart';
 
 class AnalysisResultImage extends StatefulWidget {
   final String? capturedImagePath;
+  final AnalysisResultModel? analysisResult;
 
 
-  const AnalysisResultImage({super.key, this.capturedImagePath});
+  const AnalysisResultImage({super.key, this.capturedImagePath, this.analysisResult});
 
   @override
   State<AnalysisResultImage> createState() => _AnalysisResultImageState();
@@ -22,10 +23,19 @@ class _AnalysisResultImageState extends State<AnalysisResultImage>
   @override
   void initState() {
     super.initState();
-    dataModel = AnalysisResultModel(
-      riskScore: 90,
+    // استخدام البيانات القادمة من التحليل إذا وجدت، وإلا استخدام بيانات افتراضية
+    dataModel = widget.analysisResult ?? AnalysisResultModel(
       id: DateTime.now().millisecondsSinceEpoch.toString(),
       imagePath: widget.capturedImagePath,
+      overallScore: 90,
+      overallLabel: 'Critical',
+      heatmapBase64: '',
+      totalDefects: 0,
+      defects: [],
+      timestamp: DateTime.now(),
+      requiresClosure: true,
+      colorHex: '#e90303',
+      hasDefects: true,
     );
   }
 

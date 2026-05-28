@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class CustomInfoRow extends StatelessWidget {
   final String svgPath;
   final String title;
   final String value;
+
   final Color iconColor;
   final Color? titleColor;
-  final Color? valueColor; // خاصية جديدة للتحكم في لون الرقم
+  final Color? valueColor;
 
   const CustomInfoRow({
     super.key,
@@ -16,7 +17,7 @@ class CustomInfoRow extends StatelessWidget {
     required this.value,
     required this.iconColor,
     this.titleColor,
-    this.valueColor, // اختياري
+    this.valueColor,
   });
 
   @override
@@ -27,11 +28,16 @@ class CustomInfoRow extends StatelessWidget {
         children: [
           SvgPicture.asset(
             svgPath,
-            colorFilter: ColorFilter.mode(iconColor, BlendMode.srcIn),
             width: 22,
             height: 22,
+            colorFilter: ColorFilter.mode(
+              iconColor,
+              BlendMode.srcIn,
+            ),
           ),
+
           const SizedBox(width: 12),
+
           Text(
             title,
             style: TextStyle(
@@ -42,13 +48,14 @@ class CustomInfoRow extends StatelessWidget {
                   : FontWeight.normal,
             ),
           ),
+
           const Spacer(),
+
           Text(
             value,
             style: TextStyle(
               fontWeight: FontWeight.bold,
               fontSize: 16,
-              // إذا لم يتم تمرير لون، يستخدم الأسود الافتراضي
               color: valueColor ?? Colors.black,
             ),
           ),

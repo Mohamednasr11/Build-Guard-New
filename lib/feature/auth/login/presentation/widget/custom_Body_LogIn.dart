@@ -155,42 +155,46 @@ class _CustomBodyLogInState extends State<CustomBodyLogIn> {
 
   Future<void> _signInWithGoogle() async {
     try {
-      final String serverClientId =
-          "413623608993-u09m5gjoo1vn9mahsmh7bhc7rs6c7onm.apps.googleusercontent.com";
-      await GoogleSignIn.instance.initialize(serverClientId: serverClientId);
-      final GoogleSignInAccount googleUser = await GoogleSignIn.instance
-          .authenticate();
+      final GoogleSignIn googleSignIn = GoogleSignIn.instance;
 
-      final String? idToken = googleUser.authentication.idToken;
+      await googleSignIn.initialize(
+        serverClientId:
+            "413623608993-u09m5gjoo1vn9mahsmh7bhc7rs6c7onm.apps.googleusercontent.com",
+      );
+
+      final GoogleSignInAccount googleUser = await googleSignIn.authenticate();
+
+      final GoogleSignInAuthentication googleAuth = googleUser.authentication;
+      final String? idToken = googleAuth.idToken;
+
       debugPrint('--- [CustomBodyLogIn] ID Token: $idToken ---');
 
       if (idToken == null) {
-        throw Exception("No ID Token");
+        throw Exception("فشل في الحصول على ID Token من جوجل");
       }
 
       if (!mounted) return;
       LoginCubit.get(context).loginWithGoogle(idToken);
-    } on GoogleSignInException catch (e) {
-      if(e.code==GoogleSignInExceptionCode.canceled) {
-        return context.showSnackBar('Google Sign In Error: $e');
-      }
-      if (!mounted) return;
     } catch (e) {
       if (!mounted) return;
-      context.showSnackBar('Cancelled by the user or unknown error: $e');
+      debugPrint('--- [CustomBodyLogIn] Google Sign In Error: $e ---');
+      context.showSnackBar('حدث خطأ أثناء تسجيل الدخول عبر جوجل: $e');
     }
   }
 }
 
 extension ContextExtensions on BuildContext {
-  void showSnackBar(String message) {
+  void showSnackBar(String message, {bool isError = true}) {
     ScaffoldMessenger.of(this).showSnackBar(
       SnackBar(
-        backgroundColor: Colors.red,
-        duration: const Duration(seconds: 2),
+        backgroundColor: isError ? Colors.red : Colors.green,
+        duration: const Duration(seconds: 3),
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        content: Text(message),
+        content: Text(
+          message,
+          style: const TextStyle(color: Colors.white),
+        ),
       ),
     );
   }

@@ -102,7 +102,7 @@ class ReportLibraryCubit extends Cubit<ReportLibraryState> {
   List<AnalysisResultModel> _applyFilter(List<AnalysisResultModel> list) {
     if (_activeFilter == RiskFilter.all) return list;
     return list.where((r) {
-      final label = r.label.toLowerCase();
+      final label = (r.overallLabel).toLowerCase();
       return switch (_activeFilter) {
         RiskFilter.critical => label.contains('critical'),
         RiskFilter.warning =>
@@ -119,8 +119,8 @@ class ReportLibraryCubit extends Cubit<ReportLibraryState> {
     final sorted = List<AnalysisResultModel>.from(list);
     sorted.sort(
       (a, b) => _activeSort == SortOrder.newest
-          ? b.createdAt.compareTo(a.createdAt)
-          : a.createdAt.compareTo(b.createdAt),
+          ? b.timestamp.compareTo(a.timestamp)
+          : a.timestamp.compareTo(b.timestamp),
     );
     return sorted;
   }

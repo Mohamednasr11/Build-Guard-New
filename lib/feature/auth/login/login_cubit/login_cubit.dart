@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/storage/secure_storage_service.dart';
+import '../../../provider/provider_profile/database/provider_database.dart';
 import '../data/model/login_request_body.dart';
 import '../data/model/login_with_google_request_body.dart';
 
@@ -80,6 +81,19 @@ class LoginCubit extends Cubit<LoginState> {
           image: user.image,
           isVerified: response.isVerified,
         );
+
+        // Save to local database for persistence if user is a provider/engineer
+        if (roleStr == 'ENGINEER' || roleStr == 'PROVIDER') {
+          await DatabaseHelper.instance.insertProviders({
+            'name': user.fullName ?? '',
+            'email': user.email ?? '',
+            'phone': user.phoneNumber ?? '',
+            'password': '', // No need to store password locally after login
+            'image': user.image,
+            'profession': roleStr,
+          });
+        }
+
         emit(LoginSuccess(response));
       } else {
         emit(LoginFailure('بيانات الدخول غير مكتملة (التوكن أو المعرف مفقود)'));

@@ -4,11 +4,11 @@ part 'profile_request_body.g.dart';
 
 @JsonSerializable()
 class ProfileRequestBody {
-  final String? image;
   final String? fullName;
-  final String? email;
-  final String? password;
   final String? phoneNumber;
+  final String? image;
+  final String? password;
+  final String? email;
 
 
   const ProfileRequestBody({

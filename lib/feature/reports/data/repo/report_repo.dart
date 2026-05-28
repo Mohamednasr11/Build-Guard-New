@@ -47,16 +47,19 @@ class ReportRepo {
 
   Future<void> saveReport(AnalysisResultModel report) async {
     final prefs = await SharedPreferences.getInstance();
+
     final raw = prefs.getStringList(_key) ?? [];
 
     final alreadyExists = raw.any((e) {
       final map = jsonDecode(e) as Map<String, dynamic>;
+
       return map['id'] == report.id;
     });
 
     if (alreadyExists) return;
 
     raw.add(jsonEncode(report.toJson()));
+
     await prefs.setStringList(_key, raw);
   }
 
@@ -82,7 +85,14 @@ class ReportRepo {
     if (index == -1) return;
 
     final jsonMap = jsonDecode(raw[index]) as Map<String, dynamic>;
+    
+    // تحديث الاسم في كل الأماكن المحتملة لضمان التوافق
     jsonMap['name'] = newName;
+    jsonMap['label'] = newName;
+    if (jsonMap['overall'] != null) {
+      jsonMap['overall']['label'] = newName;
+    }
+    
     raw[index] = jsonEncode(jsonMap);
     await prefs.setStringList(_key, raw);
   }

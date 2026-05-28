@@ -9,14 +9,28 @@ class StatusReportWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final label = report.overallLabel.toLowerCase();
+    Color backgroundColor;
+    Color textColor = Colors.black;
+
+    if (label.contains('critical') || label.contains('high')) {
+      backgroundColor = const Color(0xFFFF8A8A); // Reddish for Critical/High
+    } else if (label.contains('moderate') || label.contains('warning')) {
+      backgroundColor = const Color(0xFFFFD98F); // Yellowish for Warning
+    } else if (label.contains('safe') || label.contains('low')) {
+      backgroundColor = const Color(0xFFB4F8D3); // Greenish for Safe
+    } else {
+      backgroundColor = const Color(0xFFE0E0E0); // Grey for Unknown
+    }
+
     return Row(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Container(
-          padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 4.h),
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
           decoration: BoxDecoration(
-            color: report.color.withValues(alpha: 0.4),
+            color: backgroundColor,
             borderRadius: BorderRadius.circular(21.r),
           ),
           child: Text(
@@ -24,7 +38,7 @@ class StatusReportWidget extends StatelessWidget {
             style: TextStyle(
               fontSize: 14.sp,
               fontWeight: FontWeight.bold,
-              color: Colors.black,
+              color: textColor,
             ),
           ),
         ),

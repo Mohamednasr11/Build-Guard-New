@@ -3,14 +3,14 @@ import 'dart:convert';
 import 'package:build_guard/feature/AiAnalysis/data/model/analysis_result_model.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/widget/ActionDecisionSection.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/widget/BuildactionsectionFullReport.dart';
-
 import 'package:build_guard/feature/AiAnalysis/presentation/widget/DefectStatusTile.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/widget/buildImageHeader.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/widget/buildResultCard.dart';
+
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class CustomBodyViewFullReport extends StatelessWidget {
+class CustomBodyViewFullReport extends StatefulWidget {
   const CustomBodyViewFullReport({
     super.key,
     this.imagePath,
@@ -20,80 +20,193 @@ class CustomBodyViewFullReport extends StatelessWidget {
   final String? imagePath;
   final AnalysisResultModel dataModel;
 
+  @override
+  State<CustomBodyViewFullReport> createState() =>
+      _CustomBodyViewFullReportState();
+}
+
+class _CustomBodyViewFullReportState
+    extends State<CustomBodyViewFullReport> {
+  @override
+  void initState() {
+    super.initState();
+    _saveReport();
+  }
+
   Future<void> _saveReport() async {
-    debugPrint('saving imagePath = ${dataModel.imagePath}');
+    debugPrint(
+      'saving imagePath = ${widget.dataModel.imagePath}',
+    );
 
     final prefs = await SharedPreferences.getInstance();
-    List<String> reports = prefs.getStringList('saved_reports') ?? [];
+
+    List<String> reports =
+        prefs.getStringList('saved_reports') ?? [];
 
     Map<String, dynamic> newReport = {
-      'id': dataModel.id,
-      'name': "${dataModel.name} Report ",
-      'date': dataModel.createdAt.toIso8601String(),
-      'imagePath': dataModel.imagePath,
-      'status': dataModel.label,
-      'riskScore': dataModel.riskScore,
+      'id': widget.dataModel.id,
+
+      'name':
+      "${widget.dataModel.overallLabel} ",
+
+      'date':
+      widget.dataModel.timestamp.toIso8601String(),
+
+      'imagePath': widget.dataModel.imagePath,
+
+      'status':
+      widget.dataModel.overallLabel,
+
+      'riskScore':
+      widget.dataModel.overallScore,
+
+      'colorHex':
+      widget.dataModel.colorHex,
+
+      'totalDefects':
+      widget.dataModel.totalDefects,
+
+      'requiresClosure':
+      widget.dataModel.requiresClosure,
+
+      'hasDefects':
+      widget.dataModel.hasDefects,
     };
 
-    String newReportEncoded = jsonEncode(newReport);
+    String newReportEncoded =
+    jsonEncode(newReport);
 
     bool alreadyExists = reports.any(
-      (item) => jsonDecode(item)['id'] == dataModel.id,
+          (item) =>
+      jsonDecode(item)['id'] ==
+          widget.dataModel.id,
     );
 
     if (!alreadyExists) {
       reports.add(newReportEncoded);
-      await prefs.setStringList('saved_reports', reports);
-      print("✅ Report Saved Successfully!");
+
+      await prefs.setStringList(
+        'saved_reports',
+        reports,
+      );
+
+      debugPrint(
+        "✅ Report Saved Successfully!",
+      );
     } else {
-      print("ℹ️ Report already exists in local storage.");
+      debugPrint(
+        "ℹ️ Report already exists in local storage.",
+      );
+    }
+  }
+
+  Color _getSeverityColor(String severity) {
+    switch (severity.toLowerCase()) {
+      case 'critical':
+      case 'high':
+      case 'severe':
+        return Colors.red;
+
+      case 'medium':
+      case 'moderate':
+        return Colors.orange;
+
+      case 'low':
+      case 'safe':
+        return Colors.green;
+
+      default:
+        return Colors.grey;
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    Future.microtask(() => _saveReport());
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment:
+      CrossAxisAlignment.start,
       children: [
-        Buildimageheader(imagePath: imagePath ?? ""),
+        /// ---------------- Image Header ----------------
+        Buildimageheader(
+          imagePath: widget.imagePath ?? "",
+        ),
 
-        BuildResultCard(dataModel: dataModel),
+        /// ---------------- Result Card ----------------
+        BuildResultCard(
+          dataModel: widget.dataModel,
+        ),
 
         const SizedBox(height: 8),
 
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14),
+        /// ---------------- Title ----------------
+        const Padding(
+          padding:
+          EdgeInsets.symmetric(horizontal: 14),
           child: Text(
             "Advanced Analysis Result",
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ),
-        SizedBox(height: 16),
 
-        DefectStatusTile(
-          title: "1. Cavity",
-          statusText: "Low",
-          statusColor: Colors.green,
-        ),
-        DefectStatusTile(
-          title: "2. Efflorescence",
-          statusText: "Medium",
-          statusColor: Colors.orange,
-        ),
-        DefectStatusTile(
-          title: "3. Peeling",
-          statusText: "High",
-          statusColor: Colors.red,
-        ),
-        SizedBox(height: 14),
-        ActionDecisionSection(dataModel: dataModel),
-        SizedBox(height: 43),
+        const SizedBox(height: 16),
+
+        /// ---------------- Dynamic Defects ----------------
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding:
+          const EdgeInsets.symmetric(
+            horizontal: 14,
+          ),
+          child: Column(
+            children: List.generate(
+              widget.dataModel.defects.length,
+                  (index) {
+                final defect =
+                widget.dataModel.defects[index];
+
+                return Padding(
+                  padding:
+                  const EdgeInsets.only(
+                    bottom: 12,
+                  ),
+                  child: DefectStatusTile(
+                    title:
+                    "${index + 1}. ${defect.label}",
+                    statusText:
+                    defect.severityLabel,
+                    statusColor:
+                    _getSeverityColor(
+                      defect.severityLabel,
+                    ),
+                    locationCount: 1, // Default to 1 as seen in design
+                    areaPercentage: defect.areaPercentage,
+                    requiresClosure: widget.dataModel.requiresClosure,
+                  ),
+                );
+              },
+            ),
+          ),
+        ),
+
+        const SizedBox(height: 14),
+
+        /// ---------------- Action Decision ----------------
+        ActionDecisionSection(
+          dataModel: widget.dataModel,
+        ),
+
+        const SizedBox(height: 43),
+
+        /// ---------------- Full Report Button ----------------
+        const Padding(
+          padding:
+          EdgeInsets.symmetric(horizontal: 16),
           child: BuildactionsectionFullReport(),
         ),
-        SizedBox(height: 30),
+
+        const SizedBox(height: 30),
       ],
     );
   }

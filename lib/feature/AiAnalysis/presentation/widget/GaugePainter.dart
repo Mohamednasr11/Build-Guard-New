@@ -44,8 +44,41 @@ class CustomGaugePainter extends CustomPainter {
     // رسم شرطات التحديد (Ticks)
     _drawTicks(canvas, center, radius + (strokeWidth / 2) + 3);
 
+    // إضافة نصوص مستويات الخطورة (Low, Medium, High)
+    _drawRiskLabels(canvas, center, radius, ttf: null); // Pass a font if needed, or use default
+
     // رسم الإبرة بطولها الجديد المتناسق
     _drawNeedle(canvas, center, radius, strokeWidth);
+  }
+
+  void _drawRiskLabels(Canvas canvas, Offset center, double radius, {dynamic ttf}) {
+    final labels = ["Low Risk", "Medium Risk", "High Risk"];
+    final colors = [const Color(0xFF4CAF50), const Color(0xFFFFC107), const Color(0xFFF44336)];
+    
+    // Angles for labels (roughly left, top, right)
+    final angles = [math.pi * 1.2, math.pi * 1.5, math.pi * 1.8];
+
+    for (int i = 0; i < labels.length; i++) {
+      final textSpan = TextSpan(
+        text: labels[i],
+        style: TextStyle(
+          color: colors[i],
+          fontSize: 10,
+          fontWeight: FontWeight.bold,
+        ),
+      );
+      final textPainter = TextPainter(
+        text: textSpan,
+        textDirection: TextDirection.ltr,
+      );
+      textPainter.layout();
+
+      final offset = Offset(
+        center.dx + (radius * 0.6) * math.cos(angles[i]) - (textPainter.width / 2),
+        center.dy + (radius * 0.6) * math.sin(angles[i]) - (textPainter.height / 2),
+      );
+      textPainter.paint(canvas, offset);
+    }
   }
 
   void _drawArc(

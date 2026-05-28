@@ -107,6 +107,19 @@ class DatabaseHelper {
     }
   }
 
+  Future<int> updateProviderByEmail(
+      Map<String, dynamic> data,
+      String email,
+      ) async {
+    final db = await database;
+    return await db.update(
+      'providers',
+      data,
+      where: 'email = ?',
+      whereArgs: [email],
+    );
+  }
+
   Future<void> _upgradeToV2(Database db) async {
     await db.execute('ALTER TABLE providers RENAME TO providers_old');
     await db.execute('''
@@ -165,9 +178,7 @@ class DatabaseHelper {
   // --- دالة إنشاء مستخدم اختبار (Seed Data) ---
 
   Future<void> seedTestData() async {
-    final db = await database;
-    
-    // 1. إضافة مهندس اختبار
+      // 1. إضافة مهندس اختبار
     await insertProviders({
       'name': 'Test Engineer',
       'email': 'test@buildguard.com',
@@ -198,7 +209,7 @@ class DatabaseHelper {
 
   Future<int> insertProviders(Map<String, dynamic> data) async {
     final db = await database;
-    return await db.insert('providers', data);
+    return await db.insert('providers', data, conflictAlgorithm: ConflictAlgorithm.replace);
   }
 
   Future<List<Map<String, dynamic>>> getProviders() async {

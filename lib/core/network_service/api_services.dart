@@ -30,10 +30,8 @@ abstract class ApiServices {
   @POST(ApiEndpoints.logIn)
   Future<AuthResponse> logIn(@Body() LoginRequestBody body);
 
-  @POST(ApiEndpoints.socialLoginWithGoogle)
-  Future<AuthResponse> socialLoginWithGoogle(
-    @Body() LoginWithGoogleRequestBody body,
-  );
+  @POST(ApiEndpoints.socialLogin)
+  Future<AuthResponse> socialLoginWithGoogle(@Body() LoginWithGoogleRequestBody body);
 
   @POST(ApiEndpoints.verify)
   Future<MessageResponse> verify(@Body() VerifyRequestBody body);
@@ -45,29 +43,29 @@ abstract class ApiServices {
   Future<MessageResponse> logout();
 
   /// ─── Profile ────────────────────────────────────────
-  @GET(ApiEndpoints.getProfile)
+  @GET(ApiEndpoints.profile)
   Future<AuthResponse> getProfile();
 
-  @PUT(ApiEndpoints.updateProfile)
+  @PUT(ApiEndpoints.profile)
   Future<AuthResponse> updateProfile(@Body() ProfileRequestBody body);
 
-  @POST(ApiEndpoints.updatePassword)
+  @POST(ApiEndpoints.changePassword)
   Future<AuthResponse> updatePassword(@Body() ChangePasswordRequestBody body);
 
-  @POST(ApiEndpoints.deactivateProfile)
+  @POST(ApiEndpoints.deactivateAccount)
   Future<AuthResponse> deactivateProfile();
 
   /// ─── Diagnostic ─────────────────────────────────────
-  @POST(ApiEndpoints.analyzeImage)
+  @POST(ApiEndpoints.analyze)
   Future<AnalysisResultModel> analysisImage(@Body() AnalysisImageRequestBody body);
 
-  @GET(ApiEndpoints.getRecentDiagnostic)
+  @GET(ApiEndpoints.recentDiagnostics)
   Future<List<AnalysisResultModel>> getRecentDiagnostic();
 
   @GET(ApiEndpoints.diagnosticById)
   Future<AnalysisResultModel> getDiagnosticById(@Path("id") String id);
 
-  @GET(ApiEndpoints.getMyDiagnostic)
+  @GET(ApiEndpoints.myDiagnostics)
   Future<List<AnalysisResultModel>> getMyDiagnostic();
 
   /// ─── Provider ───────────────────────────────────────
