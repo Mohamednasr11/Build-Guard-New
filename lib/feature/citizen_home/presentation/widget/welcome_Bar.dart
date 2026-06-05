@@ -157,7 +157,10 @@ class _WelcomeBarState extends State<WelcomeBar> {
     ImageProvider? imageProvider;
     if (imagePath != null && imagePath.isNotEmpty) {
       if (imagePath.startsWith('http')) {
-        imageProvider = NetworkImage(imagePath);
+        // نستخدم التوقيت الحالي لكسر الكاش وضمان تحديث الصورة فوراً
+        imageProvider = NetworkImage(
+          "$imagePath?v=${DateTime.now().millisecondsSinceEpoch}",
+        );
       } else if (imagePath.startsWith('/') || imagePath.startsWith('C:')) {
         imageProvider = FileImage(File(imagePath));
       }

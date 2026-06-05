@@ -30,63 +30,89 @@ class AnalysisResultModel {
     required this.timestamp,
     required this.requiresClosure,
     required this.colorHex,
-     this.primaryDefect,
+    this.primaryDefect,
     required this.hasDefects,
   });
 
-  factory AnalysisResultModel.fromJson(
-    Map<String, dynamic> json, {
-    String? imagePath,
-  }) {
-    // تسجيل البيانات المستلمة للمساعدة في التشخيص
-    debugPrint('--- [AnalysisResultModel.fromJson] JSON: $json ---');
-
-    var list = json['defects'] as List? ?? [];
-    List<DefectDetails> defectList = list
-        .map((i) => DefectDetails.fromJson(i))
-        .toList();
-
-    // محاولة استخراج العنوان (Label) من عدة أماكن محتملة
-    String extractedLabel = 'Unknown';
-    if (json['overall']?['label'] != null) {
-      extractedLabel = json['overall']['label'];
-    } else if (json['label'] != null) {
-      extractedLabel = json['label'];
-    } else if (json['name'] != null) {
-      extractedLabel = json['name'];
-    }
-
-    // محاولة استخراج اللون
-    String extractedColor = json['overall']?['color_hex'] ?? json['color_hex'] ?? '#000000';
-
-    // محاولة استخراج النتيجة (Score)
-    double extractedScore = (json['overall']?['score'] ?? json['score'] ?? 0).toDouble();
-
-    return AnalysisResultModel(
-      primaryDefect: json['primary_defect'] != null
-          ? DefectDetails.fromJson(json['primary_defect'])
-          : null,
-      id:
-          json['id']?.toString() ??
-          DateTime.now().millisecondsSinceEpoch.toString(),
-      imagePath: imagePath ?? json['image_path'],
-      hasDefects: json['has_defects'] ?? (defectList.isNotEmpty),
-      colorHex: extractedColor,
-      overallScore: extractedScore,
-      overallLabel: extractedLabel,
-      heatmapBase64: json['heatmap_base64'] ?? '',
-      totalDefects: json['total_instances'] ?? json['total_defects'] ?? defectList.length,
-      defects: defectList,
-      timestamp: json['timestamp'] != null
-          ? _parseCustomTimestamp(json['timestamp'].toString())
-          : DateTime.now(),
-      requiresClosure: json['overall']?['requires_closure'] ?? json['requires_closure'] ?? false,
-    );
-  }
-  static DateTime _parseCustomTimestamp(String timestamp) {
+  factory AnalysisResultModel.fromJson(Map<String, dynamic> json, {String? imagePath}) {
     try {
-      if (timestamp.length >= 15 && timestamp.contains('_')) {
-        final parts = timestamp.split('_');
+      final overall = json['overall'] as Map<String, dynamic>? ?? {};
+
+      // استخراج البيانات بشكل دفاعي جداً
+      final double score = (overall['score'] ?? json['score'] ?? 0.0).toDouble();
+      final String label = (overall['label'] ?? json['label'] ?? json['name'] ?? 'Unknown').toString();
+      final String color = (overall['color_hex'] ?? json['color_hex'] ?? '#000000').toString();
+      final bool requiresClosure = overall['requires_closure'] ?? json['requires_closure'] ?? false;
+
+      final int instances = (json['total_instances'] ?? json['total_defects'] ?? 0) as int;
+      final bool hasDefects = json['has_defects'] ?? (instances > 0) ?? (label != "No Defects");
+
+      final List<dynamic> defectsJson = json['defects'] as List<dynamic>? ?? [];
+      final List<DefectDetails> defectList = defectsJson
+          .map((e) => DefectDetails.fromJson(e as Map<String, dynamic>))
+          .toList();
+
+      return AnalysisResultModel(
+        id: json['id']?.toString() ?? DateTime.now().millisecondsSinceEpoch.toString(),
+        imagePath: imagePath ?? json['image_path']?.toString() ?? json['imagePath']?.toString(),
+        overallScore: score,
+        overallLabel: label,
+        colorHex: color,
+        requiresClosure: requiresClosure,
+        totalDefects: instances,
+        hasDefects: hasDefects,
+        defects: defectList,
+        heatmapBase64: json['heatmap_base64']?.toString() ?? json['heatmapBase64']?.toString() ?? '',
+        primaryDefect: json['primary_defect'] != null
+            ? DefectDetails.fromJson(json['primary_defect'] as Map<String, dynamic>)
+            : null,
+        timestamp: _parseCustomTimestamp(json['timestamp'] ?? json['date']),
+      );
+    } catch (e, stack) {
+      debugPrint('Error parsing AnalysisResultModel: $e');
+      debugPrint('Stack trace: $stack');
+      // العودة ببيانات افتراضية في حالة الفشل التام لمنع الانهيار
+      return AnalysisResultModel(
+        id: DateTime.now().millisecondsSinceEpoch.toString(),
+        imagePath: imagePath,
+        overallScore: 0.0,
+        overallLabel: 'Error Parsing',
+        colorHex: '#000000',
+        requiresClosure: false,
+        totalDefects: 0,
+        hasDefects: false,
+        defects: [],
+        heatmapBase64: '',
+        timestamp: DateTime.now(),
+      );
+    }
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'image_path': imagePath,
+      'overall': {
+        'score': overallScore,
+        'label': overallLabel,
+        'color_hex': colorHex,
+        'requires_closure': requiresClosure,
+      },
+      'heatmap_base64': heatmapBase64,
+      'total_instances': totalDefects,
+      'has_defects': hasDefects,
+      'defects': defects.map((e) => e.toJson()).toList(),
+      'primary_defect': primaryDefect?.toJson(),
+      'timestamp': timestamp.toIso8601String(),
+    };
+  }
+
+  static DateTime _parseCustomTimestamp(dynamic timestamp) {
+    if (timestamp == null) return DateTime.now();
+    String ts = timestamp.toString();
+    try {
+      if (ts.length >= 15 && ts.contains('_')) {
+        final parts = ts.split('_');
         final datePart = parts[0];
         final timePart = parts[1];
 
@@ -100,24 +126,16 @@ class AnalysisResultModel {
           return DateTime(year, month, day, hour, minute, second);
         }
       }
-      return DateTime.parse(timestamp);
+      return DateTime.parse(ts);
     } catch (e) {
-      debugPrint(
-        'Error parsing timestamp: $timestamp. Falling back to now(). Error: $e',
-      );
       return DateTime.now();
     }
   }
 
   String? get name => overallLabel;
-
-  /// Risk Level Logic
   bool get isDiySuitable => overallScore < 50;
-
   String get label => overallLabel;
-
   double get riskScore => overallScore;
-
   Color get color => colorHex.toColor();
 
   RiskLevel get level {
@@ -127,33 +145,5 @@ class AnalysisResultModel {
     if (overallScore >= 34) return RiskLevel.mediumLow;
     if (overallScore >= 17) return RiskLevel.low;
     return RiskLevel.veryLow;
-  }
-
-  Map<String, dynamic> toJson() {
-    try {
-      return {
-        'id': id,
-        'image_path': imagePath,
-        'overall': {
-          'score': overallScore,
-          'label': overallLabel,
-          'color_hex': colorHex,
-          'requires_closure': requiresClosure,
-        },
-        'heatmap_base64': heatmapBase64,
-        'total_instances': totalDefects,
-        'has_defects': hasDefects,
-        'defects': defects.map((d) => d.toJson()).toList(),
-        'primary_defect': primaryDefect?.toJson(),
-        'timestamp': timestamp.toIso8601String(),
-      };
-    } catch (e, stackTrace) {
-      debugPrint('Error in AnalysisResultModel.toJson: $e');
-      debugPrint('Stack trace: $stackTrace');
-      return {
-        'error': 'Failed to convert to JSON',
-        'details': e.toString(),
-      };
-    }
   }
 }

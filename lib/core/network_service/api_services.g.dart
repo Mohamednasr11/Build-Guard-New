@@ -313,7 +313,7 @@ class _ApiServices implements ApiServices {
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            '/api/Diagnostic/analyze',
+            'https://nourgad12-structural-damage-detection1.hf.space/predict',
             queryParameters: queryParameters,
             data: _data,
           )

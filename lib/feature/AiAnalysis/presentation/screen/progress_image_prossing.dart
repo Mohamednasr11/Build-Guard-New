@@ -58,8 +58,8 @@ class _ProgressImageProcessingState extends State<ProgressImageProcessing>
 
   void _startLoadingTexts() async {
     for (int i = 0; i < _loadingMessages.length; i++) {
-      if (!mounted) return;
       await Future.delayed(const Duration(milliseconds: 1800));
+      if (!mounted) return;
       setState(() {
         loadingText = _loadingMessages[i];
       });
@@ -105,7 +105,7 @@ class _ProgressImageProcessingState extends State<ProgressImageProcessing>
                 backgroundColor: Colors.red,
               ),
             );
-            Navigator.pop(context); // العودة للخلف في حالة الخطأ
+            Navigator.pop(context);
           }
         },
         child: Scaffold(

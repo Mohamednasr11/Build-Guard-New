@@ -19,28 +19,28 @@ class DefectDetails {
 
   factory DefectDetails.fromJson(Map<String, dynamic> json) {
     return DefectDetails(
-      label: json['label'] ?? 'Unknown',
-      labelAr: json['label_ar'] ?? 'غير معروف',
-      severityLabel: json['severity_label'] ?? 'Low',
-      severityScore: (json['severity_score'] ?? 0).toDouble(),
-      repairAction: json['treatment']?['action'] ?? 'No action required',
-      pixelCount: json['area_px'] ?? 0,
-      areaPercentage: (json['area_pct'] ?? 0).toDouble(),
+      label: (json['label'] ?? 'Unknown').toString(),
+      labelAr: (json['label_ar'] ?? json['label'] ?? 'غير معروف').toString(),
+      severityLabel: (json['severity_label'] ?? 'Normal').toString(),
+      severityScore: (json['severity_score'] ?? 0.0).toDouble(),
+      repairAction: (json['treatment']?['action'] ?? json['repair_action'] ?? 'No action required').toString(),
+      pixelCount: (json['area_px'] ?? 0).toInt(),
+      areaPercentage: (json['area_pct'] ?? 0.0).toDouble(),
     );
   }
 
-  
   Map<String, dynamic> toJson() {
     return {
       'label': label,
       'label_ar': labelAr,
       'severity_label': severityLabel,
       'severity_score': severityScore,
+      'repair_action': repairAction,
+      'area_px': pixelCount,
+      'area_pct': areaPercentage,
       'treatment': {
         'action': repairAction,
       },
-      'area_px': pixelCount,
-      'area_pct': areaPercentage,
     };
   }
 }

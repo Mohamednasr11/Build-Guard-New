@@ -1,9 +1,9 @@
 import 'package:build_guard/core/constant/color_const.dart';
 import 'package:build_guard/core/routes/route.dart';
-import 'package:build_guard/feature/ChatProvider/presentation/screens/document_preview.dart';
 import 'package:build_guard/feature/booking_role/presentation/widgets/payment_confirmation_dialog.dart';
 import 'package:build_guard/feature/service_provider_Home/models/service.dart';
 import 'package:build_guard/feature/reports/presentation/screen/report_screen.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../cubit/book_appointement_state.dart';
@@ -16,7 +16,6 @@ import '../widgets/attach_report_section.dart';
 import '../widgets/location_section.dart';
 import '../widgets/note_section.dart';
 import '../widgets/bottom_booking_bar.dart';
-import 'package:file_picker/file_picker.dart';
 
 class BookProviderScreen extends StatelessWidget {
   final Provider? provider;
@@ -105,32 +104,17 @@ class _BookAppointmentView extends StatelessWidget {
                           context.read<BookAppointmentCubit>().removeReport();
                         },
                         onAttach: () async {
-                          final result =
-                              await Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (_) => ReportLibraryScreen(mode: ReportLibraryMode.selection,),
-                                    ),
-                                  )
-                                  as Map<String, dynamic>?;
+                          final result = await Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const ReportLibraryScreen(
+                                mode: ReportLibraryMode.selection,
+                              ),
+                            ),
+                          ) as Map<String, dynamic>?;
 
                           if (result != null && context.mounted) {
-                            print('📥 Received Report: $result');
-
-                            final reportPath = result['path'] as String;
-                            final reportName = result['name'] as String;
-                            final fileSize = result['size'] as String?;
-
-                            context
-                                .read<BookAppointmentCubit>()
-                                .updateReportPath(
-                                  path: reportPath,
-                                  name: reportName,
-                                  size: fileSize,
-                                );
-                            if (onDocumentSelected != null) {
-                              onDocumentSelected!(reportPath, reportName);
-                            }
+                            _handleAttachmentResult(context, result);
                           }
                         },
                       ),
@@ -153,7 +137,9 @@ class _BookAppointmentView extends StatelessWidget {
                                   as Map<String, dynamic>?;
 
                           if (result != null && context.mounted) {
-                            print('📥 Received Result from Picker: $result');
+                            if (kDebugMode) {
+                              print('📥 Received Result from Picker: $result');
+                            }
                             final latitude = result['latitude'] as double;
                             final longitude = result['longitude'] as double;
                             final address =
@@ -218,43 +204,19 @@ class _BookAppointmentView extends StatelessWidget {
     );
   }
 
-  void _pickFile(BuildContext context) async {
-    try {
-      FilePickerResult? result = await FilePicker.platform.pickFiles(
-        type: FileType.custom,
-        allowedExtensions: ['pdf', 'doc', 'docx', 'txt', 'xls', 'xlsx'],
-        allowMultiple: false,
-      );
+  void _handleAttachmentResult(BuildContext context, Map<String, dynamic> result) {
+    final path = result['path'] as String;
+    final name = result['name'] as String;
+    final size = result['size'] as String?;
 
-      if (result != null && result.files.isNotEmpty) {
-        final file = result.files.first;
+    context.read<BookAppointmentCubit>().updateReportPath(
+          path: path,
+          name: name,
+          size: size,
+        );
 
-        if (context.mounted) {
-          final previewResult = await Navigator.push<Map<String, dynamic>>(
-            context,
-            MaterialPageRoute(
-              builder: (_) => DocumentPreviewScreen(
-                documentPath: file.path!,
-                documentName: file.name,
-              ),
-            ),
-          );
-
-          if (previewResult != null && context.mounted) {
-            final path = previewResult['path'] as String;
-            final name = previewResult['name'] as String;
-            context.read<BookAppointmentCubit>().updateReportPath(
-              path: path,
-              name: name,
-            );
-            if (onDocumentSelected != null) {
-              onDocumentSelected!(path, name);
-            }
-          }
-        }
-      }
-    } catch (e) {
-      debugPrint('Error in picking document: $e');
+    if (onDocumentSelected != null) {
+      onDocumentSelected!(path, name);
     }
   }
 }

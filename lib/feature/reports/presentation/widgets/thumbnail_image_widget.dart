@@ -35,11 +35,17 @@ class ThumbnailImageWidget extends StatelessWidget {
     if (hasLocalPath) {
       final file = File(report.imagePath!);
       if (file.existsSync()) {
+        debugPrint('--- [ThumbnailImageWidget] Loading from File: ${report.imagePath} ---');
         return Image.file(
           file,
           fit: BoxFit.cover,
-          errorBuilder: (context, error, stackTrace) => _fallbackImage(hasBase64),
+          errorBuilder: (context, error, stackTrace) {
+            debugPrint('--- [ThumbnailImageWidget] File loading error: $error ---');
+            return _fallbackImage(hasBase64);
+          },
         );
+      } else {
+        debugPrint('--- [ThumbnailImageWidget] File does not exist: ${report.imagePath} ---');
       }
     }
     return _fallbackImage(hasBase64);

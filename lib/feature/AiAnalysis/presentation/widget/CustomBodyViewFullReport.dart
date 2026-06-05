@@ -7,8 +7,8 @@ import 'package:build_guard/feature/AiAnalysis/presentation/widget/DefectStatusT
 import 'package:build_guard/feature/AiAnalysis/presentation/widget/buildImageHeader.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/widget/buildResultCard.dart';
 
+import 'package:build_guard/feature/reports/data/repo/report_repo.dart';
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 class CustomBodyViewFullReport extends StatefulWidget {
   const CustomBodyViewFullReport({
@@ -34,69 +34,12 @@ class _CustomBodyViewFullReportState
   }
 
   Future<void> _saveReport() async {
-    debugPrint(
-      'saving imagePath = ${widget.dataModel.imagePath}',
-    );
-
-    final prefs = await SharedPreferences.getInstance();
-
-    List<String> reports =
-        prefs.getStringList('saved_reports') ?? [];
-
-    Map<String, dynamic> newReport = {
-      'id': widget.dataModel.id,
-
-      'name':
-      "${widget.dataModel.overallLabel} ",
-
-      'date':
-      widget.dataModel.timestamp.toIso8601String(),
-
-      'imagePath': widget.dataModel.imagePath,
-
-      'status':
-      widget.dataModel.overallLabel,
-
-      'riskScore':
-      widget.dataModel.overallScore,
-
-      'colorHex':
-      widget.dataModel.colorHex,
-
-      'totalDefects':
-      widget.dataModel.totalDefects,
-
-      'requiresClosure':
-      widget.dataModel.requiresClosure,
-
-      'hasDefects':
-      widget.dataModel.hasDefects,
-    };
-
-    String newReportEncoded =
-    jsonEncode(newReport);
-
-    bool alreadyExists = reports.any(
-          (item) =>
-      jsonDecode(item)['id'] ==
-          widget.dataModel.id,
-    );
-
-    if (!alreadyExists) {
-      reports.add(newReportEncoded);
-
-      await prefs.setStringList(
-        'saved_reports',
-        reports,
-      );
-
-      debugPrint(
-        "✅ Report Saved Successfully!",
-      );
-    } else {
-      debugPrint(
-        "ℹ️ Report already exists in local storage.",
-      );
+    try {
+      final repo = ReportRepo();
+      await repo.saveReport(widget.dataModel);
+      debugPrint("✅ Report Saved Successfully via Repo!");
+    } catch (e) {
+      debugPrint("❌ Failed to save report via repo: $e");
     }
   }
 
@@ -141,12 +84,13 @@ class _CustomBodyViewFullReportState
         /// ---------------- Title ----------------
         const Padding(
           padding:
-          EdgeInsets.symmetric(horizontal: 14),
+          EdgeInsets.symmetric(horizontal: 16),
           child: Text(
-            "Advanced Analysis Result",
+            "Advanced Analysis ",
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w600,
+              color: Color(0XFF1A202C),
             ),
           ),
         ),
@@ -180,7 +124,7 @@ class _CustomBodyViewFullReportState
                     _getSeverityColor(
                       defect.severityLabel,
                     ),
-                    locationCount: 1, // Default to 1 as seen in design
+                    locationCount: 1,
                     areaPercentage: defect.areaPercentage,
                     requiresClosure: widget.dataModel.requiresClosure,
                   ),

@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:build_guard/core/storage/secure_storage_service.dart';
 import 'package:build_guard/feature/provider/provider_profile/database/provider_database.dart';
 import 'package:flutter/cupertino.dart';
@@ -58,11 +61,37 @@ class ProfileCubit extends Cubit<ProfileState> {
     String? newFullName,
     String? imagePath,
   }) async {
-
+    debugPrint('--- [Cubit] updateProfile called ---');
     final currentState = state;
 
     if (currentState is ProfileSuccess) {
       emit(ProfileUpdating(currentState.user));
+    }
+
+    // التحقق من حجم الصورة إذا كانت موجودة (مثلاً بحد أقصى 5 ميجابايت)
+    if (imagePath != null && imagePath.isNotEmpty && !imagePath.startsWith('http')) {
+      debugPrint('--- [Cubit] Checking image: $imagePath ---');
+      final file = File(imagePath);
+      final sizeInBytes = await file.length();
+      final sizeInMb = sizeInBytes / (1024 * 1024);
+      debugPrint('--- [Cubit] Image size: $sizeInMb MB ---');
+
+      if (sizeInMb > 5) {
+        debugPrint('--- [Cubit] Image too large! ---');
+        emit(ProfileFailure('حجم الصورة كبير جداً، يرجى اختيار صورة أقل من 5 ميجابايت'));
+        if (currentState is ProfileSuccess) emit(ProfileSuccess(currentState.user));
+        return;
+      }
+
+      // التحقق من الامتداد
+      final extension = imagePath.split('.').last.toLowerCase();
+      debugPrint('--- [Cubit] Image extension: $extension ---');
+      if (!['jpg', 'jpeg', 'png'].contains(extension)) {
+        debugPrint('--- [Cubit] Unsupported extension! ---');
+        emit(ProfileFailure('صيغة الصورة غير مدعومة، يرجى اختيار JPG أو PNG'));
+        if (currentState is ProfileSuccess) emit(ProfileSuccess(currentState.user));
+        return;
+      }
     }
 
     final currentEmail = await SecureStorageService.getEmail();
@@ -70,20 +99,26 @@ class ProfileCubit extends Cubit<ProfileState> {
     final currentFullName = await SecureStorageService.getFullName();
     final currentImage = await SecureStorageService.getProfileImage();
 
+    debugPrint('--- [Cubit] Preparing RequestBody ---');
+
+
     final requestBody = ProfileRequestBody(
       fullName: newFullName ?? currentFullName,
-      image: imagePath ?? currentImage,
+      image: currentImage, // نحافظ على الرابط الحالي للصورة
       email: currentEmail,
       phoneNumber: currentPhone,
     );
 
+    debugPrint('--- [Cubit] Calling Repo.updateProfile ---');
     final result = await _profileRepo.updateProfile(requestBody);
 
     result.when(
       success: (authResponse) async {
+        debugPrint('--- [Cubit] Update Success! ---');
         if (authResponse.user != null) {
           final user = authResponse.user!;
 
+          // حفظ البيانات الجديدة محلياً
           await SecureStorageService.saveFullName(
             user.fullName ?? '',
           );
@@ -114,12 +149,16 @@ class ProfileCubit extends Cubit<ProfileState> {
         }
       },
       failure: (errorHandler) {
+        debugPrint('--- [Cubit] Update Failed: ${errorHandler.apiErrorModel.message} ---');
         emit(
           ProfileFailure(
             errorHandler.apiErrorModel.message ??
                 'حدث خطأ غير معروف',
           ),
         );
+        if (currentState is ProfileSuccess) {
+          emit(ProfileSuccess(currentState.user));
+        }
       },
     );
   }

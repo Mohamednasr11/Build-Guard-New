@@ -6,7 +6,10 @@ part 'profile_request_body.g.dart';
 class ProfileRequestBody {
   final String? fullName;
   final String? phoneNumber;
+  
+  @JsonKey(name: 'profilePictureUrl')
   final String? image;
+  
   final String? password;
   final String? email;
 

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/network_service/api_result.dart';
 import '../../data/repo/ai_analysis_repo.dart';
@@ -17,6 +18,7 @@ class AiAnalysisCubit extends Cubit<AiAnalysisState> {
         emit(AiAnalysisSuccess(analysisModel));
       },
       failure: (errorHandler) {
+        debugPrint('AiAnalysis Error: ${errorHandler.apiErrorModel.message}');
         emit(AiAnalysisFailure(
           errorHandler.apiErrorModel.message ?? 'حدث خطأ أثناء التحليل',
         ));

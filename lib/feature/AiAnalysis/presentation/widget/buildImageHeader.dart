@@ -12,17 +12,21 @@ class Buildimageheader extends StatelessWidget {
       width: double.infinity,
       decoration: BoxDecoration(
         color: Colors.grey[200],
-
-        image: imagePath.isNotEmpty
-            ? DecorationImage(
-                image: FileImage(File(imagePath)),
-                fit: BoxFit.cover,
-              )
-            : const DecorationImage(
-                image: AssetImage("assets/images/crack.png"),
-                fit: BoxFit.cover,
-              ),
       ),
+      child: imagePath.isNotEmpty && File(imagePath).existsSync()
+          ? Image.file(
+              File(imagePath),
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) => _buildPlaceholder(),
+            )
+          : _buildPlaceholder(),
+    );
+  }
+
+  Widget _buildPlaceholder() {
+    return Image.asset(
+      "assets/images/crack.png",
+      fit: BoxFit.cover,
     );
   }
 }

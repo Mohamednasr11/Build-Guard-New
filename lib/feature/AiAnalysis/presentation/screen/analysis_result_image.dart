@@ -23,7 +23,6 @@ class _AnalysisResultImageState extends State<AnalysisResultImage>
   @override
   void initState() {
     super.initState();
-    // استخدام البيانات القادمة من التحليل إذا وجدت، وإلا استخدام بيانات افتراضية
     dataModel = widget.analysisResult ?? AnalysisResultModel(
       id: DateTime.now().millisecondsSinceEpoch.toString(),
       imagePath: widget.capturedImagePath,

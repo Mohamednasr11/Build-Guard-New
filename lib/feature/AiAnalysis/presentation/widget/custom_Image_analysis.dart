@@ -14,16 +14,24 @@ class CustomImageAnalysis extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.grey[200],
         borderRadius: BorderRadius.circular(8),
-        image: imagePath.isNotEmpty
-            ? DecorationImage(
-                image: FileImage(File(imagePath)),
-                fit: BoxFit.cover,
-              )
-            : const DecorationImage(
-                image: AssetImage("assets/images/crack.png"),
-                fit: BoxFit.cover,
-              ),
       ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(8),
+        child: imagePath.isNotEmpty && File(imagePath).existsSync()
+            ? Image.file(
+                File(imagePath),
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) => _buildPlaceholder(),
+              )
+            : _buildPlaceholder(),
+      ),
+    );
+  }
+
+  Widget _buildPlaceholder() {
+    return Image.asset(
+      "assets/images/crack.png",
+      fit: BoxFit.cover,
     );
   }
 }

@@ -224,7 +224,6 @@ class _CustomBodyPersonalDetailsState
                   ),
                   const SizedBox(height: 40),
 
-                  // ── الزرار بيتغير بين Edit و Update ──
                   CustomBottom(
                     title: _isEditing
                         ? (isUpdating ? "Updating..." : "Update Profile")
@@ -233,7 +232,10 @@ class _CustomBodyPersonalDetailsState
                         ? () {}
                         : () {
                       if (_isEditing) {
-                        // بنبعت الاسم والصورة مع بعض في request واحد
+                        debugPrint('--- [UI] Update Button Clicked ---');
+                        debugPrint('--- [UI] FullName to send: ${_fullNameController.text} ---');
+                        debugPrint('--- [UI] ImagePath to send: $_selectedImagePath ---');
+                        
                         context.read<ProfileCubit>().updateProfile(
                           newFullName: _fullNameController.text,
                           imagePath: _selectedImagePath,
