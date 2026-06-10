@@ -12,6 +12,7 @@ SignUpRequestBody _$SignUpRequestBodyFromJson(Map<String, dynamic> json) =>
       password: json['password'] as String?,
       fullName: json['fullName'] as String?,
       role: (json['role'] as num?)?.toInt(),
+      phoneNumber: json['phoneNumber'] as String?,
     );
 
 Map<String, dynamic> _$SignUpRequestBodyToJson(SignUpRequestBody instance) =>
@@ -20,4 +21,5 @@ Map<String, dynamic> _$SignUpRequestBodyToJson(SignUpRequestBody instance) =>
       'email': instance.email,
       'password': instance.password,
       'role': instance.role,
+      'phoneNumber': instance.phoneNumber,
     };

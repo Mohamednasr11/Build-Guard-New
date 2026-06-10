@@ -50,4 +50,7 @@ class AppIcons {
   static const String settingProfilePro="assets/icon/settings_provider.svg";
   static const String editProfilePro="assets/icon/edit_profile_provider.svg";
   static const String editProfileProSuccess="assets/images/edit_profile_provider_succes.svg";
+  static const String lowRisk="assets/icon/low_risk.svg";
+  static const String highRisk="assets/icon/high_risk.svg";
+  static const String mediumRisk="assets/icon/medium_risk.svg";
 }

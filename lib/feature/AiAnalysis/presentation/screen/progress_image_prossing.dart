@@ -1,8 +1,13 @@
+import 'package:build_guard/core/di/service_locator.dart';
+import 'package:build_guard/feature/AiAnalysis/logic/cubit/ai_analysis_cubit.dart';
+import 'package:build_guard/feature/AiAnalysis/logic/cubit/ai_analysis_state.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/screen/analysis_result_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ProgressImageProcessing extends StatefulWidget {
   const ProgressImageProcessing({super.key, required this.capturedImagePath});
+
   final String? capturedImagePath;
 
   @override
@@ -31,7 +36,6 @@ class _ProgressImageProcessingState extends State<ProgressImageProcessing>
   void initState() {
     super.initState();
 
-    // 1. سرعة المسح الضوئي: جعلتها 3 ثوانٍ لتكون هادئة جداً وغير مشتتة
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 3000),
@@ -50,37 +54,15 @@ class _ProgressImageProcessingState extends State<ProgressImageProcessing>
     _controller!.repeat(reverse: true);
 
     _startLoadingTexts();
-    _navigateToResult();
   }
 
-  // 2. ظهور النص: جعلت كل نص يبقى لمده 1.8 ثانية لتتمكن من قراءته بتركيز
   void _startLoadingTexts() async {
     for (int i = 0; i < _loadingMessages.length; i++) {
-      if (!mounted) return;
       await Future.delayed(const Duration(milliseconds: 1800));
+      if (!mounted) return;
       setState(() {
         loadingText = _loadingMessages[i];
       });
-    }
-  }
-
-  // 3. وقت الانتقال الكلي: 8 ثوانٍ هو الوقت المثالي لعملية AI احترافية
-  void _navigateToResult() async {
-    await Future.delayed(const Duration(seconds: 8));
-    if (mounted) {
-      Navigator.pushReplacement(
-        context,
-        PageRouteBuilder(
-          transitionDuration: const Duration(
-            milliseconds: 1200,
-          ), // تلاشي ناعم جداً لمدة ثانية وربع
-          pageBuilder: (context, animation, secondaryAnimation) =>
-              AnalysisResultImage(capturedImagePath: widget.capturedImagePath),
-          transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            return FadeTransition(opacity: animation, child: child);
-          },
-        ),
-      );
     }
   }
 
@@ -94,61 +76,99 @@ class _ProgressImageProcessingState extends State<ProgressImageProcessing>
   Widget build(BuildContext context) {
     if (_controller == null) return const Scaffold();
 
-    return Scaffold(
-      backgroundColor: Colors.white,
-      body: SizedBox(
-        width: double.infinity,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            // أنميشن الصورة
-            AnimatedBuilder(
-              animation: _controller!,
-              builder: (context, child) {
-                return ScaleTransition(
-                  scale: _pulseAnimation!,
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      _buildAmbientGlow(),
-                      _buildImageFrame(),
-                      _buildLaserLine(),
-                    ],
-                  ),
-                );
-              },
-            ),
+    return BlocProvider(
+      create: (context) =>
+          getIt<AiAnalysisCubit>()
+            ..analyzeImage(widget.capturedImagePath ?? ""),
+      child: BlocListener<AiAnalysisCubit, AiAnalysisState>(
+        listener: (context, state) {
+          if (state is AiAnalysisSuccess) {
+            Navigator.pushReplacement(
+              context,
+              PageRouteBuilder(
+                transitionDuration: const Duration(milliseconds: 1200),
+                pageBuilder: (context, animation, secondaryAnimation) =>
+                    AnalysisResultImage(
+                      capturedImagePath: widget.capturedImagePath,
+                      analysisResult: state.result,
+                    ),
+                transitionsBuilder:
+                    (context, animation, secondaryAnimation, child) {
+                      return FadeTransition(opacity: animation, child: child);
+                    },
+              ),
+            );
+          } else if (state is AiAnalysisFailure) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(state.errorMessage),
+                backgroundColor: Colors.red,
+              ),
+            );
+            Navigator.pop(context);
+          }
+        },
+        child: Scaffold(
+          backgroundColor: Colors.white,
+          body: SizedBox(
+            width: double.infinity,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                // أنميشن الصورة
+                AnimatedBuilder(
+                  animation: _controller!,
+                  builder: (context, child) {
+                    return ScaleTransition(
+                      scale: _pulseAnimation!,
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          _buildAmbientGlow(),
+                          _buildImageFrame(),
+                          _buildLaserLine(),
+                        ],
+                      ),
+                    );
+                  },
+                ),
 
-            const SizedBox(height: 70),
+                const SizedBox(height: 70),
 
-            // ظهور النص بهدوء (Fade-in / Fade-out)
-            SizedBox(
-              height: 40, // مساحة ثابتة للنص لمنع اهتزاز العناصر
-              child: AnimatedSwitcher(
-                duration: const Duration(
-                  milliseconds: 800,
-                ), // سرعة اختفاء وظهور النص الجديد
-                transitionBuilder: (Widget child, Animation<double> animation) {
-                  return FadeTransition(opacity: animation, child: child);
-                },
-                child: Text(
-                  loadingText,
-                  key: ValueKey<String>(loadingText),
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontSize: 19,
-                    fontWeight: FontWeight.w600,
-                    color: Color(0xFF2C3E50), // لون احترافي هادئ
-                    letterSpacing: 0.2,
+                // ظهور النص بهدوء (Fade-in / Fade-out)
+                SizedBox(
+                  height: 40, // مساحة ثابتة للنص لمنع اهتزاز العناصر
+                  child: AnimatedSwitcher(
+                    duration: const Duration(
+                      milliseconds: 800,
+                    ), // سرعة اختفاء وظهور النص الجديد
+                    transitionBuilder:
+                        (Widget child, Animation<double> animation) {
+                          return FadeTransition(
+                            opacity: animation,
+                            child: child,
+                          );
+                        },
+                    child: Text(
+                      loadingText,
+                      key: ValueKey<String>(loadingText),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 19,
+                        fontWeight: FontWeight.w600,
+                        color: Color(0xFF2C3E50), // لون احترافي هادئ
+                        letterSpacing: 0.2,
+                      ),
+                    ),
                   ),
                 ),
-              ),
+
+                const SizedBox(height: 40),
+
+                _buildProfessionalLoader(),
+              ],
             ),
-
-            const SizedBox(height: 40),
-
-            _buildProfessionalLoader(),
-          ],
+          ),
         ),
       ),
     );
@@ -211,7 +231,10 @@ class _ProgressImageProcessingState extends State<ProgressImageProcessing>
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [Colors.blueAccent.withValues(alpha: 0.2), Colors.transparent],
+              colors: [
+                Colors.blueAccent.withValues(alpha: 0.2),
+                Colors.transparent,
+              ],
             ),
           ),
         ),

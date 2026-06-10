@@ -11,6 +11,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 
+import '../../../../../../core/constant/color_const.dart';
+
 class CustomBodySingUp extends StatefulWidget {
   const CustomBodySingUp({super.key});
 
@@ -40,6 +42,7 @@ class _CustomBodySingUpState extends State<CustomBodySingUp> {
       case 'Government Entity':
         return UserRole.government;
       case 'Citizen':
+        return UserRole.user;
       default:
         return UserRole.user;
     }
@@ -53,13 +56,23 @@ class _CustomBodySingUpState extends State<CustomBodySingUp> {
         listener: (context, state) {
           if (state is SignUpSuccess) {
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Account created successfully! Please log in.')),
+              const SnackBar(
+                backgroundColor: AppColors.primaryColor,
+                behavior: SnackBarBehavior.floating,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.all(Radius.circular(16)),
+                ),
+                content: Text(
+                  'Account created successfully! Please log in.',
+                  style: TextStyle(color: Colors.white),
+                ),
+              ),
             );
             Navigator.pushReplacementNamed(context, AppRoute.logInScreen);
           } else if (state is SignUpFailure) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(state.errorMessage)),
-            );
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(SnackBar(content: Text(state.errorMessage)));
           }
         },
         builder: (context, state) {
@@ -95,7 +108,9 @@ class _CustomBodySingUpState extends State<CustomBodySingUp> {
                       if (_formKey.currentState!.validate()) {
                         _formKey.currentState!.save();
                         final mappedRole = _mapStringToUserRole(selectedRole);
-                        debugPrint('--- [CustomBodySingUp] selectedRole string: $selectedRole, mappedRole enum: $mappedRole ---');
+                        debugPrint(
+                          '--- [CustomBodySingUp] selectedRole string: $selectedRole, mappedRole enum: $mappedRole ---',
+                        );
                         SignUpCubit.get(context).signUp(
                           fullName: _fullNameController.text.trim(),
                           email: _emailController.text.trim(),

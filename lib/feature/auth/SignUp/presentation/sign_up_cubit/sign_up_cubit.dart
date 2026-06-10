@@ -1,15 +1,8 @@
 import 'package:build_guard/core/models/auth_response.dart';
 import 'package:build_guard/core/network_service/api_result.dart';
 import 'package:build_guard/feature/auth/SignUp/data/repo/sign_up_repo.dart';
-import 'package:build_guard/feature/provider/home/data/repo/provider_repo.dart';
-import 'package:dio/dio.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../../core/models/provider_response.dart';
-import '../../../../../core/network_service/api_services.dart';
-import '../../../../provider/home/data/model/provider_request_body.dart';
 import '../../data/model/sign_up_request_body.dart';
 
 part 'sign_up_state.dart';
@@ -31,10 +24,11 @@ class SignUpCubit extends Cubit<SignUpState> {
     required String email,
     required String password,
     required UserRole selectedRole,
+    String? phoneNumber,
   }) async {
     emit(SignUpLoading());
 
-    final roleValue = selectedRole == UserRole.user
+    final int roleValue = selectedRole == UserRole.user
         ? 0
         : (selectedRole == UserRole.provider ? 1 : 2);
     debugPrint(
@@ -49,6 +43,7 @@ class SignUpCubit extends Cubit<SignUpState> {
         email: email,
         password: password,
         role: roleValue,
+        phoneNumber: phoneNumber ?? "0123456789", // قيمة افتراضية للاختبار
       );
       debugPrint(
         '--- [SignUpCubit] Request Body JSON: ${requestBody.toJson()} ---',

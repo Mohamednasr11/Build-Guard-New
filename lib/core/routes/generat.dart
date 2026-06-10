@@ -38,6 +38,8 @@ import 'package:build_guard/feature/splash/presentation/screens/onbording_screen
 import 'package:build_guard/feature/splash/presentation/screens/splash.dart';
 import 'package:flutter/material.dart';
 
+import '../../feature/citizen_profile/presentation/cubit/profile_cubit.dart';
+
 _createRoute(Widget page) {
   return MaterialPageRoute(builder: (context) => page);
 }
@@ -74,6 +76,15 @@ Route generatedRoute(RouteSettings settings) {
     case AppRoute.reportLibrary:
       return _createRoute(const ReportLibraryScreen());
     case AppRoute.analysisResultImage:
+      if (settings.arguments is Map<String, dynamic>) {
+        final args = settings.arguments as Map<String, dynamic>;
+        return _createRoute(
+          AnalysisResultImage(
+            capturedImagePath: args['imagePath'],
+            analysisResult: args['analysisResult'],
+          ),
+        );
+      }
       final imagePath = settings.arguments as String?;
       return _createRoute(AnalysisResultImage(capturedImagePath: imagePath));
     case AppRoute.progressImageProssing:
@@ -82,8 +93,17 @@ Route generatedRoute(RouteSettings settings) {
         ProgressImageProcessing(capturedImagePath: capturedPath),
       );
     case AppRoute.viewFullReportSolution:
+      if (settings.arguments is Map<String, dynamic>) {
+        final args = settings.arguments as Map<String, dynamic>;
+        return _createRoute(
+          ViewFullReportSolution(
+            capturedImagePath: args['imagePath'],
+            analysisResult: args['analysisResult'],
+          ),
+        );
+      }
       final imagePath = settings.arguments as String?;
-      return _createRoute(ViewfullreportSolution(capturedImagePath: imagePath));
+      return _createRoute(ViewFullReportSolution(capturedImagePath: imagePath));
     case AppRoute.locationPickerScreen:
       final googleMapsApiKey = settings.arguments as String?;
       const String apiKey = "AIzaSyByCpjcEQ7hxgWJZ7QFRO_2XPqkfEyVNk4";
@@ -98,7 +118,9 @@ Route generatedRoute(RouteSettings settings) {
     case AppRoute.settingsScreen:
       return _createRoute(SettingsScreen());
     case AppRoute.personalDetails:
-      return _createRoute(PersonalDetails());
+      return _createRoute(PersonalDetails(
+        profileCubit: settings.arguments as ProfileCubit?,
+      ));
     case AppRoute.notifications:
       return _createRoute(const NotificationsScreen());
 

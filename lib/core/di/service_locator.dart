@@ -6,6 +6,9 @@ import 'package:build_guard/feature/auth/SignUp/presentation/sign_up_cubit/sign_
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 
+import '../../feature/AiAnalysis/data/ai_analysis_datasource.dart';
+import '../../feature/AiAnalysis/data/repo/ai_analysis_repo.dart';
+import '../../feature/AiAnalysis/logic/cubit/ai_analysis_cubit.dart';
 import '../../feature/auth/login/data/repo/login_repo.dart';
 import '../../feature/auth/login/login_cubit/login_cubit.dart';
 import '../../feature/auth/logout/cubit/logout_cubit.dart';
@@ -43,6 +46,10 @@ class ServiceLocator {
     getIt.registerLazySingleton<ProfileRepo>(
       () => ProfileRepo(getIt<ApiServices>()),
     );
+    getIt.registerLazySingleton<AiAnalysisDatasource>(() => AiAnalysisDatasource());
+    getIt.registerLazySingleton<AiAnalysisRepository>(
+      () => AiAnalysisRepository(getIt<AiAnalysisDatasource>()),
+    );
 
 
     /// Cubits
@@ -53,6 +60,9 @@ class ServiceLocator {
     getIt.registerFactory<LogoutCubit>(() => LogoutCubit(getIt<LogoutRepo>()));
     getIt.registerFactory<ReportLibraryCubit>(
       () => ReportLibraryCubit(getIt<ReportRepo>()),
+    );
+    getIt.registerFactory<AiAnalysisCubit>(
+      () => AiAnalysisCubit(getIt<AiAnalysisRepository>()),
     );
   }
 }

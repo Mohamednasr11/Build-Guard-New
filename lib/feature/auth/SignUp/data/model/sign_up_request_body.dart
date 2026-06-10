@@ -8,12 +8,14 @@ class SignUpRequestBody {
   final String? email;
   final String? password;
   final int? role;
+  final String? phoneNumber;
 
   const SignUpRequestBody({
     this.email,
     this.password,
     this.fullName,
     this.role,
+    this.phoneNumber,
   });
 
   factory SignUpRequestBody.fromJson(Map<String, dynamic> json) =>

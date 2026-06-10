@@ -3,23 +3,27 @@ import 'package:build_guard/core/routes/route.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/widget/CustomActionButton.dart';
 import 'package:flutter/material.dart';
 
-class Buildactionsection extends StatefulWidget {
+import '../../data/model/analysis_result_model.dart';
+
+class BuildActionSection extends StatefulWidget {
   final VoidCallback? onDIYPressed;
   final VoidCallback? onReportPressed;
-  final String?imagePath;
+  final String? imagePath;
+  final AnalysisResultModel? dataModel;
 
-  const Buildactionsection({
+  const BuildActionSection({
     super.key,
     this.onDIYPressed,
     this.onReportPressed,
     this.imagePath,
+    this.dataModel,
   });
 
   @override
-  State<Buildactionsection> createState() => _BuildactionsectionState();
+  State<BuildActionSection> createState() => _BuildActionSectionState();
 }
 
-class _BuildactionsectionState extends State<Buildactionsection> {
+class _BuildActionSectionState extends State<BuildActionSection> {
   int selectedIndex = 0;
 
   final Color unselectedColor = AppColors.backgroundColor;
@@ -56,7 +60,14 @@ class _BuildactionsectionState extends State<Buildactionsection> {
             setState(() => selectedIndex = 1);
             if (widget.onReportPressed != null) widget.onReportPressed!();
 
-            Navigator.pushNamed(context, AppRoute.viewFullReportSolution,arguments: widget.imagePath);
+            Navigator.pushNamed(
+              context,
+              AppRoute.viewFullReportSolution,
+              arguments: {
+                'imagePath': widget.imagePath,
+                'analysisResult': widget.dataModel,
+              },
+            );
           },
         ),
 

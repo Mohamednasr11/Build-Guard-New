@@ -39,7 +39,7 @@ class _ProfileProviderScreenState extends State<ProfileProviderScreen>
   late final TabController _tabController;
 
   bool _isLoading = true;
-  int? _storedRole;
+  String? _storedRole;
 
   @override
   void initState() {
@@ -53,7 +53,13 @@ class _ProfileProviderScreenState extends State<ProfileProviderScreen>
       ),
     );
     _loadRole();
-    _loadData();
+
+    if (widget.provider != null) {
+      _viewModel = ProfileViewModel.fromProvider(widget.provider!);
+      _isLoading = false;
+    } else {
+      _loadData();
+    }
   }
 
   Future<void> _loadRole() async {
@@ -66,55 +72,86 @@ class _ProfileProviderScreenState extends State<ProfileProviderScreen>
   }
 
   Future<void> _loadData() async {
-    if (widget.provider != null) {
-      setState(() {
-        _viewModel = ProfileViewModel.fromProvider(widget.provider!);
-        _isLoading = false;
-      });
-      return;
-    }
-
-    final dbData = await DatabaseHelper.instance.getProviderById(1);
-
-    if (dbData != null) {
-      List<String> userSkills = [];
-      if (dbData['skills'] != null) {
-        userSkills = List<String>.from(jsonDecode(dbData['skills']));
-      }
-
-      List<String> previousWork = [];
-      if (dbData['previous_work'] != null) {
-        previousWork = List<String>.from(jsonDecode(dbData['previous_work']));
-      }
-
-      Provider dbProvider = Provider.fromProfileModel(
-        id: dbData['id'].toString(),
-        name: dbData['name'],
-        profession: "Structural Integrity",
-        rating: 4.5,
-        location: 'Giza',
-        countReview: 120,
-        imageUrl: dbData['image'] ?? AppImages.providerImage,
-        isAvailable: true,
-        isVerified: true,
-      );
-
-      setState(() {
-        _viewModel = ProfileViewModel.fromProvider(
-          dbProvider,
-          customAbout: dbData['bio'],
-          customSkills: userSkills.isNotEmpty ? userSkills : null,
-          customPreviousWorkImages: previousWork.isNotEmpty
-              ? previousWork
-              : null,
+    try {
+      // 1. Try to get the current user's email from secure storage
+      final currentUserEmail = await SecureStorageService.getEmail();
+      
+      Map<String, dynamic>? dbData;
+      
+      if (currentUserEmail != null) {
+        final db = await DatabaseHelper.instance.database;
+        final results = await db.query(
+          'providers',
+          where: 'email = ?',
+          whereArgs: [currentUserEmail],
         );
-        _isLoading = false;
-      });
-    } else {
-      setState(() {
-        _viewModel = ProfileViewModel.mock();
-        _isLoading = false;
-      });
+        if (results.isNotEmpty) {
+          dbData = results.first;
+        }
+      }
+
+      // 2. Fallback to ID 1 if current user not found (for backwards compatibility/demo)
+      dbData ??= await DatabaseHelper.instance.getProviderById(1);
+
+      final data = dbData;
+      if (data != null) {
+        List<String> userSkills = [];
+        try {
+          if (data['skills'] != null) {
+            userSkills = List<String>.from(jsonDecode(data['skills']));
+          }
+        } catch (e) {
+          debugPrint('Error decoding skills: $e');
+        }
+
+        List<String> previousWork = [];
+        try {
+          if (data['previous_work'] != null) {
+            previousWork = List<String>.from(jsonDecode(data['previous_work']));
+          }
+        } catch (e) {
+          debugPrint('Error decoding previous work: $e');
+        }
+
+        Provider dbProvider = Provider.fromProfileModel(
+          id: data['id'].toString(),
+          name: data['name'],
+          profession: data['profession'] ?? "Structural Integrity",
+          rating: 4.5,
+          location: 'Giza',
+          countReview: 120,
+          imageUrl: data['image'] ?? AppImages.providerImage,
+          isAvailable: true,
+          isVerified: true,
+        );
+
+        if (mounted) {
+          setState(() {
+            _viewModel = ProfileViewModel.fromProvider(
+              dbProvider,
+              customAbout: data['bio'],
+              customSkills: userSkills.isNotEmpty ? userSkills : null,
+              customPreviousWorkImages: previousWork.isNotEmpty ? previousWork : null,
+            );
+            _isLoading = false;
+          });
+        }
+      } else {
+        if (mounted) {
+          setState(() {
+            _viewModel = ProfileViewModel.mock();
+            _isLoading = false;
+          });
+        }
+      }
+    } catch (e) {
+      debugPrint('Error loading profile data: $e');
+      if (mounted) {
+        setState(() {
+          _viewModel = ProfileViewModel.mock();
+          _isLoading = false;
+        });
+      }
     }
   }
 
@@ -137,8 +174,8 @@ class _ProfileProviderScreenState extends State<ProfileProviderScreen>
 
     return BlocBuilder<LoginCubit, LoginState>(
       builder: (context, loginState) {
-        final int? userRole = loginState is LoginSuccess
-            ? loginState.authResponse.role
+        final String? userRole = loginState is LoginSuccess
+            ? loginState.authResponse.user?.role
             : _storedRole;
 
         return Scaffold(
@@ -198,6 +235,5 @@ class _ProfileProviderScreenState extends State<ProfileProviderScreen>
           ),
         );
       },
-    );
-  }
+    );  }
 }

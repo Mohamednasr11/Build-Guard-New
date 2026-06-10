@@ -11,7 +11,7 @@ class PreviousWorkTab extends StatefulWidget {
   final PreviousWorkProfileProvider previousWork;
   final String providerId;
   final VoidCallback? onSaved;
-  final int? userRole;
+  final String? userRole;
 
   const PreviousWorkTab({
     super.key,
@@ -165,7 +165,9 @@ class _PreviousWorkTabState extends State<PreviousWorkTab> {
               ),
             ],
           )
-        else if (widget.userRole == 1)
+        else if (widget.userRole == '1' ||
+            widget.userRole == 'ENGINEER' ||
+            widget.userRole == 'PROVIDER')
           GestureDetector(
             onTap: () => setState(() => _isEditMode = true),
             child: Text(

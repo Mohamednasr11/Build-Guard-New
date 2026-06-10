@@ -407,7 +407,7 @@ class _VillaInspectionScreenState extends State<VillaInspectionScreen> {
       child: Row(
         children: [
           _buildRiskButton(label: 'Safe', level: RiskLevel.safe),
-          _buildRiskButton(label: 'Moderate', level: RiskLevel.moderate),
+          _buildRiskButton(label: 'Warning', level: RiskLevel.warning),
           _buildRiskButton(label: 'Critical', level: RiskLevel.critical),
         ],
       ),
@@ -418,7 +418,7 @@ class _VillaInspectionScreenState extends State<VillaInspectionScreen> {
     final isSelected = _selectedRisk == level;
     final Color selectedColor = level == RiskLevel.safe
         ? const Color(0xFF3CA96A)
-        : level == RiskLevel.moderate
+        : level == RiskLevel.warning
         ? const Color(0xFFF4A623)
         : const Color(0xFFD93025);
 
@@ -479,7 +479,7 @@ class _VillaInspectionScreenState extends State<VillaInspectionScreen> {
   }
 }
 
-enum RiskLevel { safe, moderate, critical }
+enum RiskLevel { safe, warning, critical }
 
 // Simulates a cracked wall texture via CustomPaint
 class _CrackPainter extends CustomPainter {

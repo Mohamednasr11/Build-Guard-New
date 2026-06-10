@@ -6,6 +6,7 @@ import 'package:retrofit/http.dart';
 
 import '../../feature/AiAnalysis/data/model/analysis_result_model.dart';
 import '../../feature/auth/SignUp/data/model/sign_up_request_body.dart';
+import '../../feature/auth/login/data/model/change_password_request_body.dart';
 import '../../feature/auth/login/data/model/login_request_body.dart';
 import '../../feature/auth/login/data/model/login_with_google_request_body.dart';
 import '../../feature/auth/reset_password/data/model/reset_password_request_body.dart';
@@ -29,10 +30,8 @@ abstract class ApiServices {
   @POST(ApiEndpoints.logIn)
   Future<AuthResponse> logIn(@Body() LoginRequestBody body);
 
-  @POST(ApiEndpoints.socialLoginWithGoogle)
-  Future<AuthResponse> socialLoginWithGoogle(
-    @Body() LoginWithGoogleRequestBody body,
-  );
+  @POST(ApiEndpoints.socialLogin)
+  Future<AuthResponse> socialLoginWithGoogle(@Body() LoginWithGoogleRequestBody body);
 
   @POST(ApiEndpoints.verify)
   Future<MessageResponse> verify(@Body() VerifyRequestBody body);
@@ -44,29 +43,29 @@ abstract class ApiServices {
   Future<MessageResponse> logout();
 
   /// ─── Profile ────────────────────────────────────────
-  @GET(ApiEndpoints.getProfile)
+  @GET(ApiEndpoints.profile)
   Future<AuthResponse> getProfile();
 
-  @PUT(ApiEndpoints.updateProfile)
+  @PUT(ApiEndpoints.profile)
   Future<AuthResponse> updateProfile(@Body() ProfileRequestBody body);
 
-  @POST(ApiEndpoints.updatePassword)
-  Future<AuthResponse> updatePassword(@Body() ProfileRequestBody body);
+  @POST(ApiEndpoints.changePassword)
+  Future<AuthResponse> updatePassword(@Body() ChangePasswordRequestBody body);
 
-  @POST(ApiEndpoints.deactivateProfile)
-  Future<AuthResponse> deactivateProfile(@Body() ProfileRequestBody body);
+  @POST(ApiEndpoints.deactivateAccount)
+  Future<AuthResponse> deactivateProfile();
 
   /// ─── Diagnostic ─────────────────────────────────────
-  @POST(ApiEndpoints.analyzeImage)
+  @POST(ApiEndpoints.analyze)
   Future<AnalysisResultModel> analysisImage(@Body() AnalysisImageRequestBody body);
 
-  @GET(ApiEndpoints.getRecentDiagnostic)
+  @GET(ApiEndpoints.recentDiagnostics)
   Future<List<AnalysisResultModel>> getRecentDiagnostic();
 
   @GET(ApiEndpoints.diagnosticById)
   Future<AnalysisResultModel> getDiagnosticById(@Path("id") String id);
 
-  @GET(ApiEndpoints.getMyDiagnostic)
+  @GET(ApiEndpoints.myDiagnostics)
   Future<List<AnalysisResultModel>> getMyDiagnostic();
 
   /// ─── Provider ───────────────────────────────────────

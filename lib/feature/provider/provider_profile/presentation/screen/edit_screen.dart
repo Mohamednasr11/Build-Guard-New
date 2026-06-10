@@ -1,8 +1,16 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:build_guard/core/constant/images_const.dart';
+import 'package:build_guard/core/storage/secure_storage_service.dart';
 import 'package:build_guard/feature/auth/SignUp/presentation/view/widget/custom_Bottom.dart';
+import 'package:build_guard/feature/citizen_profile/presentation/cubit/profile_cubit.dart';
+import 'package:build_guard/feature/provider/provider_profile/database/provider_database.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:image_picker/image_picker.dart';
 import '../../../../service_provider_profile/viewmodel/profile_view_model.dart';
 
 class EditProviderScreen extends StatefulWidget {
@@ -21,6 +29,7 @@ class _EditProviderScreenState extends State<EditProviderScreen> {
   final _skillsController = TextEditingController();
 
   List<String> _skills = [];
+  String? _pickedImagePath;
 
   @override
   void initState() {
@@ -30,6 +39,16 @@ class _EditProviderScreenState extends State<EditProviderScreen> {
       _specController.text = widget.viewModel!.displayProfession;
       _aboutMeController.text = widget.viewModel!.aboutText;
       _skills = List.from(widget.viewModel!.skills);
+    }
+  }
+
+  Future<void> _pickImage() async {
+    final picker = ImagePicker();
+    final pickedFile = await picker.pickImage(source: ImageSource.gallery);
+    if (pickedFile != null) {
+      setState(() {
+        _pickedImagePath = pickedFile.path;
+      });
     }
   }
 
@@ -109,20 +128,39 @@ class _EditProviderScreenState extends State<EditProviderScreen> {
                 child: Center(
                   child: CircleAvatar(
                     radius: 50.r,
-                    backgroundImage: const AssetImage(AppImages.providerImage),
+                    backgroundImage: _pickedImagePath != null
+                        ? FileImage(File(_pickedImagePath!))
+                        : (widget.viewModel?.displayImage.startsWith('http') ==
+                                      true
+                                  ? NetworkImage(widget.viewModel!.displayImage)
+                                  : (widget.viewModel?.displayImage.startsWith(
+                                              '/',
+                                            ) ==
+                                            true ||
+                                        widget.viewModel?.displayImage
+                                                .startsWith('C:') ==
+                                            true)
+                                  ? FileImage(
+                                      File(widget.viewModel!.displayImage),
+                                    )
+                                  : const AssetImage(AppImages.providerImage))
+                              as ImageProvider,
                   ),
                 ),
               ),
               Positioned(
                 bottom: 4.w,
                 right: 120.h,
-                child: CircleAvatar(
-                  radius: 15.r,
-                  backgroundColor: const Color(0xff013958),
-                  child: SvgPicture.asset(
-                    AppImages.camera,
-                    width: 15.w,
-                    height: 15.h,
+                child: GestureDetector(
+                  onTap: _pickImage,
+                  child: CircleAvatar(
+                    radius: 15.r,
+                    backgroundColor: Colors.white,
+                    child: SvgPicture.asset(
+                      AppImages.camera,
+                      width: 24.w,
+                      height: 24.h,
+                    ),
                   ),
                 ),
               ),
@@ -270,7 +308,42 @@ class _EditProviderScreenState extends State<EditProviderScreen> {
     );
   }
 
-  void _saveData() {
+  Future<void> _saveData() async {
+    final name = _nameController.text.trim();
+    final profession = _specController.text.trim();
+    final bio = _aboutMeController.text.trim();
+    final email = await SecureStorageService.getEmail();
+    final currentImage = await SecureStorageService.getProfileImage();
+    final finalImage = _pickedImagePath ?? currentImage;
+
+      if (email != null) {
+        try {
+          // ✅ UPDATE مش INSERT
+          await DatabaseHelper.instance.updateProviderByEmail(
+            {
+              'name': name,
+              'profession': profession,
+              'bio': bio,
+              'skills': jsonEncode(_skills),
+              'image': finalImage,
+            },
+            email,
+          );
+
+          await SecureStorageService.saveFullName(name);
+          if (finalImage != null) {
+            await SecureStorageService.saveProfileImage(finalImage);
+          }
+          if (mounted) {
+            context.read<ProfileCubit>().getProfile();
+          }
+        } catch (e) {
+          debugPrint('Error saving profile: $e');
+        }
+      }
+
+    if (!mounted) return;
+
     final highlightStyle = TextStyle(
       fontSize: 14.sp,
       fontWeight: FontWeight.w700,
@@ -328,7 +401,10 @@ class _EditProviderScreenState extends State<EditProviderScreen> {
                 backgroundColor: const Color(0xff013958),
                 minimumSize: Size(double.infinity, 45.h),
               ),
-              onPressed: () => Navigator.pop(context),
+              onPressed: () {
+                Navigator.pop(context);
+                Navigator.pop(context, true);
+              },
               child: const Text(
                 "Done",
                 style: TextStyle(

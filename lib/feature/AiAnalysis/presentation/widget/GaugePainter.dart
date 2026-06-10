@@ -1,136 +1,179 @@
-import 'package:flutter/material.dart';
 import 'dart:math' as math;
+import 'package:flutter/material.dart';
 
 class CustomGaugePainter extends CustomPainter {
   final double score;
   final Color needleColor;
 
-  CustomGaugePainter({required this.score, required this.needleColor});
+  CustomGaugePainter({
+    required this.score,
+    required this.needleColor,
+  });
 
   @override
   void paint(Canvas canvas, Size size) {
     final center = Offset(size.width / 2, size.height * 0.92);
-    final radius = size.width * 0.40;
-    const strokeWidth = 31.0;
 
-    final paint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = strokeWidth
-      ..strokeCap = StrokeCap.butt;
+    // حجم العداد
+    final radius = size.width * 0.42;
 
-    final rect = Rect.fromCircle(center: center, radius: radius);
+    // سمك الألوان
+    const arcStrokeWidth = 34.0;
 
+    final rect = Rect.fromCircle(
+      center: center,
+      radius: radius,
+    );
+
+    // ألوان الجيج
     final List<Color> colors = [
-      const Color(0xFF4CAF50),
-      const Color(0xFF8BC34A),
-      const Color(0xFFFFEB3B),
-      const Color(0xFFFFC107),
-      const Color(0xFFFF9800),
-      const Color(0xFFF44336),
+      const Color(0xFF6ED11F),
+      const Color(0xFFAAD61E),
+      const Color(0xFFF1DA1A),
+      const Color(0xFFFFB31A),
+      const Color(0xFFFF641A),
+      const Color(0xFFFF1200),
     ];
 
-    double sweepAngle = math.pi / colors.length;
+    final arcPaint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = arcStrokeWidth
+      ..strokeCap = StrokeCap.butt;
+
+    // رسم الألوان
+    final double segmentSweep = math.pi / colors.length;
+
     for (int i = 0; i < colors.length; i++) {
-      _drawArc(
-        canvas,
+      arcPaint.color = colors[i];
+
+      canvas.drawArc(
         rect,
-        paint,
-        math.pi + (i * sweepAngle),
-        sweepAngle,
-        colors[i],
+        math.pi + (segmentSweep * i),
+        segmentSweep,
+        false,
+        arcPaint,
       );
     }
 
-    // رسم شرطات التحديد (Ticks)
-    _drawTicks(canvas, center, radius + (strokeWidth / 2) + 3);
+    // رسم العلامات
+    _drawTicks(
+      canvas,
+      center,
+      radius + (arcStrokeWidth / 2) + 8,
+    );
 
-    // رسم الإبرة بطولها الجديد المتناسق
-    _drawNeedle(canvas, center, radius, strokeWidth);
+    // رسم النيدل
+    _drawNeedle(
+      canvas,
+      center,
+      radius,
+    );
   }
 
-  void _drawArc(
-    Canvas canvas,
-    Rect rect,
-    Paint paint,
-    double start,
-    double sweep,
-    Color color,
-  ) {
-    canvas.drawArc(rect, start, sweep, false, paint..color = color);
-  }
-
-  void _drawTicks(Canvas canvas, Offset center, double tickRadius) {
+  void _drawTicks(
+      Canvas canvas,
+      Offset center,
+      double tickRadius,
+      ) {
     final tickPaint = Paint()
-      ..color = Colors.black54
-      ..strokeWidth = 1.0;
-    for (int i = 0; i <= 20; i++) {
-      double angle = math.pi + (i / 20) * math.pi;
-      double tickLength = (i % 5 == 0) ? 7 : 4;
-      Offset start = Offset(
+      ..color = Colors.black
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round;
+
+    for (int i = 0; i <= 60; i++) {
+      final angle = math.pi + ((i / 60) * math.pi);
+
+      // العلامات الكبيرة
+      final bool isMajor = i % 5 == 0;
+
+      final double tickLength = isMajor ? 12 : 6;
+      final double strokeWidth = isMajor ? 2.5 : 1.5;
+
+      tickPaint.strokeWidth = strokeWidth;
+
+      final start = Offset(
         center.dx + tickRadius * math.cos(angle),
         center.dy + tickRadius * math.sin(angle),
       );
-      Offset end = Offset(
-        center.dx + (tickRadius + tickLength) * math.cos(angle),
-        center.dy + (tickRadius + tickLength) * math.sin(angle),
+
+      final end = Offset(
+        center.dx +
+            (tickRadius + tickLength) * math.cos(angle),
+        center.dy +
+            (tickRadius + tickLength) * math.sin(angle),
       );
+
       canvas.drawLine(start, end, tickPaint);
     }
   }
 
   void _drawNeedle(
-    Canvas canvas,
-    Offset center,
-    double radius,
-    double strokeWidth,
-  ) {
+      Canvas canvas,
+      Offset center,
+      double radius,
+      ) {
     final needlePaint = Paint()
-      ..color = const Color(0xFF1A1A1A)
+      ..color = needleColor
       ..style = PaintingStyle.fill;
 
-    double angle = math.pi + (score / 100) * math.pi;
+    // تحويل السكور لزاوية
+    final double angle =
+        math.pi + ((score.clamp(0, 100) / 100) * math.pi);
 
-    // تعديل الطول: Radius + (strokeWidth / 4) يجعل الإبرة تخترق ربع القوس الملون
-    // يمكنك تغيير المعامل (0.25) إذا أردتها أطول أو أقصر قليلاً
-    double needleLength = radius + (strokeWidth * 0.25);
-    double baseHalfWidth = 3.5; // أنحف قليلاً لزيادة الأناقة
+    // طول النيدل
+    final double needleLength = radius + 40;
 
-    Path needlePath = Path();
-    Offset tip = Offset(
+    // عرض قاعدة النيدل
+    const double baseWidth = 6;
+
+    // طرف النيدل
+    final tip = Offset(
       center.dx + needleLength * math.cos(angle),
       center.dy + needleLength * math.sin(angle),
     );
-    Offset base1 = Offset(
-      center.dx + baseHalfWidth * math.cos(angle + math.pi / 2),
-      center.dy + baseHalfWidth * math.sin(angle + math.pi / 2),
-    );
-    Offset base2 = Offset(
-      center.dx + baseHalfWidth * math.cos(angle - math.pi / 2),
-      center.dy + baseHalfWidth * math.sin(angle - math.pi / 2),
+
+    // قاعدة النيدل
+    final baseLeft = Offset(
+      center.dx +
+          baseWidth * math.cos(angle + math.pi / 2),
+      center.dy +
+          baseWidth * math.sin(angle + math.pi / 2),
     );
 
-    needlePath.moveTo(tip.dx, tip.dy);
-    needlePath.lineTo(base1.dx, base1.dy);
-    needlePath.lineTo(base2.dx, base2.dy);
-    needlePath.close();
+    final baseRight = Offset(
+      center.dx +
+          baseWidth * math.cos(angle - math.pi / 2),
+      center.dy +
+          baseWidth * math.sin(angle - math.pi / 2),
+    );
+
+    // رسم النيدل
+    final needlePath = Path()
+      ..moveTo(tip.dx, tip.dy)
+      ..lineTo(baseLeft.dx, baseLeft.dy)
+      ..lineTo(baseRight.dx, baseRight.dy)
+      ..close();
+
     canvas.drawPath(needlePath, needlePaint);
 
-    // الرأس المركزي (Pivot)
-    double pivotRadius = 10.0;
-    canvas.drawCircle(center, pivotRadius, needlePaint);
+    // الدائرة الخارجية
     canvas.drawCircle(
       center,
-      5.0,
-      Paint()..color = Colors.white.withOpacity(0.15),
+      6,
+      needlePaint,
     );
+
+    // الدائرة الداخلية
     canvas.drawCircle(
       center,
-      2.0,
-      Paint()..color = Colors.white.withOpacity(0.8),
+      3,
+      Paint()..color = Colors.white,
     );
   }
 
   @override
-  bool shouldRepaint(CustomGaugePainter oldDelegate) =>
-      oldDelegate.score != score;
+  bool shouldRepaint(covariant CustomGaugePainter oldDelegate) {
+    return oldDelegate.score != score ||
+        oldDelegate.needleColor != needleColor;
+  }
 }

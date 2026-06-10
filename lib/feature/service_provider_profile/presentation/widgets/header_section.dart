@@ -9,7 +9,7 @@ import '../../../../core/routes/route.dart';
 class HeaderSection extends StatelessWidget {
   final ProfileViewModel viewModel;
   final VoidCallback? onEditReturn;
-  final int? userRole;
+  final String? userRole;
 
   const HeaderSection({
     super.key,
@@ -33,8 +33,8 @@ class HeaderSection extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
           child: Column(
             children: [
-              // ─── زر الإعدادات والتعديل (يظهر فقط لمزودي الخدمة role == 1) ───
-              if (userRole != 1)
+              // ─── زر الإعدادات والتعديل (يظهر فقط لمزودي الخدمة role == 1 أو ENGINEER) ───
+              if (userRole != '1' && userRole != 'ENGINEER' && userRole != 'PROVIDER')
                 Align(
                   alignment: Alignment.centerLeft,
                   child: IconButton(

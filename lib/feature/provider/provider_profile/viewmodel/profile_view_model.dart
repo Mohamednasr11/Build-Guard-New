@@ -140,21 +140,7 @@ class ProfileViewModel {
     );
   }
 
-  // Mock Data
-  factory ProfileViewModel.mock() {
-    final mockProvider = Provider.fromProfileModel(
-      id: '1',
-      name: 'Helal Ghanem',
-      profession: 'Structural Integrity',
-      rating: 4.5,
-      location: 'Giza',
-      countReview: 120,
-      imageUrl: AppImages.providerImage,
-      isAvailable: true,
-      isVerified: true,
-    );
-    return ProfileViewModel.fromProvider(mockProvider);
-  }
+
 
   void bookNow(BuildContext context) {
     Navigator.pushNamed(

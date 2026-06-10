@@ -29,7 +29,7 @@ class ReportCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final dateStr = DateFormat('MMM d, yyyy').format(report.createdAt);
+    final dateStr = DateFormat('MMM d, yyyy').format(report.timestamp);
 
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
@@ -57,7 +57,7 @@ class ReportCard extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  report.name ?? 'Ai Analysis',
+                  report.name??'Ai Analysis',
                   style: TextStyle(
                     fontSize: 15.sp,
                     fontWeight: FontWeight.bold,

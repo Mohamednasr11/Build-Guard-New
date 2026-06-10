@@ -112,9 +112,14 @@ class ErrorHandler implements Exception {
         return DataSource.receiveTimeout.getFailure();
       case DioExceptionType.badResponse:
         if (error.response != null && error.response?.statusCode != null) {
+          String? message;
+          if (error.response?.data is Map<String, dynamic>) {
+            final data = error.response!.data as Map<String, dynamic>;
+            message = data['message'] as String? ?? data['errors']?.toString();
+          }
           return ApiErrorModel(
             code: error.response!.statusCode!,
-            message: error.response!.statusMessage ?? ApiErrors.defaultError,
+            message: message ?? error.response!.statusMessage ?? ApiErrors.defaultError,
           );
         }
         return DataSource.defaultError.getFailure();

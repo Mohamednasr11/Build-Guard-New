@@ -4,25 +4,34 @@ import 'package:build_guard/feature/AiAnalysis/presentation/widget/CustomBodyVie
 import 'package:build_guard/feature/AiAnalysis/presentation/widget/CustomUPBageFullReport.dart';
 import 'package:flutter/material.dart';
 
-class ViewfullreportSolution extends StatefulWidget {
-  const ViewfullreportSolution({super.key, this.capturedImagePath});
+class ViewFullReportSolution extends StatefulWidget {
+  const ViewFullReportSolution({super.key, this.capturedImagePath, this.analysisResult});
   final String? capturedImagePath;
-
+  final AnalysisResultModel? analysisResult;
 
   @override
-  State<ViewfullreportSolution> createState() => _ViewfullreportSolutionState();
+  State<ViewFullReportSolution> createState() => _ViewFullReportSolutionState();
 }
 
-class _ViewfullreportSolutionState extends State<ViewfullreportSolution> {
+class _ViewFullReportSolutionState extends State<ViewFullReportSolution> {
   late final AnalysisResultModel dataModel;
 
   @override
   void initState() {
     super.initState();
-    dataModel = AnalysisResultModel(
-      riskScore: 90,
+    // استخدام البيانات القادمة من التحليل إذا وجدت، وإلا استخدام بيانات افتراضية
+    dataModel = widget.analysisResult ?? AnalysisResultModel(
       id: DateTime.now().millisecondsSinceEpoch.toString(),
       imagePath: widget.capturedImagePath,
+      overallScore: 90,
+      overallLabel: 'Critical',
+      heatmapBase64: '',
+      totalDefects: 0,
+      defects: [],
+      timestamp: DateTime.now(),
+      requiresClosure: true,
+      colorHex: '#e90303',
+      hasDefects: true,
     );
   }
 

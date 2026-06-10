@@ -7,8 +7,10 @@ import 'core/theme/ThemeProvider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
   await EasyLocalization.ensureInitialized();
   ServiceLocator.init();
+  
   runApp(
     EasyLocalization(
       supportedLocales: const [Locale('ar'), Locale('en')],

@@ -85,7 +85,7 @@ class PdfGeneratorService {
 
   pw.Widget _buildReportInfo(AnalysisResultModel report, pw.Font ttf) {
     final formatted =
-    DateFormat('MMM dd, yyyy – hh:mm a').format(report.createdAt);
+    DateFormat('MMM dd, yyyy – hh:mm a').format(report.timestamp);
 
     return pw.Column(
       crossAxisAlignment: pw.CrossAxisAlignment.start,
