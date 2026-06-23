@@ -10,7 +10,7 @@ void main() async {
 
   await EasyLocalization.ensureInitialized();
   ServiceLocator.init();
-  
+
   runApp(
     EasyLocalization(
       supportedLocales: const [Locale('ar'), Locale('en')],
