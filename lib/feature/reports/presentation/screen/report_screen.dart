@@ -14,6 +14,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:open_filex/open_filex.dart';
 
+import '../../../../core/utils/extensions.dart';
 import '../cubit/download_report_state.dart';
 import '../widgets/pdf_generator_service.dart';
 
@@ -59,6 +60,11 @@ class _ReportLibraryView extends StatelessWidget {
             ),
           );
         } else if (state is DownloadReportSuccess) {
+
+          ShowToast.showToastSuccessTop(
+            context: context,
+            message: 'PDF downloaded successfully',
+          );
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: const Text('✅ Report saved to Downloads'),
@@ -77,6 +83,7 @@ class _ReportLibraryView extends StatelessWidget {
       child: Scaffold(
         backgroundColor: AppColors.backgroundColor,
         appBar: AppBar(
+          toolbarHeight: 80.h,
           backgroundColor: Colors.transparent,
           elevation: 0,
           centerTitle: true,

@@ -57,7 +57,7 @@ class ReportCard extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  report.name??'Ai Analysis',
+                  report.overallLabel,
                   style: TextStyle(
                     fontSize: 15.sp,
                     fontWeight: FontWeight.bold,

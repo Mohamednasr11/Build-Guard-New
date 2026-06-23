@@ -3,6 +3,7 @@ import 'package:build_guard/feature/AiAnalysis/presentation/widget/CustomHeaderS
 import 'package:build_guard/feature/reports/data/repo/report_repo.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../core/utils/extensions.dart';
 import '../../data/model/analysis_result_model.dart';
 
 class CustomUPBageFullReport extends StatelessWidget {
@@ -50,15 +51,7 @@ class CustomUPBageFullReport extends StatelessWidget {
                   await ReportRepo().saveReport(reportsData);
                   if (context.mounted) Navigator.pop(context);
                   if (context.mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text(
-                          "Report downloaded to Library successfully!",
-                        ),
-                        backgroundColor: Colors.green,
-                        duration: Duration(seconds: 2),
-                      ),
-                    );
+                    ShowToast.showToastSuccessTop(message: 'Report saved ', context: context);
                   }
                 } catch (e) {
                   if (context.mounted) Navigator.pop(context);

@@ -117,8 +117,6 @@ class ProfileCubit extends Cubit<ProfileState> {
         debugPrint('--- [Cubit] Update Success! ---');
         if (authResponse.user != null) {
           final user = authResponse.user!;
-
-          // حفظ البيانات الجديدة محلياً
           await SecureStorageService.saveFullName(
             user.fullName ?? '',
           );

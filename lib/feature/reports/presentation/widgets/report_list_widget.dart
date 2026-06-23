@@ -38,7 +38,7 @@ class ReportListWidget extends StatelessWidget {
           isSelected: selectedReportId == report.id,
           onSelect: () => onReportSelected(report),
           isSelectionEnabled: isSelectionEnabled,
-          onDownload: () => onDownload(report.id),
+          onDownload: () async => onDownload(report.id),
         );
       },
     );

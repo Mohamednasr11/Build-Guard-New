@@ -3,6 +3,7 @@ import 'package:build_guard/feature/AiAnalysis/data/model/analysis_result_model.
 import 'package:build_guard/feature/AiAnalysis/presentation/widget/UPBageAnalysisResult.dart';
 import 'package:build_guard/feature/AiAnalysis/presentation/widget/body_result_analysis.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AnalysisResultImage extends StatefulWidget {
   final String? capturedImagePath;
@@ -41,6 +42,11 @@ class _AnalysisResultImageState extends State<AnalysisResultImage>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        leading: SizedBox.shrink(),
+        toolbarHeight:
+        21.h,
+      ),
       backgroundColor: AppColors.backgroundColor,
       body: SafeArea(
         child: Stack(
