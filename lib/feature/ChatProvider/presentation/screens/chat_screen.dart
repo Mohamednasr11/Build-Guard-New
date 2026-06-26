@@ -1,3 +1,6 @@
+import 'dart:io';
+import 'package:build_guard/core/storage/secure_storage_service.dart';
+import 'package:build_guard/feature/ChatProvider/data/firebase_chat_service.dart';
 import 'package:build_guard/feature/ChatProvider/models/attachment_model.dart';
 import 'package:build_guard/feature/ChatProvider/models/message_enums.dart';
 import 'package:build_guard/feature/ChatProvider/models/message_model.dart';
@@ -19,15 +22,26 @@ class ChatScreen extends StatefulWidget {
 }
 
 class _ChatScreenState extends State<ChatScreen> {
-  final List<Message> _messages = [];
   final ScrollController _scrollController = ScrollController();
+  final FirebaseChatService _chatService = FirebaseChatService();
+  
+  String? _currentUserId;
+  String? _chatId;
 
   final String apiKeyGoogle = 'AIzaSyByCpjcEQ7hxgWJZ7QFRO_2XPqkfEyVNk4';
 
   @override
   void initState() {
     super.initState();
-    _loadMockMessages();
+    _initChat();
+  }
+
+  Future<void> _initChat() async {
+    _currentUserId = await SecureStorageService.getUserId();
+    if (_currentUserId != null) {
+      _chatId = _chatService.getChatId(_currentUserId!, widget.provider.id);
+      setState(() {});
+    }
   }
 
   @override
@@ -36,70 +50,58 @@ class _ChatScreenState extends State<ChatScreen> {
     super.dispose();
   }
 
-  void _loadMockMessages() {
-    setState(() {
-      _messages.addAll([
-        Message.file(
-          id: '1',
-          messageText: 'Auto-shared with booking',
-          date: DateTime.now().subtract(const Duration(hours: 1)),
-          isSenderByMe: false,
-          fileName: 'Living Home Wall',
-          fileUrl: 'https://example.com/file.pdf',
-          fileStatus: FileStatus.sent,
-        ),
-        Message.text(
-          id: '2',
-          messageText:
-          "Hello! I received the report. I'm preparing the materials. Please share your exact location.",
-          date: DateTime.now().subtract(const Duration(minutes: 42)),
-          isSenderByMe: false,
-        ),
-      ]);
-    });
-  }
-
-  void _sendMessage(String messageText) {
-    if (messageText.trim().isEmpty) return;
+  void _sendMessage(String messageText) async {
+    if (messageText.trim().isEmpty || _currentUserId == null || _chatId == null) return;
 
     final newMessage = Message.text(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
+      senderId: _currentUserId!,
       messageText: messageText,
       date: DateTime.now(),
       isSenderByMe: true,
     );
 
-    setState(() {
-      _messages.add(newMessage);
-    });
-
+    await _chatService.sendMessage(_chatId!, newMessage);
     _scrollToBottom();
   }
 
-  void _sendImageMessage(String imagePath, String? caption) {
+  void _sendImageMessage(String imagePath, String? caption) async {
+    if (_currentUserId == null || _chatId == null) return;
+
+    // Show loading or optimistic UI if needed
+    final imageUrl = await _chatService.uploadFile(File(imagePath), 'chat_images');
+
     final messageText = caption?.isNotEmpty == true ? caption! : 'Photo';
     final newMessage = Message.image(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
+      senderId: _currentUserId!,
       messageText: messageText,
       date: DateTime.now(),
       isSenderByMe: true,
-      imageUrl: imagePath,
+      imageUrl: imageUrl,
     );
-    setState(() => _messages.add(newMessage));
+    
+    await _chatService.sendMessage(_chatId!, newMessage);
     _scrollToBottom();
   }
 
-  void _sendDocumentMessage(String documentPath, String documentName) {
+  void _sendDocumentMessage(String documentPath, String documentName) async {
+    if (_currentUserId == null || _chatId == null) return;
+
+    final fileUrl = await _chatService.uploadFile(File(documentPath), 'chat_docs');
+
     final newMessage = Message.file(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
+      senderId: _currentUserId!,
       messageText: 'Document',
       date: DateTime.now(),
       isSenderByMe: true,
       fileName: documentName,
-      fileUrl: documentPath,
+      fileUrl: fileUrl,
       fileStatus: FileStatus.sent,
     );
-    setState(() => _messages.add(newMessage));
+    
+    await _chatService.sendMessage(_chatId!, newMessage);
     _scrollToBottom();
   }
 
@@ -108,11 +110,14 @@ class _ChatScreenState extends State<ChatScreen> {
       double longitude,
       String staticImageUrl,
       String address,
-      ) {
+      ) async {
+    if (_currentUserId == null || _chatId == null) return;
+    
     final String googleMapsUrl = "https://www.google.com/maps/search/?api=1&query=$latitude,$longitude";
 
     final newMessage = Message.location(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
+      senderId: _currentUserId!,
       messageText: address,
       date: DateTime.now(),
       isSenderByMe: true,
@@ -124,8 +129,7 @@ class _ChatScreenState extends State<ChatScreen> {
       cityAr: "", area: "", areaAr: "", country: "", region: "", nameAr: "",
     );
 
-
-    setState(() => _messages.add(newMessage));
+    await _chatService.sendMessage(_chatId!, newMessage);
     _scrollToBottom();
   }
 
@@ -155,7 +159,7 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 
   void _scrollToBottom() {
-    Future.delayed(const Duration(milliseconds: 100), () {
+    Future.delayed(const Duration(milliseconds: 300), () {
       if (_scrollController.hasClients) {
         _scrollController.animateTo(
           _scrollController.position.maxScrollExtent,
@@ -168,19 +172,36 @@ class _ChatScreenState extends State<ChatScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (_chatId == null || _currentUserId == null) {
+      return const Scaffold(
+        body: Center(child: CircularProgressIndicator()),
+      );
+    }
+
     return Scaffold(
       backgroundColor: const Color(0xFFE0E0E0),
       body: Column(
         children: [
           Expanded(
-            child: CustomScrollView(
-              controller: _scrollController,
-              physics: const BouncingScrollPhysics(),
-              slivers: [
-                ChatSliverAppBar(provider: widget.provider),
-                const ChatHeader(),
-                ChatMessagesList(messages: _messages),
-              ],
+            child: StreamBuilder<List<Message>>(
+              stream: _chatService.getMessages(_chatId!, _currentUserId!),
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                
+                final messages = snapshot.data ?? [];
+                
+                return CustomScrollView(
+                  controller: _scrollController,
+                  physics: const BouncingScrollPhysics(),
+                  slivers: [
+                    ChatSliverAppBar(provider: widget.provider),
+                    const ChatHeader(),
+                    ChatMessagesList(messages: messages),
+                  ],
+                );
+              },
             ),
           ),
           MessageInputWidget(

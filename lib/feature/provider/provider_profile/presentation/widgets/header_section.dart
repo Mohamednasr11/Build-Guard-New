@@ -1,12 +1,14 @@
 import 'package:build_guard/core/constant/images_const.dart';
+import 'package:build_guard/core/routes/route.dart';
 import 'package:build_guard/feature/service_provider_profile/viewmodel/profile_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class HeaderSection extends StatelessWidget {
   final ProfileViewModel viewModel;
+  final String? userRole;
 
-  const HeaderSection({super.key, required this.viewModel});
+  const HeaderSection({super.key, required this.viewModel, this.userRole});
 
   @override
   Widget build(BuildContext context) {
@@ -22,15 +24,34 @@ class HeaderSection extends StatelessWidget {
         bottom: false,
         child: Column(
           children: [
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Padding(
-                padding: EdgeInsets.only(left: 8.w, top: 8.h),
-                child: IconButton(
-                  icon: const Icon(Icons.arrow_back, color: Colors.black87),
-                  onPressed: () => Navigator.pop(context),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Padding(
+                    padding: EdgeInsets.only(left: 8.w, top: 8.h),
+                    child: IconButton(
+                      icon: const Icon(Icons.arrow_back, color: Colors.black87),
+                      onPressed: () => Navigator.pop(context),
+                    ),
+                  ),
                 ),
-              ),
+                if (userRole == 'ENGINEER')
+                  Padding(
+                    padding: EdgeInsets.only(right: 16.w, top: 8.h),
+                    child: InkWell(
+                      onTap: () {
+                        Navigator.pushNamed(context, AppRoute.addProviderScreen);
+                      },
+                      child: Icon(
+                        Icons.person_add_alt_1,
+                        size: 24.w,
+                        color: const Color(0xFF013958),
+                      ),
+                    ),
+                  ),
+              ],
             ),
 
             SizedBox(height: 12.h),

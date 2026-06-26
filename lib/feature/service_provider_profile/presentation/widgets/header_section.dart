@@ -51,15 +51,32 @@ class HeaderSection extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    InkWell(
-                      onTap: () {
-                        // منطق فتح الإعدادات هنا
-                      },
-                      child: SvgPicture.asset(
-                        AppIcons.settingProfilePro,
-                        width: 20.w,
-                        height: 20.h,
-                      ),
+                    Row(
+                      children: [
+                        InkWell(
+                          onTap: () {
+                            // منطق فتح الإعدادات هنا
+                          },
+                          child: SvgPicture.asset(
+                            AppIcons.settingProfilePro,
+                            width: 20.w,
+                            height: 20.h,
+                          ),
+                        ),
+                        if (userRole == 'ENGINEER') ...[
+                          SizedBox(width: 20.w),
+                          InkWell(
+                            onTap: () {
+                              Navigator.pushNamed(context, AppRoute.addProviderScreen);
+                            },
+                            child: Icon(
+                              Icons.person_add_alt_1,
+                              size: 24.w,
+                              color: const Color(0xFF013958),
+                            ),
+                          ),
+                        ],
+                      ],
                     ),
                     InkWell(
                       onTap: () {

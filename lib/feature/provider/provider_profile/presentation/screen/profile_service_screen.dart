@@ -180,7 +180,17 @@ class _ProfileProviderScreenState extends State<ProfileProviderScreen>
       body: NestedScrollView(
         physics: const ClampingScrollPhysics(),
         headerSliverBuilder: (context, innerBoxIsScrolled) => [
-          SliverToBoxAdapter(child: HeaderSection(viewModel: _viewModel!)),
+          SliverToBoxAdapter(
+            child: FutureBuilder<String?>(
+              future: SecureStorageService.getRole(),
+              builder: (context, snapshot) {
+                return HeaderSection(
+                  viewModel: _viewModel!,
+                  userRole: snapshot.data,
+                );
+              },
+            ),
+          ),
           SliverPersistentHeader(
             pinned: true,
             delegate: SliverAppBarDelegate(

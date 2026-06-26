@@ -3,6 +3,7 @@ import 'package:equatable/equatable.dart';
 
 class Message extends Equatable {
   final String id;
+  final String senderId;
   final String messageText;
   final DateTime date;
   final bool isSenderByMe;
@@ -25,6 +26,7 @@ class Message extends Equatable {
 
   const Message({
     required this.id,
+    required this.senderId,
     required this.messageText,
     required this.date,
     required this.isSenderByMe,
@@ -48,12 +50,14 @@ class Message extends Equatable {
 
   factory Message.text({
     required String id,
+    required String senderId,
     required String messageText,
     required DateTime date,
     required bool isSenderByMe,
   }) {
     return Message(
       id: id,
+      senderId: senderId,
       messageText: messageText,
       date: date,
       isSenderByMe: isSenderByMe,
@@ -63,6 +67,7 @@ class Message extends Equatable {
 
   factory Message.file({
     required String id,
+    required String senderId,
     required String messageText,
     required DateTime date,
     required bool isSenderByMe,
@@ -72,6 +77,7 @@ class Message extends Equatable {
   }) {
     return Message(
       id: id,
+      senderId: senderId,
       messageText: messageText,
       date: date,
       isSenderByMe: isSenderByMe,
@@ -84,6 +90,7 @@ class Message extends Equatable {
 
   factory Message.image({
     required String id,
+    required String senderId,
     required DateTime date,
     required bool isSenderByMe,
     required String imageUrl,
@@ -91,6 +98,7 @@ class Message extends Equatable {
   }) {
     return Message(
       id: id,
+      senderId: senderId,
       messageText: messageText,
       date: date,
       isSenderByMe: isSenderByMe,
@@ -101,6 +109,7 @@ class Message extends Equatable {
 
   factory Message.location({
     required String id,
+    required String senderId,
     required String messageText,
     required DateTime date,
     required bool isSenderByMe,
@@ -118,6 +127,7 @@ class Message extends Equatable {
   }) {
     return Message(
       id: id,
+      senderId: senderId,
       messageText: messageText,
       date: date,
       isSenderByMe: isSenderByMe,
@@ -136,9 +146,69 @@ class Message extends Equatable {
     );
   }
 
+  Map<String, dynamic> toFirestore() {
+    return {
+      'id': id,
+      'senderId': senderId,
+      'messageText': messageText,
+      'date': date.toIso8601String(),
+      'type': type.name,
+      'fileName': fileName,
+      'fileUrl': fileUrl,
+      'imageUrl': imageUrl,
+      'fileStatus': fileStatus?.name,
+      'latitude': latitude,
+      'longitude': longitude,
+      'mapUrl': mapUrl,
+      'city': city,
+      'cityAr': cityAr,
+      'area': area,
+      'areaAr': areaAr,
+      'country': country,
+      'region': region,
+      'placeUrl': placeUrl,
+      'nameAr': nameAr,
+    };
+  }
+
+  factory Message.fromFirestore(Map<String, dynamic> data, String currentUserId) {
+    return Message(
+      id: data['id'] ?? '',
+      senderId: data['senderId'] ?? '',
+      messageText: data['messageText'] ?? '',
+      date: DateTime.parse(data['date']),
+      isSenderByMe: data['senderId'] == currentUserId,
+      type: MessageType.values.firstWhere(
+        (e) => e.name == data['type'],
+        orElse: () => MessageType.text,
+      ),
+      fileName: data['fileName'],
+      fileUrl: data['fileUrl'],
+      imageUrl: data['imageUrl'],
+      fileStatus: data['fileStatus'] != null
+          ? FileStatus.values.firstWhere(
+              (e) => e.name == data['fileStatus'],
+              orElse: () => FileStatus.sent,
+            )
+          : null,
+      latitude: data['latitude'],
+      longitude: data['longitude'],
+      mapUrl: data['mapUrl'],
+      city: data['city'],
+      cityAr: data['cityAr'],
+      area: data['area'],
+      areaAr: data['areaAr'],
+      country: data['country'],
+      region: data['region'],
+      placeUrl: data['placeUrl'],
+      nameAr: data['nameAr'],
+    );
+  }
+
   @override
   List<Object?> get props => [
     id,
+    senderId,
     messageText,
     date,
     isSenderByMe,
