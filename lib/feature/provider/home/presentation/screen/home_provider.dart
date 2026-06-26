@@ -59,19 +59,21 @@ class _HomeProviderState extends State<HomeProvider> {
         ),
 
         floatingActionButton: FloatingActionButton(
-          onPressed: () {
-            _onItemTapped(2);
-          },
-
-          backgroundColor: _selectedIndex == 2 ? activeColor : inactiveColor,
-          // shape: const CircleBorder(),
-          child: SvgPicture.asset(
-            'assets/icon/Home.svg',
-            width: 44,
-            height: 44,
-            colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+        heroTag: 'home_provider_fab',
+        onPressed: () {
+          _onItemTapped(2);
+        },
+        backgroundColor: _selectedIndex == 2 ? activeColor : inactiveColor,
+        child: SvgPicture.asset(
+          'assets/icon/Home.svg',
+          width: 44,
+          height: 44,
+          colorFilter: const ColorFilter.mode(
+            Colors.white,
+            BlendMode.srcIn,
           ),
         ),
+      ),
         floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       ),
     );

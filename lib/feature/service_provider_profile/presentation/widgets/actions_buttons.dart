@@ -5,6 +5,7 @@ class ActionButtons extends StatefulWidget {
   final VoidCallback onChat;
   final bool isProviderAvailable;
   final bool hasActiveBooking;
+  final String? userRole;
 
   const ActionButtons({
     super.key,
@@ -12,6 +13,7 @@ class ActionButtons extends StatefulWidget {
     required this.onChat,
     required this.isProviderAvailable,
     this.hasActiveBooking = false,
+    this.userRole,
   });
 
   @override
@@ -76,46 +78,48 @@ class _ActionButtonsState extends State<ActionButtons> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      /// Book Now Button
-                      SizedBox(
-                        height: 44,
-                        width: 140,
-                        child: ElevatedButton(
-                          onPressed: widget.isProviderAvailable
-                              ? widget.onBookNow
-                              : null,
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: widget.isProviderAvailable
-                                ? const Color(0xFFFB8500)
-                                : Colors.grey[400],
-                            foregroundColor: Colors.white,
-                            elevation: 0,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8),
+                      if (widget.userRole != 'ENGINEER') ...[
+                        /// Book Now Button
+                        SizedBox(
+                          height: 44,
+                          width: 140,
+                          child: ElevatedButton(
+                            onPressed: widget.isProviderAvailable
+                                ? widget.onBookNow
+                                : null,
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: widget.isProviderAvailable
+                                  ? const Color(0xFFFB8500)
+                                  : Colors.grey[400],
+                              foregroundColor: Colors.white,
+                              elevation: 0,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8),
+                              ),
                             ),
-                          ),
-                          child: const Text(
-                            'Book Now',
-                            style: TextStyle(
-                              fontFamily: 'Poppins',
-                              fontSize: 16,
-                              fontWeight: FontWeight.w800,
+                            child: const Text(
+                              'Book Now',
+                              style: TextStyle(
+                                fontFamily: 'Poppins',
+                                fontSize: 16,
+                                fontWeight: FontWeight.w800,
+                              ),
                             ),
                           ),
                         ),
-                      ),
-
-                      const SizedBox(width: 30),
+                        const SizedBox(width: 30),
+                      ],
 
                       /// Chat Button
                       SizedBox(
                         height: 44,
-                        width: 140,
+                        width: widget.userRole == 'ENGINEER' ? 200 : 140,
                         child: OutlinedButton(
                           onPressed: widget.onChat,
                           style: OutlinedButton.styleFrom(
                             side: BorderSide(
-                              color: widget.hasActiveBooking
+                              color: (widget.hasActiveBooking ||
+                                      widget.userRole == 'ENGINEER')
                                   ? const Color(0xff797979)
                                   : const Color(0xFFBDBDBD),
                               width: 1.5,
@@ -127,7 +131,8 @@ class _ActionButtonsState extends State<ActionButtons> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              if (!widget.hasActiveBooking) ...[
+                              if (!widget.hasActiveBooking &&
+                                  widget.userRole != 'ENGINEER') ...[
                                 Icon(
                                   Icons.lock_outline,
                                   size: 16,
@@ -141,7 +146,8 @@ class _ActionButtonsState extends State<ActionButtons> {
                                   fontFamily: 'Poppins',
                                   fontSize: 16,
                                   fontWeight: FontWeight.bold,
-                                  color: widget.hasActiveBooking
+                                  color: (widget.hasActiveBooking ||
+                                          widget.userRole == 'ENGINEER')
                                       ? const Color(0xff797979)
                                       : const Color(0xFFBDBDBD),
                                 ),

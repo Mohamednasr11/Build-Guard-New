@@ -248,4 +248,17 @@ class DatabaseHelper {
     }
     return null;
   }
+
+  Future<Map<String, dynamic>?> getProviderByEmail(String email) async {
+    final db = await database;
+    final List<Map<String, dynamic>> maps = await db.query(
+      'providers',
+      where: 'email = ?',
+      whereArgs: [email],
+    );
+    if (maps.isNotEmpty) {
+      return maps.first;
+    }
+    return null;
+  }
 }

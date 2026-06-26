@@ -186,9 +186,12 @@ class _ProfileProviderScreenState extends State<ProfileProviderScreen>
                   bookingState.hasActiveBookingWith(_viewModel!.provider.id);
 
               return ActionButtons(
+                userRole: userRole,
                 onBookNow: () => _viewModel!.bookNow(context),
-                onChat: () => _viewModel!
-                    .startChat(context, hasActiveBooking: hasBooking),
+                onChat: () => _viewModel!.startChat(
+                  context,
+                  hasActiveBooking: hasBooking || userRole == 'ENGINEER',
+                ),
                 isProviderAvailable: _viewModel!.isAvailable,
                 hasActiveBooking: hasBooking,
               );

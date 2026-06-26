@@ -104,7 +104,7 @@ class ProfileCubit extends Cubit<ProfileState> {
 
     final requestBody = ProfileRequestBody(
       fullName: newFullName ?? currentFullName,
-      image: currentImage, // نحافظ على الرابط الحالي للصورة
+      image: imagePath ?? currentImage,
       email: currentEmail,
       phoneNumber: currentPhone,
     );

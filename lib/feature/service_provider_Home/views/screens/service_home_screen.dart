@@ -8,6 +8,9 @@ import 'package:build_guard/feature/service_provider_Home/views/widgets/service_
 import 'package:build_guard/feature/service_provider_Home/views/widgets/search_custom_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../core/routes/route.dart';
 
 class ProviderHomeScreen extends StatefulWidget {
   const ProviderHomeScreen({super.key});
@@ -34,6 +37,13 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
     }
   }
 
+  Future<void> _navigateToAddProvider() async {
+    final result = await Navigator.pushNamed(context, AppRoute.addProviderScreen);
+    if (result == true || result == null) {
+      _loadData();
+    }
+  }
+
   @override
   void dispose() {
     _viewModel.dispose();
@@ -48,6 +58,7 @@ class _ProviderHomeScreenState extends State<ProviderHomeScreen> {
         children: [
           // Custom AppBar
           const CustomSearchAppBar(),
+
           Expanded(
             child: BlocBuilder<SearchBloc, SearchState>(
               builder: (context, state) {

@@ -1,22 +1,19 @@
-import 'dart:convert';
 import 'dart:io';
-
 import 'package:build_guard/core/constant/images_const.dart';
 import 'package:build_guard/core/storage/secure_storage_service.dart';
 import 'package:build_guard/feature/auth/SignUp/presentation/view/widget/custom_Bottom.dart';
 import 'package:build_guard/feature/citizen_profile/presentation/cubit/profile_cubit.dart';
-import 'package:build_guard/feature/provider/provider_profile/database/provider_database.dart';
+import 'package:build_guard/feature/provider/provider_profile/data/model/provider_entity.dart';
+import 'package:build_guard/feature/provider/provider_profile/presentation/cubit/provider_cubit.dart';
+import 'package:build_guard/feature/provider/provider_profile/presentation/cubit/provider_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
-import '../../../../service_provider_profile/viewmodel/profile_view_model.dart';
 
 class EditProviderScreen extends StatefulWidget {
-  final ProfileViewModel? viewModel;
-
-  const EditProviderScreen({super.key, this.viewModel});
+  const EditProviderScreen({super.key});
 
   @override
   State<EditProviderScreen> createState() => _EditProviderScreenState();
@@ -30,15 +27,18 @@ class _EditProviderScreenState extends State<EditProviderScreen> {
 
   List<String> _skills = [];
   String? _pickedImagePath;
+  ProviderEntity? _currentProvider;
 
   @override
   void initState() {
     super.initState();
-    if (widget.viewModel != null) {
-      _nameController.text = widget.viewModel!.displayName;
-      _specController.text = widget.viewModel!.displayProfession;
-      _aboutMeController.text = widget.viewModel!.aboutText;
-      _skills = List.from(widget.viewModel!.skills);
+    _loadProviderData();
+  }
+
+  Future<void> _loadProviderData() async {
+    final email = await SecureStorageService.getEmail();
+    if (email != null && mounted) {
+      context.read<ProviderCubit>().fetchProviderByEmail(email);
     }
   }
 
@@ -56,50 +56,166 @@ class _EditProviderScreenState extends State<EditProviderScreen> {
     if (_skillsController.text.isNotEmpty) {
       setState(() {
         _skills.add(_skillsController.text.trim());
+        _skillsController.clear();
       });
     }
   }
 
+  void _removeSkill(String skill) {
+    setState(() {
+      _skills.remove(skill);
+    });
+  }
+
+  Future<void> _saveData() async {
+    final email = await SecureStorageService.getEmail();
+    if (email == null || _currentProvider == null) return;
+
+    final finalImage = _pickedImagePath ?? _currentProvider!.image;
+
+    // تحديث الـ ProfileCubit للـ API (الاسم والصورة)
+    if (mounted) {
+      try {
+        await context.read<ProfileCubit>().updateProfile(
+          newFullName: _nameController.text.trim(),
+          imagePath: finalImage,
+        );
+      } catch (e) {
+        debugPrint('API update error: $e');
+      }
+    }
+
+    // تحديث الـ ProviderCubit للبيانات المحلية
+    final updatedProvider = _currentProvider!.copyWith(
+      name: _nameController.text.trim(),
+      profession: _specController.text.trim(),
+      bio: _aboutMeController.text.trim(),
+      skills: _skills,
+      image: finalImage,
+    );
+
+    if (mounted) {
+      context.read<ProviderCubit>().updateProviderByEmail(updatedProvider, email);
+    }
+
+    // تحديث الـ SecureStorage
+    await SecureStorageService.saveFullName(_nameController.text.trim());
+    if (finalImage != null) {
+      await SecureStorageService.saveProfileImage(finalImage);
+    }
+  }
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _specController.dispose();
+    _aboutMeController.dispose();
+    _skillsController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Color(0xffE0E0E0),
-      appBar: AppBar(
-        title: const Text(
-          'Edit My Profile',
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.w700,
-            color: Colors.black,
-          ),
-        ),
-      ),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.all(16.w),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildAvatar(),
-            SizedBox(height: 24.h),
-            _buildTextField("Full Name", _nameController, isPending: true),
-            _buildTextField("Specialization", _specController, isPending: true),
-            _buildTextField("About Me", _aboutMeController, maxLines: 4),
-            SizedBox(height: 20.h),
-            const Text(
-              "Skills",
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+    return BlocConsumer<ProviderCubit, ProviderState>(
+      listenWhen: (previous, current) => current is ProviderSuccess || current is ProviderError || current is ProviderSingleLoaded,
+      listener: (context, state) {
+        if (state is ProviderSingleLoaded && _currentProvider == null) {
+          _currentProvider = state.provider;
+          _nameController.text = state.provider.name;
+          _specController.text = state.provider.profession ?? '';
+          _aboutMeController.text = state.provider.bio ?? state.provider.about ?? '';
+          _skills = state.provider.skills ?? [];
+          setState(() {});
+        }
+
+        if (state is ProviderSuccess) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              backgroundColor: const Color(0xff013958),
+              content: Text(state.message),
             ),
-            _buildSkillInput(),
-            _buildSkillsWrap(),
-            SizedBox(height: 40.h),
-            CustomBottom(title: "Save Changes", onTap: _saveData),
-          ],
-        ),
-      ),
+          );
+          Navigator.pop(context, true);
+        }
+
+        if (state is ProviderError) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              backgroundColor: Colors.red,
+              content: Text(state.message),
+            ),
+          );
+        }
+      },
+      builder: (context, state) {
+        final isLoading = state is ProviderLoading;
+
+        return Scaffold(
+          backgroundColor: const Color(0xffE0E0E0),
+          appBar: AppBar(
+            toolbarHeight: 120,
+            title: const Text(
+              'Edit My Profile',
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.w700,
+                color: Colors.black,
+              ),
+            ),
+          ),
+          body: IgnorePointer(
+            ignoring: isLoading,
+            child: Stack(
+              children: [
+                if (state is! ProviderLoading && state is! ProviderInitial)
+                  SingleChildScrollView(
+                    padding: EdgeInsets.all(16.w),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _buildAvatar(),
+                        SizedBox(height: 24.h),
+                        _buildTextField("Full Name", _nameController),
+                        _buildTextField("Specialization", _specController),
+                        _buildTextField("About Me", _aboutMeController, maxLines: 4),
+                        SizedBox(height: 20.h),
+                        const Text(
+                          "Skills",
+                          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                        ),
+                        _buildSkillInput(),
+                        _buildSkillsWrap(),
+                        SizedBox(height: 40.h),
+                        CustomBottom(
+                          title: isLoading ? "جارٍ الحفظ..." : "Save Changes",
+                          onTap: isLoading ? null : () async => _saveData(),
+                        ),
+                      ],
+                    ),
+                  ),
+                if (isLoading || state is ProviderInitial)
+                  const Center(
+                    child: CircularProgressIndicator(),
+                  ),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 
   Widget _buildAvatar() {
+    ImageProvider<Object> getImage() {
+      if (_pickedImagePath != null) {
+        return FileImage(File(_pickedImagePath!));
+      }
+      if (_currentProvider?.image != null && _currentProvider!.image!.isNotEmpty) {
+        return FileImage(File(_currentProvider!.image!));
+      }
+      return const AssetImage(AppImages.providerImage);
+    }
+
     return Center(
       child: Column(
         children: [
@@ -128,23 +244,7 @@ class _EditProviderScreenState extends State<EditProviderScreen> {
                 child: Center(
                   child: CircleAvatar(
                     radius: 50.r,
-                    backgroundImage: _pickedImagePath != null
-                        ? FileImage(File(_pickedImagePath!))
-                        : (widget.viewModel?.displayImage.startsWith('http') ==
-                                      true
-                                  ? NetworkImage(widget.viewModel!.displayImage)
-                                  : (widget.viewModel?.displayImage.startsWith(
-                                              '/',
-                                            ) ==
-                                            true ||
-                                        widget.viewModel?.displayImage
-                                                .startsWith('C:') ==
-                                            true)
-                                  ? FileImage(
-                                      File(widget.viewModel!.displayImage),
-                                    )
-                                  : const AssetImage(AppImages.providerImage))
-                              as ImageProvider,
+                    backgroundImage: getImage(),
                   ),
                 ),
               ),
@@ -180,30 +280,18 @@ class _EditProviderScreenState extends State<EditProviderScreen> {
     String label,
     TextEditingController controller, {
     int maxLines = 1,
-    bool isPending = false,
   }) {
     return Padding(
       padding: EdgeInsets.only(bottom: 16.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Text(
-                label,
-                style: const TextStyle(
-                  fontWeight: FontWeight.w700,
-                  fontSize: 16,
-                ),
-              ),
-              if (isPending) ...[
-                SizedBox(width: 8.w),
-                const Text(
-                  "* Pending Approval",
-                  style: TextStyle(color: Color(0xff797979), fontSize: 14),
-                ),
-              ],
-            ],
+          Text(
+            label,
+            style: const TextStyle(
+              fontWeight: FontWeight.w700,
+              fontSize: 16,
+            ),
           ),
           SizedBox(height: 8.h),
           TextField(
@@ -290,11 +378,7 @@ class _EditProviderScreenState extends State<EditProviderScreen> {
               ),
               SizedBox(width: 8.w),
               GestureDetector(
-                onTap: () {
-                  setState(() {
-                    _skills.remove(skill);
-                  });
-                },
+                onTap: () => _removeSkill(skill),
                 child: Icon(
                   Icons.close,
                   size: 16.r,
@@ -305,118 +389,6 @@ class _EditProviderScreenState extends State<EditProviderScreen> {
           ),
         );
       }).toList(),
-    );
-  }
-
-  Future<void> _saveData() async {
-    final name = _nameController.text.trim();
-    final profession = _specController.text.trim();
-    final bio = _aboutMeController.text.trim();
-    final email = await SecureStorageService.getEmail();
-    final currentImage = await SecureStorageService.getProfileImage();
-    final finalImage = _pickedImagePath ?? currentImage;
-
-      if (email != null) {
-        try {
-          // ✅ UPDATE مش INSERT
-          await DatabaseHelper.instance.updateProviderByEmail(
-            {
-              'name': name,
-              'profession': profession,
-              'bio': bio,
-              'skills': jsonEncode(_skills),
-              'image': finalImage,
-            },
-            email,
-          );
-
-          await SecureStorageService.saveFullName(name);
-          if (finalImage != null) {
-            await SecureStorageService.saveProfileImage(finalImage);
-          }
-          if (mounted) {
-            context.read<ProfileCubit>().getProfile();
-          }
-        } catch (e) {
-          debugPrint('Error saving profile: $e');
-        }
-      }
-
-    if (!mounted) return;
-
-    final highlightStyle = TextStyle(
-      fontSize: 14.sp,
-      fontWeight: FontWeight.w700,
-      color: const Color(0xFF4D4D4D),
-    );
-
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        backgroundColor: Colors.white,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16.r),
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            SvgPicture.asset(AppIcons.editProfileProSuccess),
-            SizedBox(height: 16.h),
-            const Text(
-              "Updates Submitted",
-              style: TextStyle(
-                fontWeight: FontWeight.bold,
-                fontSize: 20,
-                color: Color(0xff242424),
-              ),
-            ),
-            SizedBox(height: 12.h),
-            Text.rich(
-              TextSpan(
-                text: "Please note that changing your ",
-                style: TextStyle(
-                  fontSize: 14.sp,
-                  color: const Color(0xff757575),
-                  height: 1.5,
-                ),
-                children: [
-                  TextSpan(text: "Name", style: highlightStyle),
-                  const TextSpan(text: " or "),
-                  TextSpan(text: "Specialization", style: highlightStyle),
-                  const TextSpan(
-                    text: " requires admin approval and may take up to ",
-                  ),
-                  TextSpan(text: "24h ", style: highlightStyle),
-                  const TextSpan(text: "to appear."),
-                ],
-              ),
-              textAlign: TextAlign.center,
-            ),
-            SizedBox(height: 24.h),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8.r),
-                ),
-                backgroundColor: const Color(0xff013958),
-                minimumSize: Size(double.infinity, 45.h),
-              ),
-              onPressed: () {
-                Navigator.pop(context);
-                Navigator.pop(context, true);
-              },
-              child: const Text(
-                "Done",
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  color: Colors.white,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

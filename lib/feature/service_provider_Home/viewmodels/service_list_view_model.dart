@@ -1,5 +1,9 @@
+import 'dart:convert';
 import 'package:build_guard/core/constant/color_const.dart';
 import 'package:build_guard/core/constant/images_const.dart';
+import 'package:build_guard/feature/provider/provider_profile/data/model/provider_entity.dart';
+import 'package:build_guard/feature/provider/provider_profile/data/repo/provider_repo.dart';
+import 'package:build_guard/feature/provider/provider_profile/database/provider_database.dart';
 import 'package:build_guard/feature/service_provider_Home/models/service.dart';
 import 'package:build_guard/feature/service_provider_Home/models/service_status.dart';
 import 'package:build_guard/feature/service_provider_Home/viewmodels/service_view_model.dart';
@@ -7,6 +11,7 @@ import 'package:build_guard/feature/service_provider_Home/viewmodels/service_vie
 class ProvidersListViewModel {
   final List<Provider> _allProviders = [];
   List<Provider> _filteredProviders = [];
+  final ProviderRepo _repo = ProviderRepo(DatabaseHelper.instance);
 
   String _searchQuery = '';
   bool _availableOnly = false;
@@ -18,9 +23,32 @@ class ProvidersListViewModel {
 
   // ===== Load =====
   Future<void> loadProviders() async {
-    _allProviders
-      ..clear()
-      ..addAll(_mockData());
+    _allProviders.clear();
+    
+    // Load from database
+    final dbProviders = await _repo.getAllProviders();
+    
+    // Convert from ProviderEntity to Provider model
+    for (var entity in dbProviders) {
+      _allProviders.add(
+        Provider.fromProfileModel(
+          id: entity.id.toString(),
+          name: entity.name,
+          profession: entity.profession ?? 'Engineer',
+          rating: 4.5,
+          location: 'Egypt',
+          countReview: 20,
+          imageUrl: entity.image ?? AppImages.providerImage,
+          isAvailable: true,
+          isVerified: true,
+        ),
+      );
+    }
+    
+    // Add mock data if database is empty (for testing)
+    if (_allProviders.isEmpty) {
+      _allProviders.addAll(_mockData());
+    }
 
     _applyFilters();
   }

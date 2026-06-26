@@ -3,6 +3,8 @@ import 'package:build_guard/feature/service_provider_Home/bloc/search_event.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/routes/route.dart';
+
 class CustomSearchAppBar extends StatefulWidget {
   final ValueChanged<String>? onSearchChanged;
   final VoidCallback? onFilterPressed;
@@ -52,6 +54,7 @@ class _CustomSearchAppBarState extends State<CustomSearchAppBar> {
     );
   }
 
+
   void _clearSearch() {
     _searchController.clear();
     _focusNode.unfocus();
@@ -79,6 +82,7 @@ class _CustomSearchAppBarState extends State<CustomSearchAppBar> {
               Row(
                 children: [
                   // Search Field
+
                   Expanded(
                     child: Container(
                       height: 50,

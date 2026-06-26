@@ -1,6 +1,9 @@
 import 'package:build_guard/core/theme/ThemeProvider.dart';
 import 'package:build_guard/feature/auth/login/login_cubit/login_cubit.dart';
 import 'package:build_guard/feature/citizen_profile/presentation/cubit/profile_cubit.dart';
+import 'package:build_guard/feature/provider/provider_profile/presentation/cubit/provider_cubit.dart';
+import 'package:build_guard/feature/provider/provider_profile/data/repo/provider_repo.dart' as profile_provider_repo;
+import 'package:build_guard/feature/provider/provider_profile/database/provider_database.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -26,6 +29,9 @@ class BuildGuard extends StatelessWidget {
         BlocProvider(create: (context) =>  ThemeCubit()),
         BlocProvider(create: (context)=>LoginCubit(GetIt.instance<LoginRepo>())),
         BlocProvider(create: (context) => GetIt.instance<ProfileCubit>()),
+        BlocProvider(create: (context) => ProviderCubit(
+          profile_provider_repo.ProviderRepo(DatabaseHelper.instance),
+        )),
         BlocProvider(create: (context) => BookingRoleCubit()..loadBookings()),
       ],
       child: ScreenUtilInit(

@@ -60,19 +60,9 @@ class _ReportLibraryView extends StatelessWidget {
             ),
           );
         } else if (state is DownloadReportSuccess) {
-
           ShowToast.showToastSuccessTop(
             context: context,
             message: 'PDF downloaded successfully',
-          );
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: const Text('✅ Report saved to Downloads'),
-              action: SnackBarAction(
-                label: 'Open',
-                onPressed: () => OpenFilex.open(state.filePath),
-              ),
-            ),
           );
         } else if (state is DownloadReportFailure) {
           ScaffoldMessenger.of(context).showSnackBar(

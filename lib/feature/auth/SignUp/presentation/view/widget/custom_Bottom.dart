@@ -3,12 +3,12 @@ import 'package:flutter/material.dart';
 
 class CustomBottom extends StatelessWidget {
   final String title;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   const CustomBottom({
     super.key,
     required this.title,
-    required this.onTap,
+    this.onTap,
   });
 
   @override
@@ -22,7 +22,7 @@ class CustomBottom extends StatelessWidget {
       borderRadius: BorderRadius.circular(8),
       child: Ink(
         decoration: BoxDecoration(
-          color: AppColors.primaryColor,
+          color: onTap != null ? AppColors.primaryColor : Colors.grey[400],
           borderRadius: BorderRadius.circular(8),
         ),
         child: Container(
