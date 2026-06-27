@@ -66,43 +66,76 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 
   void _sendImageMessage(String imagePath, String? caption) async {
-    if (_currentUserId == null || _chatId == null) return;
+    try {
+      if (_currentUserId == null || _chatId == null) return;
+      
+      File? _file = File(imagePath);
+      
+      if (_file != null) {
+        // "Save" the image and get the Base64 content (downloadURL equivalent)
+        String? _downloadURL = await _chatService.saveChatAttachment(
+          _file, 
+          isImage: true
+        );
 
-    // Show loading or optimistic UI if needed
-    final imageUrl = await _chatService.uploadFile(File(imagePath), 'chat_images');
-
-    final messageText = caption?.isNotEmpty == true ? caption! : 'Photo';
-    final newMessage = Message.image(
-      id: DateTime.now().microsecondsSinceEpoch.toString(),
-      senderId: _currentUserId!,
-      messageText: messageText,
-      date: DateTime.now(),
-      isSenderByMe: true,
-      imageUrl: imageUrl,
-    );
-    
-    await _chatService.sendMessage(_chatId!, newMessage);
-    _scrollToBottom();
+        final messageText = caption?.isNotEmpty == true ? caption! : 'Photo';
+        
+        Message _messageToSend = Message.image(
+          id: DateTime.now().microsecondsSinceEpoch.toString(),
+          senderId: _currentUserId!,
+          messageText: messageText,
+          date: DateTime.now(),
+          isSenderByMe: true,
+          imageUrl: _downloadURL!,
+        );
+        
+        _chatService.addMessageToChat(_chatId!, _messageToSend);
+        _scrollToBottom();
+      }
+    } catch (e) {
+      debugPrint('Error sending image message.');
+      debugPrint(e.toString());
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Failed to send image: $e')),
+        );
+      }
+    }
   }
 
   void _sendDocumentMessage(String documentPath, String documentName) async {
-    if (_currentUserId == null || _chatId == null) return;
+    try {
+      if (_currentUserId == null || _chatId == null) return;
 
-    final fileUrl = await _chatService.uploadFile(File(documentPath), 'chat_docs');
+      File? _file = File(documentPath);
 
-    final newMessage = Message.file(
-      id: DateTime.now().microsecondsSinceEpoch.toString(),
-      senderId: _currentUserId!,
-      messageText: 'Document',
-      date: DateTime.now(),
-      isSenderByMe: true,
-      fileName: documentName,
-      fileUrl: fileUrl,
-      fileStatus: FileStatus.sent,
-    );
-    
-    await _chatService.sendMessage(_chatId!, newMessage);
-    _scrollToBottom();
+      if (_file != null) {
+        // "Save" the document and get the Base64 content
+        String? _downloadURL = await _chatService.saveChatAttachment(_file);
+
+        Message _messageToSend = Message.file(
+          id: DateTime.now().microsecondsSinceEpoch.toString(),
+          senderId: _currentUserId!,
+          messageText: 'Document',
+          date: DateTime.now(),
+          isSenderByMe: true,
+          fileName: documentName,
+          fileUrl: _downloadURL!,
+          fileStatus: FileStatus.sent,
+        );
+        
+        _chatService.addMessageToChat(_chatId!, _messageToSend);
+        _scrollToBottom();
+      }
+    } catch (e) {
+      debugPrint('Error sending document message.');
+      debugPrint(e.toString());
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Failed to send document: $e')),
+        );
+      }
+    }
   }
 
   void _sendLocationMessage(

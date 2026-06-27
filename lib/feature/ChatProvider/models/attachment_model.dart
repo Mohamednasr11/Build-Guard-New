@@ -75,80 +75,111 @@ class _AttachmentModalState extends State<AttachmentModal> {
   final ImagePicker _imagePicker = ImagePicker();
 
   Future<void> _takePhoto() async {
+    debugPrint('--- [AttachmentModal] _takePhoto started ---');
     try {
-      final rootNavigator = Navigator.of(context, rootNavigator: true);
+      // 1. احفظ المرجع للـ Navigator والـ Callback قبل إغلاق القائمة
+      final navigator = Navigator.of(context, rootNavigator: true);
+      final onImageSelected = widget.onImageSelected;
+
+      // 2. أغلق القائمة السفلية
+      debugPrint('[AttachmentModal] Closing bottom sheet');
       Navigator.of(context).pop();
+
+      // 3. انتظر قليلاً لضمان اكتمال حركة الإغلاق
       await Future.delayed(const Duration(milliseconds: 300));
 
-      final String? photoPath = await rootNavigator.push<String>(
+      // 4. افتح شاشة الكاميرا باستخدام الـ navigator المحفوظ (بدون mounted لأننا أغلقنا القائمة)
+      debugPrint('[AttachmentModal] Navigating to CameraWidgetSetUp');
+      final String? photoPath = await navigator.push<String>(
         MaterialPageRoute(builder: (context) => const CameraWidgetSetUp()),
       );
+      debugPrint('[AttachmentModal] Camera result photoPath: $photoPath');
 
       if (photoPath != null) {
-        final result = await rootNavigator.push<Map<String, dynamic>>(
+        // 5. افتح شاشة المعاينة
+        debugPrint('[AttachmentModal] Navigating to ImagePreviewScreen');
+        final result = await navigator.push<Map<String, dynamic>>(
           MaterialPageRoute(
             builder: (context) => ImagePreviewScreen(imagePath: photoPath),
           ),
         );
+        debugPrint('[AttachmentModal] Preview result: $result');
 
-        if (result != null && widget.onImageSelected != null) {
-          widget.onImageSelected!(
+        if (result != null && onImageSelected != null) {
+          debugPrint('[AttachmentModal] Calling onImageSelected callback');
+          onImageSelected(
             result['path'] as String,
             result['caption'] as String?,
           );
         }
       }
     } catch (e) {
-      debugPrint('Error in _takePhoto: $e');
+      debugPrint('--- [AttachmentModal] Error in _takePhoto: $e ---');
     }
   }
 
   Future<void> _pickImageFromGallery() async {
+    debugPrint('--- [AttachmentModal] _pickImageFromGallery started ---');
     try {
-      final rootNavigator = Navigator.of(context, rootNavigator: true);
+      final navigator = Navigator.of(context, rootNavigator: true);
+      final onImageSelected = widget.onImageSelected;
+
+      debugPrint('[AttachmentModal] Closing bottom sheet');
       Navigator.of(context).pop();
       await Future.delayed(const Duration(milliseconds: 300));
 
+      debugPrint('[AttachmentModal] Picking image from gallery');
       final XFile? image = await _imagePicker.pickImage(
         source: ImageSource.gallery,
         imageQuality: 80,
       );
+      debugPrint('[AttachmentModal] Gallery result: ${image?.path}');
 
       if (image != null) {
-        final result = await rootNavigator.push<Map<String, dynamic>>(
+        debugPrint('[AttachmentModal] Navigating to ImagePreviewScreen');
+        final result = await navigator.push<Map<String, dynamic>>(
           MaterialPageRoute(
             builder: (context) => ImagePreviewScreen(imagePath: image.path),
           ),
         );
+        debugPrint('[AttachmentModal] Preview result: $result');
 
-        if (result != null && widget.onImageSelected != null) {
-          widget.onImageSelected!(
+        if (result != null && onImageSelected != null) {
+          debugPrint('[AttachmentModal] Calling onImageSelected callback');
+          onImageSelected(
             result['path'] as String,
             result['caption'] as String?,
           );
         }
       }
     } catch (e) {
-      debugPrint('Error in _pickImageFromGallery: $e');
+      debugPrint('--- [AttachmentModal] Error in _pickImageFromGallery: $e ---');
     }
   }
 
   Future<void> _pickDocument() async {
+    debugPrint('--- [AttachmentModal] _pickDocument started ---');
     try {
-      final rootNavigator = Navigator.of(context, rootNavigator: true);
+      final navigator = Navigator.of(context, rootNavigator: true);
+      final onDocumentSelected = widget.onDocumentSelected;
+
+      debugPrint('[AttachmentModal] Closing bottom sheet');
       Navigator.of(context).pop();
       await Future.delayed(const Duration(milliseconds: 300));
 
+      debugPrint('[AttachmentModal] Picking document');
       FilePickerResult? result = await FilePicker.platform.pickFiles(
         type: FileType.custom,
         allowedExtensions: ['pdf', 'doc', 'docx', 'txt', 'xls', 'xlsx'],
         allowMultiple: false,
       );
+      debugPrint('[AttachmentModal] FilePicker result: ${result?.files.first.name}');
 
       if (result != null && result.files.isNotEmpty) {
         final file = result.files.first;
+        debugPrint('[AttachmentModal] Navigating to DocumentPreviewScreen: ${file.path}');
 
-        final previewResult = await rootNavigator.push<Map<String, dynamic>>(
+        final previewResult = await navigator.push<Map<String, dynamic>>(
           MaterialPageRoute(
             builder: (context) => DocumentPreviewScreen(
               documentPath: file.path!,
@@ -156,37 +187,45 @@ class _AttachmentModalState extends State<AttachmentModal> {
             ),
           ),
         );
+        debugPrint('[AttachmentModal] Document preview result: $previewResult');
 
-        if (previewResult != null && widget.onDocumentSelected != null) {
-          widget.onDocumentSelected!(
+        if (previewResult != null && onDocumentSelected != null) {
+          debugPrint('[AttachmentModal] Calling onDocumentSelected callback');
+          onDocumentSelected(
             previewResult['path'] as String,
             previewResult['name'] as String,
           );
         }
       }
     } catch (e) {
-      debugPrint('Error in _pickDocument: $e');
+      debugPrint('--- [AttachmentModal] Error in _pickDocument: $e ---');
     }
   }
 
   // ✅ Share Location
-  // ✅ Share Location
   Future<void> _shareLocation() async {
+    debugPrint('--- [AttachmentModal] _shareLocation started ---');
     try {
-      final rootNavigator = Navigator.of(context, rootNavigator: true);
+      final navigator = Navigator.of(context, rootNavigator: true);
+      final onLocationSelected = widget.onLocationSelected;
+
+      debugPrint('[AttachmentModal] Closing bottom sheet');
       Navigator.of(context).pop();
       await Future.delayed(const Duration(milliseconds: 300));
 
-      final result = await rootNavigator.push<Map<String, dynamic>>(
+      debugPrint('[AttachmentModal] Navigating to LocationPicker');
+      final result = await navigator.push<Map<String, dynamic>>(
         MaterialPageRoute(
           builder: (context) => const ReusableLocationPicker(
             googleMapsApiKey: "AIzaSyByCpjcEQ7hxgWJZ7QFRO_2XPqkfEyVNk4",
           ),
         ),
       );
+      debugPrint('[AttachmentModal] Location result: $result');
 
-      if (result != null && widget.onLocationSelected != null) {
-        widget.onLocationSelected!(
+      if (result != null && onLocationSelected != null) {
+        debugPrint('[AttachmentModal] Calling onLocationSelected callback');
+        onLocationSelected(
           result['latitude'] as double? ?? 0.0,
           result['longitude'] as double? ?? 0.0,
           result['url'] as String? ?? result['placeUrl'] as String? ?? '',
@@ -203,7 +242,7 @@ class _AttachmentModalState extends State<AttachmentModal> {
         );
       }
     } catch (e) {
-      debugPrint('Error in _shareLocation: $e');
+      debugPrint('--- [AttachmentModal] Error in _shareLocation: $e ---');
     }
   }
 

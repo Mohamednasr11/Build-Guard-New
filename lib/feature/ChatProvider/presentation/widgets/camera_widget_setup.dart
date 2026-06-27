@@ -118,6 +118,8 @@ class _CameraWidgetSetUpState extends State<CameraWidgetSetUp> {
             backgroundColor: Colors.green,
               content: Text('Image saved to gallery!')),
         );
+
+        Navigator.pop(context, picture.path);
       }
     } catch (e) {
       debugPrint("Capture Error: $e");

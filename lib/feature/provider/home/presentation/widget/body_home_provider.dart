@@ -1,3 +1,4 @@
+import 'package:build_guard/core/routes/route.dart';
 import 'package:build_guard/feature/citizen_home/presentation/widget/welcome_Bar.dart';
 import 'package:build_guard/feature/provider/SubscriptionStatus/presentation/screen/Subscription%20Status.dart';
 import 'package:build_guard/feature/provider/project/presentation/widget/task_card.dart';
@@ -14,8 +15,18 @@ class BodyHomeProvider extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 24),
       child: Column(
         children: [
-          WelcomeBar(color: Colors.black, eng: "Eng"),
-          SizedBox(height: 20),
+          Row(
+            children: [
+              Expanded(child: WelcomeBar(color: Colors.black, eng: "Eng")),
+              IconButton(
+                onPressed: () {
+                  Navigator.pushNamed(context, AppRoute.chatListScreen);
+                },
+                icon: const Icon(Icons.chat_bubble_outline, size: 28, color: Color(0xFF013958)),
+              ),
+            ],
+          ),
+          const SizedBox(height: 20),
           // استخدم اللون الأسود هنا
           SubscriptionStatus(),
           SizedBox(height: 20),

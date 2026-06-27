@@ -1,4 +1,6 @@
+import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 import 'package:build_guard/core/constant/images_const.dart';
 import 'package:build_guard/feature/ChatProvider/viewmodel/message_view_model.dart';
 import 'package:flutter/material.dart';
@@ -28,15 +30,77 @@ class ImageBubbleChat extends StatelessWidget {
     }
   }
 
-  void _openFullScreenImage(BuildContext context) {
-    final imageUrl = viewModel.displayImageUrl;
-
-    if (imageUrl == null || imageUrl.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Image not found')),
+  // Helper to determine image type and return correct widget
+  Widget _buildImage(String source) {
+    if (source.startsWith('http')) {
+      // It's a network URL
+      return Image.network(
+        source,
+        width: 250.w,
+        height: 200.w,
+        fit: BoxFit.cover,
+        errorBuilder: (context, error, stackTrace) => _buildErrorWidget(),
       );
-      return;
+    } 
+    
+    // Robust check for Base64 vs File Path
+    // Base64 for JPEG starts with '/9j/' which conflicts with root paths
+    // So we check length and format
+    final bool isLongString = source.length > 500;
+    final bool hasBase64Indicators = !source.contains(' ') && (source.contains(',') || isLongString);
+
+    if (isLongString || hasBase64Indicators) {
+      // It's likely Base64
+      try {
+        String base64Data = source.contains(',') ? source.split(',').last : source;
+        Uint8List bytes = base64Decode(base64Data);
+        return Image.memory(
+          bytes,
+          width: 250.w,
+          height: 200.w,
+          fit: BoxFit.cover,
+          errorBuilder: (context, error, stackTrace) => _buildErrorWidget(),
+        );
+      } catch (e) {
+        debugPrint('Base64 decode error: $e');
+        return _buildErrorWidget();
+      }
+    } else if (source.startsWith('/') || source.contains(':\\')) {
+      // It's a local file path (and short enough to not be Base64)
+      return Image.file(
+        File(source),
+        width: 250.w,
+        height: 200.w,
+        fit: BoxFit.cover,
+        errorBuilder: (context, error, stackTrace) => _buildErrorWidget(),
+      );
+    } else {
+      return _buildErrorWidget();
     }
+  }
+
+  Widget _buildErrorWidget() {
+    return Container(
+      width: 250.w,
+      height: 200.w,
+      color: Colors.grey[300],
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(Icons.broken_image, size: 48.sp, color: Colors.grey[600]),
+          SizedBox(height: 8.h),
+          Text(
+            'Image not found',
+            style: TextStyle(fontSize: 12.sp, color: Colors.grey[600]),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _openFullScreenImage(BuildContext context) {
+    final source = viewModel.displayImageUrl;
+    if (source == null || source.isEmpty) return;
 
     Navigator.push(
       context,
@@ -58,23 +122,7 @@ class ImageBubbleChat extends StatelessWidget {
             child: InteractiveViewer(
               minScale: 0.5,
               maxScale: 4.0,
-              child: Image.file(
-                File(imageUrl),
-                fit: BoxFit.contain,
-                errorBuilder: (context, error, stackTrace) {
-                  return Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(Icons.broken_image, size: 80, color: Colors.grey),
-                      const SizedBox(height: 16),
-                      Text(
-                        'Could not load image',
-                        style: TextStyle(color: Colors.grey[400]),
-                      ),
-                    ],
-                  );
-                },
-              ),
+              child: _buildImage(source),
             ),
           ),
         ),
@@ -84,9 +132,9 @@ class ImageBubbleChat extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final imageUrl = viewModel.displayImageUrl;
+    final imageSource = viewModel.displayImageUrl;
 
-    if (imageUrl == null || imageUrl.isEmpty) {
+    if (imageSource == null || imageSource.isEmpty) {
       return const SizedBox.shrink();
     }
 
@@ -95,14 +143,12 @@ class ImageBubbleChat extends StatelessWidget {
       child: Align(
         alignment: viewModel.messageAlignment,
         child: Container(
-          constraints: BoxConstraints(
-            maxWidth: 250.w,
-          ),
+          constraints: BoxConstraints(maxWidth: 250.w),
           decoration: BoxDecoration(
             borderRadius: _bubbleRadius(),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.1),
+                color: Colors.black.withValues(alpha: 0.1),
                 blurRadius: 5,
                 offset: const Offset(0, 2),
               ),
@@ -113,37 +159,7 @@ class ImageBubbleChat extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Image.file(
-                  File(imageUrl),
-                  width: 250.w,
-                  height: 200.w,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Container(
-                      width: 250.w,
-                      height: 200.w,
-                      color: Colors.grey[300],
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(
-                            Icons.broken_image,
-                            size: 48.sp,
-                            color: Colors.grey[600],
-                          ),
-                          SizedBox(height: 8.h),
-                          Text(
-                            'Image not found',
-                            style: TextStyle(
-                              fontSize: 12.sp,
-                              color: Colors.grey[600],
-                            ),
-                          ),
-                        ],
-                      ),
-                    );
-                  },
-                ),
+                _buildImage(imageSource),
                 if (viewModel.displayMessageText.isNotEmpty)
                   Container(
                     width: double.infinity,
@@ -152,7 +168,7 @@ class ImageBubbleChat extends StatelessWidget {
                         ? const Color(0xFF013958)
                         : Colors.white,
                     child: Align(
-                      alignment: Alignment.centerRight,
+                      alignment: Alignment.centerLeft,
                       child: Text(
                         viewModel.displayMessageText,
                         style: TextStyle(

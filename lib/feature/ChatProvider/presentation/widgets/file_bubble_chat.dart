@@ -1,9 +1,13 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
 import 'package:build_guard/core/constant/images_const.dart';
 import 'package:build_guard/feature/ChatProvider/viewmodel/message_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:open_filex/open_filex.dart';
+import 'package:path_provider/path_provider.dart';
 
 class FileBubbleChat extends StatelessWidget {
   final MessageViewModel viewModel;
@@ -31,16 +35,34 @@ class FileBubbleChat extends StatelessWidget {
     }
   }
 
-  void _openFile(BuildContext context) {
-    final filePath = viewModel.displayFileUrl;
-    if (filePath != null && filePath.isNotEmpty) {
-      OpenFilex.open(filePath);
-    } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+  Future<void> _openFile(BuildContext context) async {
+    final fileSource = viewModel.displayFileUrl;
+    final fileName = viewModel.displayFileName ?? 'document';
+
+    if (fileSource == null || fileSource.isEmpty) return;
+
+    try {
+      String filePath = fileSource;
+
+      // If it's Base64 (string doesn't start with /), save to temporary file first
+      if (!fileSource.startsWith('/')) {
+        final Uint8List bytes = base64Decode(fileSource);
+        final tempDir = await getTemporaryDirectory();
+        final file = File('${tempDir.path}/$fileName');
+        await file.writeAsBytes(bytes);
+        filePath = file.path;
+      }
+
+      await OpenFilex.open(filePath);
+    } catch (e) {
+      debugPrint('Error opening file: $e');
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
             backgroundColor: Colors.red,
-            content: Text('File not found')),
-      );
+            content: Text('Could not open file: $e')),
+        );
+      }
     }
   }
 

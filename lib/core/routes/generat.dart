@@ -5,6 +5,7 @@ import 'package:build_guard/feature/AiAnalysis/presentation/screen/progress_imag
 import 'package:build_guard/feature/AiAnalysis/presentation/screen/view_full_report_solution.dart';
 import 'package:build_guard/feature/BookProvider/presentation/view/screen/bookin_provider.dart';
 import 'package:build_guard/feature/ChatProvider/models/chat_arguments.dart';
+import 'package:build_guard/feature/ChatProvider/presentation/screens/chat_list_screen.dart';
 import 'package:build_guard/feature/ChatProvider/presentation/screens/chat_screen.dart';
 import 'package:build_guard/feature/ChatProvider/presentation/screens/location_picker_screen.dart';
 import 'package:build_guard/feature/ChatProvider/presentation/widgets/camera_widget_setup.dart';
@@ -70,6 +71,8 @@ Route generatedRoute(RouteSettings settings) {
     case AppRoute.chatScreen:
       final args = settings.arguments as ChatScreenArguments;
       return _createRoute(ChatScreen(provider: args.provider));
+    case AppRoute.chatListScreen:
+      return _createRoute(const ChatListScreen());
     case AppRoute.maintenanceTips:
       return _createRoute(MaintenanceTips());
     case AppRoute.aiAnalysis:

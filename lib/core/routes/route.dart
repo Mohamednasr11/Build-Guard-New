@@ -17,6 +17,7 @@ class AppRoute {
   static const String analysisResultImage = "AnalysisResultImage";
   static const String viewFullReportSolution = "ViewfullreportSolution";
   static const String chatScreen = "ChatScreen";
+  static const String chatListScreen = "ChatListScreen";
   static const String locationPickerScreen = "LocationPickerScreen";
 
   static const String repairGuideScreen = "RepairGuideScreen";
