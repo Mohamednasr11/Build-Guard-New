@@ -13,77 +13,74 @@ class TextBubbleChat extends StatelessWidget {
     if (viewModel.displaySentByMe) {
       return BorderRadius.only(
         topLeft: Radius.circular(16.r),
-        topRight: Radius.circular(16.r),
         bottomLeft: Radius.circular(16.r),
-        bottomRight: Radius.circular(4.r),
+        bottomRight: Radius.circular(16.r),
+        topRight: Radius.circular(4.r),
       );
     } else {
       return BorderRadius.only(
-        topLeft: Radius.circular(16.r),
         topRight: Radius.circular(16.r),
         bottomRight: Radius.circular(16.r),
-        bottomLeft: Radius.circular(4.r),
+        bottomLeft: Radius.circular(16.r),
+        topLeft: Radius.circular(4.r),
       );
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    return Align(
-      alignment: viewModel.displaySentByMe
-          ? Alignment.centerRight
-          : Alignment.centerLeft,
-      child: Container(
-        padding: EdgeInsets.symmetric(
-          horizontal: 16.w,
-          vertical: 10.h,
-        ),
-        decoration: BoxDecoration(
-          color: viewModel.bubbleColor,
-          borderRadius: _bubbleRadius(),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: .05),
-              blurRadius: 5,
-              offset: const Offset(0, 2),
+    return Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: 16.w,
+        vertical: 10.h,
+      ),
+      decoration: BoxDecoration(
+        color: viewModel.bubbleColor,
+        borderRadius: _bubbleRadius(),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: .05),
+            blurRadius: 5,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment:
+            viewModel.displaySentByMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+        children: [
+          Text(
+            viewModel.displayMessageText,
+            style: TextStyle(
+              fontFamily: 'Poppins',
+              fontSize: 14.sp,
+              color: viewModel.textColor,
             ),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            Text(
-              viewModel.displayMessageText,
-              style: TextStyle(
-                fontFamily: 'Poppins',
-                fontSize: 14.sp,
-                color: viewModel.textColor,
-              ),
-            ),
-            SizedBox(height: 4.h),
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  viewModel.displayDate,
-                  style: TextStyle(
-                    fontFamily: 'Poppins',
-                    fontSize: 10.sp,
-                    color: viewModel.timeColor,
-                  ),
+          ),
+          SizedBox(height: 4.h),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                viewModel.displayDate,
+                style: TextStyle(
+                  fontFamily: 'Poppins',
+                  fontSize: 10.sp,
+                  color: viewModel.timeColor,
                 ),
-                if (viewModel.displaySentByMe) ...[
-                  SizedBox(width: 4.w),
-                  SvgPicture.asset(
-                    AppImages.checkReadIcon,
-                    width: 16.w,
-                    height: 16.h,
-                  ),
-                ],
+              ),
+              if (viewModel.displaySentByMe) ...[
+                SizedBox(width: 4.w),
+                SvgPicture.asset(
+                  AppImages.checkReadIcon,
+                  width: 16.w,
+                  height: 16.h,
+                  colorFilter: const ColorFilter.mode(Colors.white70, BlendMode.srcIn),
+                ),
               ],
-            ),
-          ],
-        ),
+            ],
+          ),
+        ],
       ),
     );
   }

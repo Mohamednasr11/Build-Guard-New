@@ -1,6 +1,6 @@
+import 'package:build_guard/core/constant/images_const.dart';
 import 'package:build_guard/core/storage/secure_storage_service.dart';
 import 'package:build_guard/feature/ChatProvider/data/firebase_chat_service.dart';
-import 'package:build_guard/feature/ChatProvider/models/message_model.dart';
 import 'package:build_guard/feature/ChatProvider/presentation/screens/chat_screen.dart';
 import 'package:build_guard/feature/service_provider_Home/models/service.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -103,8 +103,10 @@ class _ChatListScreenState extends State<ChatListScreen> {
                   backgroundImage: otherUserImage.isNotEmpty 
                       ? (otherUserImage.startsWith('http') 
                           ? NetworkImage(otherUserImage) 
-                          : const AssetImage('assets/images/user.png') as ImageProvider)
-                      : const AssetImage('assets/images/user.png'),
+                          : (otherUserImage.startsWith('assets') 
+                              ? AssetImage(otherUserImage) as ImageProvider
+                              : const AssetImage(AppImages.providerImage)))
+                      : const AssetImage(AppImages.providerImage),
                 ),
                 title: Text(
                   otherUserName,
