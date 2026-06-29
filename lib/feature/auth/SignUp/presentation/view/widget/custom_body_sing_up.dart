@@ -12,6 +12,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 
 import '../../../../../../core/constant/color_const.dart';
+import '../../../../../citizen_profile/presentation/cubit/profile_cubit.dart';
 
 class CustomBodySingUp extends StatefulWidget {
   const CustomBodySingUp({super.key});
@@ -55,6 +56,9 @@ class _CustomBodySingUpState extends State<CustomBodySingUp> {
       child: BlocConsumer<SignUpCubit, SignUpState>(
         listener: (context, state) {
           if (state is SignUpSuccess) {
+            // Clear any previous profile data
+            context.read<ProfileCubit>().clearProfile();
+
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
                 backgroundColor: AppColors.primaryColor,

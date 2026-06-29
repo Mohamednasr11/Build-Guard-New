@@ -1,5 +1,7 @@
 
 
+import 'dart:io';
+
 import 'package:build_guard/core/models/auth_response.dart';
 import 'package:build_guard/core/network_service/api_result.dart';
 import 'package:build_guard/core/network_service/api_services.dart';
@@ -31,6 +33,16 @@ class ProfileRepo {
     try {
    
       final response = await _apiServices.updateProfile(profileRequestBody);
+      return ApiResult.success(response);
+    } catch (e) {
+      return ApiResult.failure(ErrorHandler.handle(e));
+    }
+  }
+
+  // upload profile image
+  Future<ApiResult<AuthResponse>> uploadImage(File image) async {
+    try {
+      final response = await _apiServices.uploadImage(image);
       return ApiResult.success(response);
     } catch (e) {
       return ApiResult.failure(ErrorHandler.handle(e));

@@ -9,6 +9,7 @@ class AuthResponse {
   final String? token;
   final bool? isVerified;
   final bool? isActive;
+  final String? profilePictureUrl; // أضفنا هذا الحقل لاستلام الرابط المباشر
 
   // شيلنا الـ JsonKey من هنا عشان هنتعامل معاها يدوياً في دالة fromJson
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -20,6 +21,7 @@ class AuthResponse {
     this.user,
     this.isVerified,
     this.isActive,
+    this.profilePictureUrl,
   });
 
   factory AuthResponse.fromJson(Map<String, dynamic> json) {

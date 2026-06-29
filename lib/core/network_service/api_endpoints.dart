@@ -13,6 +13,7 @@ class ApiEndpoints {
 
   /// Profile
   static const String profile = '/api/Profile';
+  static const String uploadProfileImage = '/api/Profile/upload-image';
   static const String changePassword = '/api/Profile/change-password';
   static const String deactivateAccount = '/api/Profile/deactivate';
 

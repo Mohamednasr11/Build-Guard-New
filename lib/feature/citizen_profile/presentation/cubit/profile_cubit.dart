@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:image/image.dart' as img;
 
 import 'package:build_guard/core/storage/secure_storage_service.dart';
 import 'package:build_guard/feature/provider/provider_profile/database/provider_database.dart';
@@ -101,10 +102,48 @@ class ProfileCubit extends Cubit<ProfileState> {
 
     debugPrint('--- [Cubit] Preparing RequestBody ---');
 
+    String? finalImageValue = imagePath ?? currentImage;
 
+    // 1. Upload local image to the server first
+    if (imagePath != null && imagePath.isNotEmpty && !imagePath.startsWith('http')) {
+      try {
+        debugPrint('--- [Cubit] Uploading image to Server ---');
+        final uploadResult = await _profileRepo.uploadImage(File(imagePath));
+        
+        bool uploadSuccess = false;
+        await uploadResult.when(
+          success: (response) {
+            // نحاول استخراج الرابط من الحقل الجديد أو من كائن المستخدم
+            final serverUrl = response.profilePictureUrl ?? response.user?.image;
+            
+            if (serverUrl != null) {
+              finalImageValue = serverUrl;
+              debugPrint('--- [Cubit] Upload success: $finalImageValue ---');
+              uploadSuccess = true;
+            } else {
+              debugPrint('--- [Cubit] Upload success but URL is NULL ---');
+            }
+          },
+          failure: (errorHandler) {
+             debugPrint('--- [Cubit] Upload failed: ${errorHandler.apiErrorModel.message} ---');
+             emit(ProfileFailure(errorHandler.apiErrorModel.message ?? 'فشل في رفع الصورة'));
+             if (currentState is ProfileSuccess) emit(ProfileSuccess(currentState.user));
+          },
+        );
+        
+        if (!uploadSuccess) return; // Stop if upload failed
+      } catch (e) {
+        debugPrint('--- [Cubit] Upload Exception: $e ---');
+        emit(ProfileFailure('حدث خطأ غير متوقع أثناء رفع الصورة'));
+        if (currentState is ProfileSuccess) emit(ProfileSuccess(currentState.user));
+        return;
+      }
+    }
+
+    // 2. Update profile with the new image URL (or existing one)
     final requestBody = ProfileRequestBody(
       fullName: newFullName ?? currentFullName,
-      image: imagePath ?? currentImage,
+      image: finalImageValue,
       email: currentEmail,
       phoneNumber: currentPhone,
     );
@@ -160,6 +199,7 @@ class ProfileCubit extends Cubit<ProfileState> {
       },
     );
   }
+
   Future<void> changePassword({required String oldPassword, required String newPassword}) async {
     emit(ProfileLoading());
     final requestBody = ChangePasswordRequestBody(
@@ -192,6 +232,7 @@ class ProfileCubit extends Cubit<ProfileState> {
     result.when(
       success: (authResponse) async {
         await SecureStorageService.clearData();
+        emit(ProfileInitial());
         emit(
           ProfileDeactivateSuccess(
             authResponse.message ?? 'تم إلغاء تنشيط الحساب بنجاح',
@@ -206,5 +247,9 @@ class ProfileCubit extends Cubit<ProfileState> {
         );
       },
     );
+  }
+
+  void clearProfile() {
+    emit(ProfileInitial());
   }
 }

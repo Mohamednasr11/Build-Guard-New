@@ -1,4 +1,6 @@
+import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:build_guard/core/constant/color_const.dart';
 import 'package:build_guard/core/constant/images_const.dart';
@@ -113,36 +115,68 @@ class _WelcomeBarState extends State<WelcomeBar> {
                       ),
                     ],
                   ),
-                  Container(
-                    width: 44,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.1),
-                          spreadRadius: 1,
-                          blurRadius: 10,
-                          offset: const Offset(0, 4),
+                  Row(
+                    children: [
+                      Container(
+                        width: 44,
+                        height: 44,
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.1),
+                              spreadRadius: 1,
+                              blurRadius: 10,
+                              offset: const Offset(0, 4),
+                            ),
+                          ],
+                          shape: BoxShape.circle,
                         ),
-                      ],
-                      shape: BoxShape.circle,
-                    ),
-                    child: IconButton(
-                      onPressed: () {
-                        Navigator.pushNamed(context, AppRoute.notifications);
-                      },
-                      padding: EdgeInsets.zero,
-                      icon: SvgPicture.asset(
-                        'assets/icon/notification.svg',
-                        width: 24,
-                        height: 24,
-                        colorFilter: const ColorFilter.mode(
-                          AppColors.primaryColor,
-                          BlendMode.srcIn,
+                        child: IconButton(
+                          onPressed: () {
+                            Navigator.pushNamed(context, AppRoute.chatListScreen);
+                          },
+                          padding: EdgeInsets.zero,
+                          icon: const Icon(
+                            Icons.chat_bubble_outline,
+                            size: 24,
+                            color: AppColors.primaryColor,
+                          ),
                         ),
                       ),
-                    ),
+                      const SizedBox(width: 12),
+                      Container(
+                        width: 44,
+                        height: 44,
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.1),
+                              spreadRadius: 1,
+                              blurRadius: 10,
+                              offset: const Offset(0, 4),
+                            ),
+                          ],
+                          shape: BoxShape.circle,
+                        ),
+                        child: IconButton(
+                          onPressed: () {
+                            Navigator.pushNamed(context, AppRoute.notifications);
+                          },
+                          padding: EdgeInsets.zero,
+                          icon: SvgPicture.asset(
+                            'assets/icon/notification.svg',
+                            width: 24,
+                            height: 24,
+                            colorFilter: const ColorFilter.mode(
+                              AppColors.primaryColor,
+                              BlendMode.srcIn,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -163,6 +197,14 @@ class _WelcomeBarState extends State<WelcomeBar> {
         );
       } else if (imagePath.startsWith('/') || imagePath.startsWith('C:')) {
         imageProvider = FileImage(File(imagePath));
+      } else if (imagePath.length > 100) {
+        // Assume Base64 string from Backend
+        try {
+          final bytes = base64Decode(imagePath);
+          imageProvider = MemoryImage(bytes);
+        } catch (e) {
+          debugPrint('Base64 avatar error: $e');
+        }
       }
     }
     imageProvider ??= const AssetImage(AppImages.providerImage);

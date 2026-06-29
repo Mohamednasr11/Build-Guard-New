@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:build_guard/feature/AiAnalysis/data/model/image_request_body.dart';
 import 'package:build_guard/feature/auth/verify/data/model/verify_request_body.dart';
 import 'package:dio/dio.dart';
@@ -48,6 +50,10 @@ abstract class ApiServices {
 
   @PUT(ApiEndpoints.profile)
   Future<AuthResponse> updateProfile(@Body() ProfileRequestBody body);
+
+  @POST(ApiEndpoints.uploadProfileImage)
+  @MultiPart()
+  Future<AuthResponse> uploadImage(@Part(name: "file") File image);
 
   @POST(ApiEndpoints.changePassword)
   Future<AuthResponse> updatePassword(@Body() ChangePasswordRequestBody body);

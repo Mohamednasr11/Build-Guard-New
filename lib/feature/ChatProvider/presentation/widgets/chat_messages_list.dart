@@ -6,10 +6,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ChatMessagesList extends StatelessWidget {
   final List<Message> messages;
+  final String currentUserId;
 
   const ChatMessagesList({
     super.key,
     required this.messages,
+    required this.currentUserId,
   });
 
   @override
@@ -27,7 +29,7 @@ class ChatMessagesList extends StatelessWidget {
         delegate: SliverChildBuilderDelegate(
               (context, index) {
             final message = messages[index];
-            final viewModel = MessageViewModel(message);
+            final viewModel = MessageViewModel(message, currentUserId);
             return ChatBubble(viewModel: viewModel);
           },
           childCount: messages.length,

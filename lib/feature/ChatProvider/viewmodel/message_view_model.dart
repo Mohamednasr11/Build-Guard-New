@@ -4,14 +4,15 @@ import 'package:flutter/material.dart';
 
 class MessageViewModel {
   final Message message;
+  final String currentUserId;
 
-  MessageViewModel(this.message);
+  MessageViewModel(this.message, this.currentUserId);
 
   /// Text to display
   String get displayMessageText => message.messageText;
 
-  /// Sender flag
-  bool get displaySentByMe => message.isSenderByMe;
+  /// Sender flag (Dynamically calculated based on the viewer)
+  bool get displaySentByMe => message.senderId == currentUserId;
 
   /// Date or time to display
   String get displayDate {
@@ -128,18 +129,18 @@ class MessageViewModel {
   String? get displayNameAr => message.nameAr;
 
   Color get bubbleColor {
-    return message.isSenderByMe ? const Color(0xff013958) : Colors.white;
+    return displaySentByMe ? const Color(0xff013958) : Colors.white;
   }
 
   Color get textColor {
-    return message.isSenderByMe ? Colors.white : const Color(0xff4D4D4D);
+    return displaySentByMe ? Colors.white : const Color(0xff4D4D4D);
   }
 
   Color get timeColor {
-    return message.isSenderByMe ? Colors.white.withValues(alpha: 0.7) : const Color(0xff797979);
+    return displaySentByMe ? Colors.white.withValues(alpha: 0.7) : const Color(0xff797979);
   }
 
   Alignment get messageAlignment {
-    return message.isSenderByMe ? Alignment.centerRight : Alignment.centerLeft;
+    return displaySentByMe ? Alignment.centerRight : Alignment.centerLeft;
   }
 }

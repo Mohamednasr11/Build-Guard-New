@@ -11,6 +11,7 @@ AuthResponse _$AuthResponseFromJson(Map<String, dynamic> json) => AuthResponse(
   token: json['token'] as String?,
   isVerified: json['isVerified'] as bool?,
   isActive: json['isActive'] as bool?,
+  profilePictureUrl: json['profilePictureUrl'] as String?,
 );
 
 Map<String, dynamic> _$AuthResponseToJson(AuthResponse instance) =>
@@ -19,4 +20,5 @@ Map<String, dynamic> _$AuthResponseToJson(AuthResponse instance) =>
       'token': instance.token,
       'isVerified': instance.isVerified,
       'isActive': instance.isActive,
+      'profilePictureUrl': instance.profilePictureUrl,
     };

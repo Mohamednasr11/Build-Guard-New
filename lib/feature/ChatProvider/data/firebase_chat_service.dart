@@ -67,6 +67,28 @@ class FirebaseChatService {
     }
   }
 
+  // Update chat room metadata (names, images) without sending a message
+  Future<void> updateChatMetadata(String chatId, String otherUserId, String otherUserName, String otherUserImage) async {
+    try {
+      final currentUserName = await SecureStorageService.getFullName() ?? 'User';
+      final currentUserImage = await SecureStorageService.getProfileImage() ?? '';
+      final currentUserId = await SecureStorageService.getUserId();
+
+      if (currentUserId == null) return;
+
+      await _firestore.collection('chats').doc(chatId).set({
+        'participants': chatId.split('_'),
+        'name_$currentUserId': currentUserName,
+        'image_$currentUserId': currentUserImage,
+        'name_$otherUserId': otherUserName,
+        'image_$otherUserId': otherUserImage,
+      }, SetOptions(merge: true));
+      debugPrint('[FirebaseChatService] Chat metadata updated for both parties');
+    } catch (e) {
+      debugPrint('[FirebaseChatService] Error updating metadata: $e');
+    }
+  }
+
   // Alias for sendMessage to match user's preferred terminology
   Future<void> addMessageToChat(String chatId, Message message) async {
     return sendMessage(chatId, message);

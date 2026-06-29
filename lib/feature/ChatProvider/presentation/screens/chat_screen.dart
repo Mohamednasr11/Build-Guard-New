@@ -40,6 +40,15 @@ class _ChatScreenState extends State<ChatScreen> {
     _currentUserId = await SecureStorageService.getUserId();
     if (_currentUserId != null) {
       _chatId = _chatService.getChatId(_currentUserId!, widget.provider.id);
+      
+      // Update metadata so names/images show up in the list for both users
+      await _chatService.updateChatMetadata(
+        _chatId!, 
+        widget.provider.id, 
+        widget.provider.name, 
+        widget.provider.imageUrl
+      );
+
       setState(() {});
     }
   }
@@ -231,7 +240,10 @@ class _ChatScreenState extends State<ChatScreen> {
                   slivers: [
                     ChatSliverAppBar(provider: widget.provider),
                     const ChatHeader(),
-                    ChatMessagesList(messages: messages),
+                    ChatMessagesList(
+                      messages: messages,
+                      currentUserId: _currentUserId!,
+                    ),
                   ],
                 );
               },
