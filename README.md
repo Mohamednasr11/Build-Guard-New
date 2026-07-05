@@ -77,137 +77,153 @@ Repair Recommendation
  Track Maintenance
 📱 Application Screens
 🏠 Core App Flow
-Splash / Banner
-<p align="center">
-  <img src="screenshots/Build-guard.png" alt="Splash Banner" width="40%">
-</p>
-Home Screen
-<p align="center">
-  <img src="screenshots/Home.png" alt="Home Screen" width="40%">
-</p>
-Scan Dashboard
-<p align="center">
-  <img src="screenshots/Scan.png" alt="Scan Dashboard" width="40%">
-</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;" align="center">
+<div>
+<p><strong>Splash / Banner</strong></p>
+<img src="screenshots/Build-guard.png" width="220"/>
+</div>
+<div>
+<p><strong>Home Screen</strong></p>
+<img src="screenshots/Home.png" width="220"/>
+</div>
+<div>
+<p><strong>Scan Dashboard</strong></p>
+<img src="screenshots/Scan.png" width="220"/>
+</div>
+</div>
 🤖 AI Structural Inspection & Risk Assessment
-AI Analysis Interface
-<p align="center">
-  <img src="screenshots/Analyzing%20_Image.png" alt="AI Analysis Interface" width="40%">
-</p>
-Low Risk Diagnostic
-<p align="center">
-  <img src="screenshots/Lowrisk.png" alt="Low Risk Diagnostic" width="40%">
-</p>
-Medium Risk Diagnostic
-<p align="center">
-  <img src="screenshots/Mediumrisk.png" alt="Medium Risk Diagnostic" width="40%">
-</p>
-High Risk Warning
-<p align="center">
-  <img src="screenshots/High_risk.jpg" alt="High Risk Warning" width="40%">
-</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;" align="center">
+<div>
+<p><strong>AI Analysis</strong></p>
+<img src="screenshots/Analyzing%20_Image.png" width="220"/>
+</div>
+<div>
+<p><strong>Low Risk</strong></p>
+<img src="screenshots/Lowrisk.png" width="220"/>
+</div>
+<div>
+<p><strong>Medium Risk</strong></p>
+<img src="screenshots/Mediumrisk.png" width="220"/>
+</div>
+<div>
+<p><strong>High Risk</strong></p>
+<img src="screenshots/High_risk.jpg" width="220"/>
+</div>
+</div>
 🛠️ Maintenance & Reports Library
-Repair Steps Guide
-<p align="center">
-  <img src="screenshots/RepairSteps.png" alt="Repair Steps Guide" width="40%">
-</p>
-Issue Resolved
-<p align="center">
-  <img src="screenshots/Great_Job_Issue_Resolved.png" alt="Issue Resolved" width="40%">
-</p>
-Reports Library (v1)
-<p align="center">
-  <img src="screenshots/ReportsLibrary.png" alt="Reports Library v1" width="40%">
-</p>
-Reports Library (v2)
-<p align="center">
-  <img src="screenshots/ReportsLibrary_1.png" alt="Reports Library v2" width="40%">
-</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;" align="center">
+<div>
+<p><strong>Repair Steps</strong></p>
+<img src="screenshots/RepairSteps.png" width="220"/>
+</div>
+<div>
+<p><strong>Issue Resolved</strong></p>
+<img src="screenshots/Great_Job_Issue_Resolved.png" width="220"/>
+</div>
+<div>
+<p><strong>Reports Library</strong></p>
+<img src="screenshots/ReportsLibrary.png" width="220"/>
+</div>
+<div>
+<p><strong>Reports Library v2</strong></p>
+<img src="screenshots/ReportsLibrary_1.png" width="220"/>
+</div>
+</div>
 📑 Save & Filter Results
-Filter & Sort Reports
-<p align="center">
-  <img src="screenshots/Filter_Sort_Reports.png" alt="Filter & Sort Reports" width="40%">
-</p>
-Save Diagnostic Result
-<p align="center">
-  <img src="screenshots/save_the_result.png" alt="Save Diagnostic Result" width="40%">
-</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;" align="center">
+<div>
+<p><strong>Filter & Sort</strong></p>
+<img src="screenshots/Filter_Sort_Reports.png" width="220"/>
+</div>
+<div>
+<p><strong>Save Result</strong></p>
+<img src="screenshots/save_the_result.png" width="220"/>
+</div>
+</div>
 📅 Booking & Document Attachment
-Book Appointment (v1)
-<p align="center">
-  <img src="screenshots/Book_Appointment.png" alt="Book Appointment v1" width="40%">
-</p>
-Book Appointment (v2)
-<p align="center">
-  <img src="screenshots/BookAppointment.png" alt="Book Appointment v2" width="40%">
-</p>
-Select Report
-<p align="center">
-  <img src="screenshots/SelectReporttoAttach.png" alt="Select Report" width="40%">
-</p>
-Attach Modal (v1)
-<p align="center">
-  <img src="screenshots/Attachmentmodal.png" alt="Attach Modal v1" width="40%">
-</p>
-Attach Modal (v2)
-<p align="center">
-  <img src="screenshots/Attachment%20_modal.png" alt="Attach Modal v2" width="40%">
-</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px;" align="center">
+<div>
+<p><strong>Book v1</strong></p>
+<img src="screenshots/Book_Appointment.png" width="160"/>
+</div>
+<div>
+<p><strong>Book v2</strong></p>
+<img src="screenshots/BookAppointment.png" width="160"/>
+</div>
+<div>
+<p><strong>Select Report</strong></p>
+<img src="screenshots/SelectReporttoAttach.png" width="160"/>
+</div>
+<div>
+<p><strong>Attach v1</strong></p>
+<img src="screenshots/Attachmentmodal.png" width="160"/>
+</div>
+<div>
+<p><strong>Attach v2</strong></p>
+<img src="screenshots/Attachment%20_modal.png" width="160"/>
+</div>
+</div>
 👷 Certified Engineers Network
-Providers List
-<p align="center">
-  <img src="screenshots/ProvidersistScreen.png" alt="Providers List" width="40%">
-</p>
-Provider Profile (v1)
-<p align="center">
-  <img src="screenshots/ProviderProfile.png" alt="Provider Profile v1" width="40%">
-</p>
-Provider Profile (v2)
-<p align="center">
-  <img src="screenshots/Provider_1_Profile.png" alt="Provider Profile v2" width="40%">
-</p>
-Previous Work Gallery
-<p align="center">
-  <img src="screenshots/Provider_Profile_Previous_work.png" alt="Previous Work Gallery" width="40%">
-</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;" align="center">
+<div>
+<p><strong>Providers List</strong></p>
+<img src="screenshots/ProvidersistScreen.png" width="220"/>
+</div>
+<div>
+<p><strong>Profile v1</strong></p>
+<img src="screenshots/ProviderProfile.png" width="220"/>
+</div>
+<div>
+<p><strong>Profile v2</strong></p>
+<img src="screenshots/Provider_1_Profile.png" width="220"/>
+</div>
+<div>
+<p><strong>Work Gallery</strong></p>
+<img src="screenshots/Provider_Profile_Previous_work.png" width="220"/>
+</div>
+</div>
 💬 Communication & Utilities
-Real-time Chat
-<p align="center">
-  <img src="screenshots/Chat.png" alt="Real-time Chat" width="40%">
-</p>
-System Notifications
-<p align="center">
-  <img src="screenshots/Notifications.png" alt="System Notifications" width="40%">
-</p>
-Settings
-<p align="center">
-  <img src="screenshots/Settings.png" alt="Settings" width="40%">
-</p>
-Log Out
-<p align="center">
-  <img src="screenshots/Log_Out.png" alt="Log Out" width="40%">
-</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;" align="center">
+<div>
+<p><strong>Chat</strong></p>
+<img src="screenshots/Chat.png" width="220"/>
+</div>
+<div>
+<p><strong>Notifications</strong></p>
+<img src="screenshots/Notifications.png" width="220"/>
+</div>
+<div>
+<p><strong>Settings</strong></p>
+<img src="screenshots/Settings.png" width="220"/>
+</div>
+<div>
+<p><strong>Log Out</strong></p>
+<img src="screenshots/Log_Out.png" width="220"/>
+</div>
+</div>
 👤 Profile & Request Tracking
-Profile Hub
-<p align="center">
-  <img src="screenshots/Profile.png" alt="Profile Hub" width="40%">
-</p>
-Personal Details
-<p align="center">
-  <img src="screenshots/Personal_Details.png" alt="Personal Details" width="40%">
-</p>
-My Requests
-<p align="center">
-  <img src="screenshots/MyRequests.png" alt="My Requests" width="40%">
-</p>
-Active Requests
-<p align="center">
-  <img src="screenshots/MyRequests_Active.png" alt="Active Requests" width="40%">
-</p>
-Request History
-<p align="center">
-  <img src="screenshots/My_Requests_History.png" alt="Request History" width="40%">
-</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px;" align="center">
+<div>
+<p><strong>Profile</strong></p>
+<img src="screenshots/Profile.png" width="160"/>
+</div>
+<div>
+<p><strong>Details</strong></p>
+<img src="screenshots/Personal_Details.png" width="160"/>
+</div>
+<div>
+<p><strong>Requests</strong></p>
+<img src="screenshots/MyRequests.png" width="160"/>
+</div>
+<div>
+<p><strong>Active</strong></p>
+<img src="screenshots/MyRequests_Active.png" width="160"/>
+</div>
+<div>
+<p><strong>History</strong></p>
+<img src="screenshots/My_Requests_History.png" width="160"/>
+</div>
+</div>
 🛠 Tech Stack
 Table
 Category	Technologies
