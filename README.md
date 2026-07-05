@@ -77,153 +77,169 @@ Repair Recommendation
  Track Maintenance
 📱 Application Screens
 🏠 Core App Flow
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;" align="center">
-<div>
-<p><strong>Splash / Banner</strong></p>
-<img src="screenshots/Build-guard.png" width="220"/>
-</div>
-<div>
-<p><strong>Home Screen</strong></p>
-<img src="screenshots/Home.png" width="220"/>
-</div>
-<div>
-<p><strong>Scan Dashboard</strong></p>
-<img src="screenshots/Scan.png" width="220"/>
-</div>
-</div>
+<table align="center">
+  <tr>
+    <td align="center" style="padding: 12px;">
+      <img src="screenshots/Build-guard.png" width="220" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); transition: all 0.3s ease;"/><br/>
+      <sub><b>🚀 Splash Banner</b></sub>
+    </td>
+    <td align="center" style="padding: 12px;">
+      <img src="screenshots/Home.png" width="220" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); transition: all 0.3s ease;"/><br/>
+      <sub><b>🏠 Home Screen</b></sub>
+    </td>
+    <td align="center" style="padding: 12px;">
+      <img src="screenshots/Scan.png" width="220" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); transition: all 0.3s ease;"/><br/>
+      <sub><b>📷 Scan Dashboard</b></sub>
+    </td>
+  </tr>
+</table>
 🤖 AI Structural Inspection & Risk Assessment
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;" align="center">
-<div>
-<p><strong>AI Analysis</strong></p>
-<img src="screenshots/Analyzing%20_Image.png" width="220"/>
-</div>
-<div>
-<p><strong>Low Risk</strong></p>
-<img src="screenshots/Lowrisk.png" width="220"/>
-</div>
-<div>
-<p><strong>Medium Risk</strong></p>
-<img src="screenshots/Mediumrisk.png" width="220"/>
-</div>
-<div>
-<p><strong>High Risk</strong></p>
-<img src="screenshots/High_risk.jpg" width="220"/>
-</div>
-</div>
+<table align="center">
+  <tr>
+    <td align="center" style="padding: 12px;">
+      <img src="screenshots/Analyzing%20_Image.png" width="220" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); transition: all 0.3s ease;"/><br/>
+      <sub><b>🔍 AI Analysis</b></sub>
+    </td>
+    <td align="center" style="padding: 12px;">
+      <img src="screenshots/Lowrisk.png" width="220" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); transition: all 0.3s ease;"/><br/>
+      <sub><b>🟢 Low Risk</b></sub>
+    </td>
+    <td align="center" style="padding: 12px;">
+      <img src="screenshots/Mediumrisk.png" width="220" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); transition: all 0.3s ease;"/><br/>
+      <sub><b>🟡 Medium Risk</b></sub>
+    </td>
+    <td align="center" style="padding: 12px;">
+      <img src="screenshots/High_risk.jpg" width="220" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); transition: all 0.3s ease;"/><br/>
+      <sub><b>🔴 High Risk</b></sub>
+    </td>
+  </tr>
+</table>
 🛠️ Maintenance & Reports Library
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;" align="center">
-<div>
-<p><strong>Repair Steps</strong></p>
-<img src="screenshots/RepairSteps.png" width="220"/>
-</div>
-<div>
-<p><strong>Issue Resolved</strong></p>
-<img src="screenshots/Great_Job_Issue_Resolved.png" width="220"/>
-</div>
-<div>
-<p><strong>Reports Library</strong></p>
-<img src="screenshots/ReportsLibrary.png" width="220"/>
-</div>
-<div>
-<p><strong>Reports Library v2</strong></p>
-<img src="screenshots/ReportsLibrary_1.png" width="220"/>
-</div>
-</div>
+<table align="center">
+  <tr>
+    <td align="center" style="padding: 12px;">
+      <img src="screenshots/RepairSteps.png" width="220" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); transition: all 0.3s ease;"/><br/>
+      <sub><b>🛠️ Repair Steps</b></sub>
+    </td>
+    <td align="center" style="padding: 12px;">
+      <img src="screenshots/Great_Job_Issue_Resolved.png" width="220" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); transition: all 0.3s ease;"/><br/>
+      <sub><b>✅ Issue Resolved</b></sub>
+    </td>
+    <td align="center" style="padding: 12px;">
+      <img src="screenshots/ReportsLibrary.png" width="220" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); transition: all 0.3s ease;"/><br/>
+      <sub><b>📚 Reports v1</b></sub>
+    </td>
+    <td align="center" style="padding: 12px;">
+      <img src="screenshots/ReportsLibrary_1.png" width="220" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); transition: all 0.3s ease;"/><br/>
+      <sub><b>📚 Reports v2</b></sub>
+    </td>
+  </tr>
+</table>
 📑 Save & Filter Results
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;" align="center">
-<div>
-<p><strong>Filter & Sort</strong></p>
-<img src="screenshots/Filter_Sort_Reports.png" width="220"/>
-</div>
-<div>
-<p><strong>Save Result</strong></p>
-<img src="screenshots/save_the_result.png" width="220"/>
-</div>
-</div>
+<table align="center">
+  <tr>
+    <td align="center" style="padding: 12px;">
+      <img src="screenshots/Filter_Sort_Reports.png" width="220" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); transition: all 0.3s ease;"/><br/>
+      <sub><b>🔽 Filter & Sort</b></sub>
+    </td>
+    <td align="center" style="padding: 12px;">
+      <img src="screenshots/save_the_result.png" width="220" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); transition: all 0.3s ease;"/><br/>
+      <sub><b>💾 Save Result</b></sub>
+    </td>
+  </tr>
+</table>
 📅 Booking & Document Attachment
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px;" align="center">
-<div>
-<p><strong>Book v1</strong></p>
-<img src="screenshots/Book_Appointment.png" width="160"/>
-</div>
-<div>
-<p><strong>Book v2</strong></p>
-<img src="screenshots/BookAppointment.png" width="160"/>
-</div>
-<div>
-<p><strong>Select Report</strong></p>
-<img src="screenshots/SelectReporttoAttach.png" width="160"/>
-</div>
-<div>
-<p><strong>Attach v1</strong></p>
-<img src="screenshots/Attachmentmodal.png" width="160"/>
-</div>
-<div>
-<p><strong>Attach v2</strong></p>
-<img src="screenshots/Attachment%20_modal.png" width="160"/>
-</div>
-</div>
+<table align="center">
+  <tr>
+    <td align="center" style="padding: 10px;">
+      <img src="screenshots/Book_Appointment.png" width="160" style="border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); transition: all 0.3s ease;"/><br/>
+      <sub><b>📅 Book v1</b></sub>
+    </td>
+    <td align="center" style="padding: 10px;">
+      <img src="screenshots/BookAppointment.png" width="160" style="border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); transition: all 0.3s ease;"/><br/>
+      <sub><b>📅 Book v2</b></sub>
+    </td>
+    <td align="center" style="padding: 10px;">
+      <img src="screenshots/SelectReporttoAttach.png" width="160" style="border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); transition: all 0.3s ease;"/><br/>
+      <sub><b>📎 Select Report</b></sub>
+    </td>
+    <td align="center" style="padding: 10px;">
+      <img src="screenshots/Attachmentmodal.png" width="160" style="border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); transition: all 0.3s ease;"/><br/>
+      <sub><b>📎 Attach v1</b></sub>
+    </td>
+    <td align="center" style="padding: 10px;">
+      <img src="screenshots/Attachment%20_modal.png" width="160" style="border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); transition: all 0.3s ease;"/><br/>
+      <sub><b>📎 Attach v2</b></sub>
+    </td>
+  </tr>
+</table>
 👷 Certified Engineers Network
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;" align="center">
-<div>
-<p><strong>Providers List</strong></p>
-<img src="screenshots/ProvidersistScreen.png" width="220"/>
-</div>
-<div>
-<p><strong>Profile v1</strong></p>
-<img src="screenshots/ProviderProfile.png" width="220"/>
-</div>
-<div>
-<p><strong>Profile v2</strong></p>
-<img src="screenshots/Provider_1_Profile.png" width="220"/>
-</div>
-<div>
-<p><strong>Work Gallery</strong></p>
-<img src="screenshots/Provider_Profile_Previous_work.png" width="220"/>
-</div>
-</div>
+<table align="center">
+  <tr>
+    <td align="center" style="padding: 12px;">
+      <img src="screenshots/ProvidersistScreen.png" width="220" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); transition: all 0.3s ease;"/><br/>
+      <sub><b>👷 Providers List</b></sub>
+    </td>
+    <td align="center" style="padding: 12px;">
+      <img src="screenshots/ProviderProfile.png" width="220" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); transition: all 0.3s ease;"/><br/>
+      <sub><b>👤 Profile v1</b></sub>
+    </td>
+    <td align="center" style="padding: 12px;">
+      <img src="screenshots/Provider_1_Profile.png" width="220" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); transition: all 0.3s ease;"/><br/>
+      <sub><b>👤 Profile v2</b></sub>
+    </td>
+    <td align="center" style="padding: 12px;">
+      <img src="screenshots/Provider_Profile_Previous_work.png" width="220" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); transition: all 0.3s ease;"/><br/>
+      <sub><b>🖼️ Work Gallery</b></sub>
+    </td>
+  </tr>
+</table>
 💬 Communication & Utilities
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;" align="center">
-<div>
-<p><strong>Chat</strong></p>
-<img src="screenshots/Chat.png" width="220"/>
-</div>
-<div>
-<p><strong>Notifications</strong></p>
-<img src="screenshots/Notifications.png" width="220"/>
-</div>
-<div>
-<p><strong>Settings</strong></p>
-<img src="screenshots/Settings.png" width="220"/>
-</div>
-<div>
-<p><strong>Log Out</strong></p>
-<img src="screenshots/Log_Out.png" width="220"/>
-</div>
-</div>
+<table align="center">
+  <tr>
+    <td align="center" style="padding: 12px;">
+      <img src="screenshots/Chat.png" width="220" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); transition: all 0.3s ease;"/><br/>
+      <sub><b>💬 Chat</b></sub>
+    </td>
+    <td align="center" style="padding: 12px;">
+      <img src="screenshots/Notifications.png" width="220" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); transition: all 0.3s ease;"/><br/>
+      <sub><b>🔔 Notifications</b></sub>
+    </td>
+    <td align="center" style="padding: 12px;">
+      <img src="screenshots/Settings.png" width="220" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); transition: all 0.3s ease;"/><br/>
+      <sub><b>⚙️ Settings</b></sub>
+    </td>
+    <td align="center" style="padding: 12px;">
+      <img src="screenshots/Log_Out.png" width="220" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); transition: all 0.3s ease;"/><br/>
+      <sub><b>🚪 Log Out</b></sub>
+    </td>
+  </tr>
+</table>
 👤 Profile & Request Tracking
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px;" align="center">
-<div>
-<p><strong>Profile</strong></p>
-<img src="screenshots/Profile.png" width="160"/>
-</div>
-<div>
-<p><strong>Details</strong></p>
-<img src="screenshots/Personal_Details.png" width="160"/>
-</div>
-<div>
-<p><strong>Requests</strong></p>
-<img src="screenshots/MyRequests.png" width="160"/>
-</div>
-<div>
-<p><strong>Active</strong></p>
-<img src="screenshots/MyRequests_Active.png" width="160"/>
-</div>
-<div>
-<p><strong>History</strong></p>
-<img src="screenshots/My_Requests_History.png" width="160"/>
-</div>
-</div>
+<table align="center">
+  <tr>
+    <td align="center" style="padding: 10px;">
+      <img src="screenshots/Profile.png" width="160" style="border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); transition: all 0.3s ease;"/><br/>
+      <sub><b>👤 Profile</b></sub>
+    </td>
+    <td align="center" style="padding: 10px;">
+      <img src="screenshots/Personal_Details.png" width="160" style="border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); transition: all 0.3s ease;"/><br/>
+      <sub><b>📝 Details</b></sub>
+    </td>
+    <td align="center" style="padding: 10px;">
+      <img src="screenshots/MyRequests.png" width="160" style="border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); transition: all 0.3s ease;"/><br/>
+      <sub><b>📋 Requests</b></sub>
+    </td>
+    <td align="center" style="padding: 10px;">
+      <img src="screenshots/MyRequests_Active.png" width="160" style="border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); transition: all 0.3s ease;"/><br/>
+      <sub><b>⚡ Active</b></sub>
+    </td>
+    <td align="center" style="padding: 10px;">
+      <img src="screenshots/My_Requests_History.png" width="160" style="border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); transition: all 0.3s ease;"/><br/>
+      <sub><b>📜 History</b></sub>
+    </td>
+  </tr>
+</table>
 🛠 Tech Stack
 Table
 Category	Technologies
