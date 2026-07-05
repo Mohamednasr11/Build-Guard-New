@@ -119,6 +119,12 @@ Book Appointment
 Track Request
 
 📱 Application Screens
+<img width="375" height="812" alt="Notifications" src="https://github.com/user-attachments/assets/f3f5287b-41f1-4e31-9301-09264a344c42" />
+<img width="375" height="812" alt="Reports Library" src="https://github.com/user-attachments/assets/57286565-bf95-462a-86f3-4b5e486687e0" />
+<img width="375" height="812" alt="My Requests_Active" src="https://github.com/user-attachments/assets/19ad1181-710e-46d7-9120-12aed3f7dbe7" />
+<img width="375" height="1331" alt="Repair Steps" src="https://github.com/user-attachments/assets/bfd2c4b1-c73a-4daf-9458-3d3be58fc20e" />
+<img width="375" height="1215" alt="Low risk" src="https://github.com/user-attachments/assets/817fb844-bf23-4066-913a-6fb0e7f35732" />
+<img width="1500" height="3248" alt="Home" src="https://github.com/user-attachments/assets/58f3c096-2edb-4ec5-bc1a-7c300b753f4b" />
 
 🏠 Home
 
