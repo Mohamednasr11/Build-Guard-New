@@ -167,10 +167,6 @@ Repair Recommendation
       <img src="screenshots/Attachmentmodal.png" width="160" style="border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); transition: all 0.3s ease;"/><br/>
       <sub><b>📎 Attach v1</b></sub>
     </td>
-    <td align="center" style="padding: 10px;">
-      <img src="screenshots/Attachment%20_modal.png" width="160" style="border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); transition: all 0.3s ease;"/><br/>
-      <sub><b>📎 Attach v2</b></sub>
-    </td>
   </tr>
 </table>
 👷 Certified Engineers Network
